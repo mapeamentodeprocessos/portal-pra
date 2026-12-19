@@ -79,7 +79,7 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 .mct #mgi[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink)}
 .mlg{position:absolute;left:14px;top:14px;display:grid;grid-template-columns:auto 130px;grid-template-rows:auto auto;column-gap:8px;align-items:center;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:8px 10px;border-radius:10px}
 .mlg i{height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(214,74,82),rgb(240,176,76) 45%,rgb(26,166,162) 75%)}.mlg span{grid-row:1;font-weight:700;color:var(--ink)}.mlg small{grid-row:2;font-size:11px}.mlg small:nth-of-type(1){grid-column:2;justify-self:start}.mlg small:nth-of-type(2){grid-column:2;justify-self:center}.mlg small:nth-of-type(3){grid-column:2;justify-self:end}
-.mdc{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;color:var(--mute)}.cnota{margin:-6px 0 16px;max-width:900px}
+.mdc{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;color:var(--mute)}.negq{margin:12px 0}.negf{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.negw{position:relative;flex:1 1 260px}.negs{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px rgba(0,0,0,.35);max-height:380px;overflow:auto;padding:4px}.nso{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--ink);font:inherit}.nso small{grid-column:1/-1;color:var(--mute);font-size:12px}.nso span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nso:hover,.nso.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}.nsv{padding:8px 10px;font-size:12.5px;color:var(--mute)}.negf input{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}.negb{margin-top:10px}.negb ul{margin:8px 0 0;padding-left:18px}.negb li{margin:6px 0}.negb .ok{color:var(--acc-ink)}.negb .no{color:#c0392b}.cnota{margin:-6px 0 16px;max-width:900px}
 .pdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 @media(max-width:600px){.mct{position:static;padding:4px 12px 8px;justify-content:flex-start}.mlg{grid-template-columns:auto 90px}.mst .mdc{position:static;padding:0 12px 10px}}
 </style>
@@ -481,11 +481,11 @@ html.ac .wa-h{background:#000}html.ac .wa-m{border:1px solid currentColor}
   <div class="wa">
    <header class="wa-h"><span class="wa-av" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1.2"/><circle cx="12" cy="10.5" r="1.2"/><circle cx="15" cy="10.5" r="1.2"/></svg></span>
     <div><h2>Assistente de dados da PRA</h2><p id="wa-st">responde pelos dados do portal</p></div>
-    <button type="button" class="wa-hb" id="wa-ia" hidden aria-pressed="false" title="Usar IA para perguntas mais abertas">IA</button><button type="button" class="wa-hb" id="wa-novo" title="Começar uma conversa nova">Nova conversa</button></header>
+    <button type="button" class="wa-hb" id="wa-novo" title="Começar uma conversa nova">Nova conversa</button></header>
    <div class="wa-list" id="wa-list" role="log" aria-live="polite" aria-label="Conversa com o assistente"></div>
    <form class="wa-f" id="wa-f"><textarea id="wa-in" rows="1" placeholder="Escreva sua pergunta" aria-label="Sua mensagem"></textarea><button type="submit" id="wa-send" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4l2 7 9 1-9 1z"/></svg></button></form>
   </div>
-  <p class="mini wa-nota">As respostas vêm dos dados do portal (Tesouro Gerencial, PNCP, SIPAC, SIGov, Portal da Transparência e planilha de pregões). Confira no documento indicado antes de acionar um fornecedor. A conversa fica só neste navegador.</p>
+  <p class="mini wa-nota">A conversa fica só neste navegador.</p>
   <details class="wa-pend" id="wa-pend" hidden></details>
  </section>
 
@@ -541,7 +541,10 @@ dialog::backdrop{background:rgba(5,10,30,.6)}
 
  <section id="v-bens" hidden>
   <h2>Garantia de cada bem patrimoniado</h2>
-  <p class="warn">Importe uma planilha exportada do SIPAC (CSV ou Excel). A ferramenta liga cada bem ao pregão e ao item comprados (pelo pregão e item, quando a planilha tem essas colunas, ou pelo fornecedor e pela descrição) e calcula até quando vale a garantia. Os dados ficam só neste navegador e não são enviados a ninguém.</p>
+  <p class="mini">Consulte a garantia pelo número do empenho ou importe a planilha de bens do SIPAC.</p>
+  <div class="box negq"><h3>Garantia pelo número do empenho</h3><form id="neg-f" class="negf"><div class="negw"><input id="neg-in" inputmode="text" placeholder="Número do empenho, fornecedor ou item. Ex.: 2026NE3374, Marte, balança" aria-label="Número da nota de empenho, fornecedor ou item"><div id="neg-sug" class="negs" role="listbox" hidden></div></div><button type="submit" class="btn">Consultar garantia</button></form><p class="mini">Mostra os itens do empenho, a garantia de cada um pelo edital ou termo de referência e até quando ela vale, contando do recebimento.</p><div id="neg-out"></div></div>
+  <h3 style="margin:22px 0 8px">Ou importe a planilha de bens do SIPAC</h3>
+  <p class="mini">Importe uma planilha exportada do SIPAC (CSV ou Excel). A ferramenta liga cada bem ao pregão e ao item comprados (pelo pregão e item, quando a planilha tem essas colunas, ou pelo fornecedor e pela descrição) e calcula até quando vale a garantia. Os dados ficam só neste navegador e não são enviados a ninguém.</p>
   <div class="drop" id="drop"><p><b>Arraste a planilha aqui</b> ou</p><input type="file" id="bfile" accept=".csv,.xlsx,.xls,.ods"><p class="mini">Colunas úteis: tombamento, descrição, fornecedor ou CNPJ, nº do empenho, data de recebimento ou tombamento e, se houver, pregão e item.</p></div>
   <div id="bens-map"></div>
   <div id="bens-out"></div>
@@ -1526,6 +1529,8 @@ function campusLiga(){const cv=$('mcv'),g=cv.getContext('2d'),tt=$('mtt'),st=cv.
  const vc=()=>pede();document.addEventListener('visibilitychange',vc);
  mapaStop=()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',vc);mapaStop=null};
  size();pede()}
+document.addEventListener('submit',e=>{if(e.target.id==='neg-f'){e.preventDefault();$('neg-sug')&&($('neg-sug').hidden=true);bensNE()}});
+document.addEventListener('focusin',e=>{if(e.target.id==='neg-in')neSugLiga()});
 
 /* ---------- busca em todo o portal ---------- */
 async function openNE(ne){await biLoadMeta();const a=+(String(ne).match(/(20\d{2})NE/)||[])[1];if(BI.meta.anos.includes(a))await biEnsure([a]);if(BI.rows.some(r=>r.ne===ne))neDetail(ne);else{const p=NE2P()[ne];if(p)location.hash='#'+slugOf(p)}}
@@ -1910,7 +1915,7 @@ const CRIT={D:['Durabilidade','perde ou tem reduzidas as condições de funciona
 async function catLoad(){if(CAT.d)return CAT.d;if(CAT.p)return CAT.p;CAT.p=fetch('data/catalogo.json').then(r=>r.json()).then(d=>{
   for(const b of d.base){b.tn=b.t.map(t=>norm(t));b.tk=b.t.map(t=>catTok(t));b.txt=norm(b.t.join(' ')+' '+(b.n||'')+' '+(b.rc||'')+' '+(b.rp||''))}
   for(const h of d.hist){h.pn=norm(h.p);h.tk=catTok(h.p)}CAT.vo=new Set(d.base.flatMap(b=>b.tk.flat()).filter(w=>w.length>3));CAT.d=d;return d});return CAT.p}
-const CSTOP=/^(de|da|do|das|dos|para|pra|com|sem|em|no|na|nos|nas|e|ou|o|a|os|as|um|uma|uns|umas|p|c|tipo|modelo|marca|ref|und|un|unid|unidade|cx|pct|kit)$/;
+const CSTOP=/^(pregao|pregoes|ata|atas|vigente|vigentes|licitacao|de|da|do|das|dos|para|pra|com|sem|em|no|na|nos|nas|e|ou|o|a|os|as|um|uma|uns|umas|p|c|tipo|modelo|marca|ref|und|un|unid|unidade|cx|pct|kit)$/;
 /* sinônimos e afins: cada grupo vira um mesmo termo de busca */
 const CSIN=(()=>{const m={};`celular smartphone telefone_movel iphone android|notebook laptop ultrabook chromebook|computador desktop pc cpu microcomputador gabinete_computador|monitor tela_computador display|televisor televisao tv smart_tv|impressora multifuncional|toner cartucho|projetor datashow data_show|caixa_som caixa_acustica alto_falante speaker soundbar|fone headset headphone auricular|microfone mic|camera camara maquina_fotografica fotografica|filmadora camcorder|tripe tripod suporte_tripe|pendrive pen_drive flash_drive|hd_externo disco_externo disco_rigido|cabo cordao_eletrico|extensao filtro_linha regua_tomadas|nobreak no_break ups|estabilizador|roteador router|mouse rato|teclado keyboard|webcam camera_web|cadeira poltrona assento|mesa escrivaninha bancada_trabalho|armario roupeiro|estante prateleira|arquivo gaveteiro|quadro lousa|geladeira refrigerador|frigobar minibar|bebedouro purificador_agua|microondas micro_ondas|ventilador circulador|ar_condicionado split climatizador_split condicionador|fogao cooktop|cafeteira maquina_cafe|liquidificador mixer_cozinha|garrafa_termica termo|lampada bulbo|luminaria refletor_led|vassoura escova_chao|balde tina|detergente lava_loucas|sabao sabonete|caneta esferografica|lapis grafite|grampeador grampeadeira|tesoura|furadeira parafusadeira|chave_fenda chave_philips|martelo marreta|alicate|serra serrote|escada escadinha|carrinho carro_mao|extintor|capacete|luva luvas|oculos_protecao oculos_seguranca|bota calcado_seguranca botina|uniforme jaleco avental|livro obra_literaria|revista periodico|microscopio|balanca|pipeta micropipeta pipetador|vidraria becker bequer|estetoscopio|tensiometro esfigmomanometro|termometro|bola|rede_esporte|instrumento_musical|violao guitarra|teclado_musical piano_digital|veiculo automovel carro|pneu|bateria acumulador|pilha|drone vant|rack|switch comutador|patch_cord|tablet ipad|leitor_codigo scanner_codigo|scanner digitalizador|calculadora|relogio_ponto|fragmentadora picotadora|plastificadora|guilhotina|encadernadora|cofre|lixeira cesto_lixo|tapete capacho|cortina persiana|colchao|travesseiro|lencol|toalha|copo caneca|prato|talher garfo faca colher|panela caldeirao|bandeja|garrafao galao`.split('|').forEach(g=>{const w=g.split(' ');w.forEach(x=>m[x]=w[0])});return m})();
 const CFRASE=[[/\bpen drive\b/g,'pendrive'],[/\bmicro ondas\b/g,'microondas'],[/\bno break\b/g,'nobreak'],[/\bdata show\b/g,'datashow'],[/\bar[ -]condicionado\b/g,'ar_condicionado'],[/\bcaixa (de )?som\b/g,'caixa_som'],[/\bcaixa acustica\b/g,'caixa_som'],[/\balto falante\b/g,'caixa_som'],[/\bhd externo\b/g,'hd_externo'],[/\bdisco (rigido|externo)\b/g,'hd_externo'],[/\bfiltro de linha\b/g,'extensao'],[/\bsem fio\b/g,' '],[/\bwi ?fi\b/g,' '],[/\bgarrafa termica\b/g,'garrafa_termica'],[/\bchave de fenda\b/g,'chave_fenda'],[/\bcarrinho de mao\b/g,'carrinho'],[/\bsmart tv\b/g,'televisor'],[/\btelefone (celular|movel)\b/g,'celular'],[/\bmaquina (fotografica|de foto)\b/g,'camera'],[/\bmaquina de cafe\b/g,'cafeteira'],[/\bpatch cord\b/g,'patch_cord'],[/\bcesto de lixo\b/g,'lixeira'],[/\boculos de (protecao|seguranca)\b/g,'oculos_protecao'],[/\bleitor de codigo( de barras)?\b/g,'leitor_codigo'],[/\brelogio de ponto\b/g,'relogio_ponto'],[/\bobra literaria\b/g,'livro'],[/\bteclado musical\b/g,'teclado_musical'],[/\bpiano digital\b/g,'teclado_musical'],[/\binstrumento musical\b/g,'instrumento_musical']];
@@ -2000,7 +2005,8 @@ const aHora=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-
 const aSalva=()=>{try{localStorage.setItem('pra-chat',JSON.stringify({h:AS.hist.slice(-60),ctx:AS.ctx}))}catch{}};
 /* o que o assistente entende: intenção por palavras aproximadas */
 const AINT=[
- ['ajuda',/^ (oi|ola|ola tudo bem|bom dia|boa tarde|boa noite|ajuda|menu|inicio|comecar|help|o que (voce|vc) (faz|sabe)|como funciona)\b/],
+ ['social',/^ ((oi|ola|opa|e ai|eai|bom dia|boa tarde|boa noite|hey)( (tudo bem|tudo bom|tudo certo|como vai|beleza|blz))?|tudo (bem|bom|certo|joia|tranquilo)|td (bem|bom)|como (vai|voce esta|vc esta|esta|anda)( voce| vc)?|beleza|blz|quem (e|eh) (voce|vc)|qual (e )?(o )?seu nome|(voce|vc) (e|eh) (um )?(robo|humano|ia|bot)|tchau|ate (mais|logo|amanha|breve)|falou|fui|bom trabalho|parabens|muito bom|excelente|top|legal|kkk+|haha+|rs+)\s*$/],
+ ['ajuda',/^ (ajuda|menu|inicio|comecar|help|o que (voce|vc) (faz|sabe)|como funciona|o que posso perguntar)\b/],
  ['obrigado',/^ (obrigad[oa]|valeu|vlw|ok|perfeito|show|otimo|beleza|blz|resolveu)\b/],
  ['contato',/\b(contato|falar com|telefone|e-?mail da dipa|atendente|humano|pessoa|servidor da dipa)\b/],
  ['classificar',/\b(consumo|permanente|natureza( de despesa)?|subelemento|elemento de despesa|classific|enquadr|3\.?3\.?90\.?30|4\.?4\.?90\.?52|339030|449052|empenh(o|ar|a) (como|em qual|em que))\b/],
@@ -2052,13 +2058,22 @@ function aNaoResolveu(q,motivo){AS.miss++;aRegistra(q,motivo);
  if(AS.miss>=2){AS.miss=0;return aBot(`Ainda não consegui resolver isso por aqui. Como a área de compras e patrimônio muda com frequência, o melhor é falar direto com a equipe:<br><b>Divisão de Patrimônio (DIPA/PRA)</b> · <a href="mailto:${DIPA_MAIL}">${DIPA_MAIL}</a><br><span class="mini">Sua pergunta ficou registrada, sem identificação, para a equipe melhorar o assistente.</span>`,[{l:'Escrever para a DIPA',mail:1},{l:'Ver o que eu sei responder',q:'ajuda'}],{semfb:true})}
  return null}
 /* respostas */
-const aSug=()=>[{l:'Notebook é consumo ou permanente?',q:'Notebook é consumo ou permanente?'},{l:'Atas que vencem em 60 dias',q:'Quais atas vencem nos próximos 60 dias?'},{l:'Quanto a UFPB empenhou este ano?',q:'Quanto a UFPB empenhou este ano?'},{l:'Garantia dos notebooks',q:'Qual a garantia dos notebooks?'},{l:'Crédito disponível',q:'Qual o crédito disponível?'},{l:'Quem mais recebeu este ano?',q:'Quais fornecedores mais receberam este ano?'}];
+const aSug=()=>[{l:'HD externo é consumo ou permanente?',q:'HD externo é consumo ou permanente?'},{l:'Atas que vencem em 60 dias',q:'Quais atas vencem nos próximos 60 dias?'},{l:'Quanto a UFPB empenhou este ano?',q:'Quanto a UFPB empenhou este ano?'},{l:'Garantia dos notebooks',q:'Qual a garantia dos notebooks?'},{l:'Crédito disponível',q:'Qual o crédito disponível?'},{l:'Quem mais recebeu este ano?',q:'Quais fornecedores mais receberam este ano?'}];
+function rSocial(n){AS.miss=0;const h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';let t;
+ const pe=/bom dia/.test(n)?'Bom dia':/boa tarde/.test(n)?'Boa tarde':/boa noite/.test(n)?'Boa noite':'';
+ if(/tchau|ate (mais|logo|amanha|breve)|falou|fui/.test(n))return aBot('Até mais! Quando precisar, é só voltar aqui.',[],{semfb:true});
+ if(/kkk|haha|\brs\b/.test(n))return aBot('😄 Em que mais posso ajudar?',aSug().slice(0,3),{semfb:true});
+ else if(/quem (e|eh)|seu nome|robo|humano|\bia\b|\bbot\b/.test(n))t='Sou o <b>Assistente de dados da PRA</b>, um assistente automático do portal, mantido pela Divisão de Patrimônio (DIPA). Respondo com os dados de pregões, atas, garantias e execução orçamentária da UFPB.';
+ else if(/bom trabalho|parabens|muito bom|excelente|top|legal/.test(n))t='Obrigado! Se quiser, posso consultar mais alguma coisa.';
+ else if(/tudo|como (vai|voce|vc|esta|anda)/.test(n))t=`${pe?pe+'! ':/^ (oi|ola|opa|e ai|eai|hey)/.test(n)?'Oi! ':''}Tudo bem, e com você? Em que posso ajudar hoje?`;
+ else t=`${pe||'Olá'}! Em que posso ajudar?`;
+ return aBot(t,aSug().slice(0,4),{semfb:true})}
 function rAjuda(){return aBot(`Olá! Sou o assistente do <b>Portal de dados da PRA</b>. Respondo com os dados do portal (pregões, Tesouro Gerencial, SIPAC, PNCP e Portal da Transparência) e levo você direto à página certa. Posso ajudar com:<ul><li><b>Consumo ou permanente</b>: a natureza e o subelemento de um item para o empenho;</li><li><b>Garantia</b> dos bens e como acionar o fornecedor;</li><li><b>Atas, IRPs e contratos</b> que estão vencendo;</li><li><b>Execução</b>: empenhado, liquidado, pago e crédito disponível, da UFPB ou de uma unidade;</li><li><b>Fornecedores</b>, <b>pregões</b>, itens e preços.</li></ul>Escreva do seu jeito, como falaria com um colega.`,aSug(),{semfb:true})}
 async function rClassificar(q,item){await catLoad();item=item||aItem(q);if(!item||item.length<2){AS.pend={i:'classificar'};return aBot('Qual é o item? Escreva como ele vai no empenho, por exemplo: <i>tripé para câmera</i> ou <i>cabo HDMI 2 metros</i>.',[],{semfb:true})}
  const {B,H}=catBusca(item);const b=B[0];AS.ctx.item=item;
  if(!b){const h=H[0];if(h){const tot=h.nc+h.np,ma=h.nc>=h.np?'C':'P';return aBot(`Não achei <b>${esc(item)}</b> na base de regras, mas a UFPB já empenhou <b>${esc(h.p)}</b> ${tot} ${tot>1?'vezes':'vez'}: ${h.nc} como consumo e ${h.np} como permanente. O mais comum foi <b>${ma==='C'?'consumo '+subF(h.sc):'permanente '+subF(h.sp)}</b>.<br>Para confirmar, aplique os cinco critérios da Portaria STN 448/2002 no classificador.`,[{l:'Abrir no classificador',cat:item},{l:'Responder as cinco perguntas',h:'#catalogo',sc:'cas'}])}
   return null}
- const cr=CRIT[b.k]||['',''];const nome=cap(b.mt||b.t[0]);
+ const cr=CRIT[b.k]||['',''];const nome=cap(b.mt||b.t[0]).replace(/\b(hd|ssd|tv|cd|dvd|usb|gps|pc|led|lcd|hdmi|vga|ups|ar)\b/gi,m=>m.length<3&&!/^(hd|tv|cd|pc)$/i.test(m)?m:m.toUpperCase());
  if(b.c==='D'){const l=catLado(b,item);
   if(!l){AS.pend={i:'classificar_d',b,item};return aBot(`<b>${esc(nome)}</b> pode ser das duas formas, depende do tipo:<br>• <b>Consumo ${subF(b.sc)}</b>: ${esc(b.rc)}<br>• <b>Permanente ${subF(b.sp)}</b>: ${esc(b.rp)}<br>Qual descreve o seu item?`,[{l:'É o de consumo',q:'É o de consumo'},{l:'É o permanente',q:'É o permanente'},{l:'Abrir no classificador',cat:item}],{semfb:true})}
   return aBot(`Pelo que você escreveu, <b>${esc(nome)}</b> é <b>${l==='C'?'consumo':'permanente'}</b>: <b>${subF(l==='C'?b.sc:b.sp)}</b> ${esc(subN(l==='C'?b.sc:b.sp))}.<br><span class="mini">${esc(l==='C'?b.rc:b.rp)}. Critério que decide: ${esc(cr[0])}.</span>`,[{l:'Ver os dois casos no classificador',cat:item}])}
@@ -2085,14 +2100,14 @@ async function rExec(q,o={}){await biLoadMeta();const M=BI.meta,n=aN(q),ult=Math
   return `• <b>${a}</b>: empenhado <b>${fmtM(e)}</b> · liquidado ${fmtM(l)} · pago ${fmtM(p)}${e?` <span class="mini">(${pct(p,e)} pago)</span>`:''}`});
  const quem=un?`<b>${esc(sigla(un))}</b> <span class="mini">(${esc(un)})</span>`:'<b>UFPB</b>';
  const p=new URLSearchParams();p.set('anos',A.join(','));if(un)p.set('ugr',un);
- return aBot(`Execução orçamentária · ${quem}<br>${lin.join('<br>')}<br><span class="mini">Fonte: Tesouro Gerencial, atualizado em ${new Date(M.atualizado).toLocaleDateString('pt-BR')}.${so==='liq'?' Liquidado inclui o pago.':''}</span>`,[{l:'Abrir Empenhos e pagamentos',h:'#bi-empenhos?'+p.toString()},un?{l:'Página da '+sigla(un),h:'#unidade/'+enc_(un)}:{l:'Maiores unidades',q:'Quais unidades mais empenharam em '+A[A.length-1]+'?'},{l:'Crédito disponível'+(un?' da '+sigla(un):''),q:'Crédito disponível'+(un?' da '+sigla(un):'')}])}
+ return aBot(`Execução orçamentária · ${quem}<br>${lin.join('<br>')}`,[{l:'Abrir Empenhos e pagamentos',h:'#bi-empenhos?'+p.toString()},un?{l:'Página da '+sigla(un),h:'#unidade/'+enc_(un)}:{l:'Maiores unidades',q:'Quais unidades mais empenharam em '+A[A.length-1]+'?'},{l:'Crédito disponível'+(un?' da '+sigla(un):''),q:'Crédito disponível'+(un?' da '+sigla(un):'')}])}
 async function rCredito(q){await biLoadMeta();const M=BI.meta,n=aN(q),un=aUnidade(n);const c=M.disp.c,vc=c.indexOf('Crédito Disponível'),uc=c.indexOf('UG Responsável'),nc=c.indexOf('Natureza de Despesa');
  const val=(x,i)=>{const v=x[i];return M.disp.d[i]?(v>=0?M.disp.d[i][v]:''):v};const R=M.disp.r.filter(x=>!un||val(x,uc)===un);const tot=R.reduce((a,x)=>a+(+x[vc]||0),0);
  const por=grp(R,x=>un?val(x,nc)||'Sem natureza':val(x,uc)||'Sem unidade',x=>+x[vc]||0).filter(x=>x[1]>0).slice(0,5);AS.ctx.i='credito';AS.ctx.un=un;
- return aBot(`Crédito disponível ${un?'da <b>'+esc(sigla(un))+'</b>':'da <b>UFPB</b>'}: <b>${fmtR(tot)}</b>.${por.length?`<br>${un?'Por natureza':'Onde está'}:<br>${por.map(([k,v])=>`• ${esc(un?k:sigla(k))}: ${fmtM(v)}`).join('<br>')}`:''}<br><span class="mini">Fonte: Tesouro Gerencial (crédito disponível no exercício). O limite de empenho do MEC não está nessa conta.</span>`,[{l:'Abrir Crédito disponível',h:'#bi-credito'},un?{l:'Execução da '+sigla(un),q:'Quanto a '+sigla(un)+' empenhou este ano?'}:{l:'Execução da UFPB',q:'Quanto a UFPB empenhou este ano?'}])}
+ return aBot(`Crédito disponível ${un?'da <b>'+esc(sigla(un))+'</b>':'da <b>UFPB</b>'}: <b>${fmtR(tot)}</b>.${por.length?`<br>${un?'Por natureza':'Onde está'}:<br>${por.map(([k,v])=>`• ${esc(un?k:sigla(k))}: ${fmtM(v)}`).join('<br>')}`:''}`,[{l:'Abrir Crédito disponível',h:'#bi-credito'},un?{l:'Execução da '+sigla(un),q:'Quanto a '+sigla(un)+' empenhou este ano?'}:{l:'Execução da UFPB',q:'Quanto a UFPB empenhou este ano?'}])}
 async function rRap(q){await biLoadMeta();const M=BI.meta,A=aAnos(aN(q));const com=M.anos.filter(a=>(M.resumo[a]?.rap||0)>0);const a=A.length?A[A.length-1]:Math.max(...com);const s=M.resumo[a]||{};AS.ctx.i='rap';
  if(!(s.rap>0))return aBot(`Não há restos a pagar registrados em ${a} no Tesouro Gerencial.`,[{l:'Abrir Restos a pagar',h:'#bi-rap'}]);
- return aBot(`Restos a pagar em <b>${a}</b> (empenhos de anos anteriores): inscritos ${fmtM(s.rap)} · pagos ${fmtM(s.rapp)} · cancelados ${fmtM(s.rapc)} · <b>a pagar ${fmtM(s.rapa)}</b>.${!A.length&&a<Math.max(...M.anos)?`<br><span class="mini">${Math.max(...M.anos)} ainda não tem restos a pagar lançados no Tesouro Gerencial; mostro o último exercício com dados.</span>`:''}<br><span class="mini">Fonte: Tesouro Gerencial, processados e não processados somados.</span>`,[{l:'Abrir Restos a pagar',h:'#bi-rap'},...com.filter(x=>x!==a).slice(-2).map(x=>({l:'Em '+x,q:'Restos a pagar em '+x}))])}
+ return aBot(`Restos a pagar em <b>${a}</b> (empenhos de anos anteriores): inscritos ${fmtM(s.rap)} · pagos ${fmtM(s.rapp)} · cancelados ${fmtM(s.rapc)} · <b>a pagar ${fmtM(s.rapa)}</b>.${!A.length&&a<Math.max(...M.anos)?`<br><span class="mini">${Math.max(...M.anos)} ainda não tem restos a pagar lançados no Tesouro Gerencial; mostro o último exercício com dados.</span>`:''}`,[{l:'Abrir Restos a pagar',h:'#bi-rap'},...com.filter(x=>x!==a).slice(-2).map(x=>({l:'Em '+x,q:'Restos a pagar em '+x}))])}
 async function rRanking(q){await biLoadMeta();const M=BI.meta,n=aN(q),ult=Math.max(...M.anos),A=aAnos(n),a=A.length?A[A.length-1]:ult;
  if(/fornecedor|empresa|recebe|favorecid/.test(n)){await biEnsure([a]);const L=grp(BI.rows.filter(r=>r.ano===a&&r.tfav==='PESSOA JURIDICA'),r=>r.fav,r=>r.pagt||0).slice(0,7);AS.ctx.i='ranking_f';AS.ctx.anos=[a];
   return aBot(`Fornecedores que mais receberam (pago) em <b>${a}</b>:<br>${L.map(([k,v],i)=>`${i+1}. ${esc(k)}: <b>${fmtM(v)}</b>`).join('<br>')}`,[{l:'Abrir Fornecedores',h:'#fornecedores'},...L.slice(0,2).map(([k])=>({l:k.slice(0,28),h:'#fornecedor/'+enc_(k)}))])}
@@ -2115,19 +2130,95 @@ async function rUnidade(q,un){await biLoadMeta();const M=BI.meta,ult=Math.max(..
  return aBot(`<b>${esc(sigla(un))}</b> <span class="mini">(${esc(un)})</span><br>${v?`Em ${ult}: empenhado <b>${fmtM(v[0])}</b> · liquidado ${fmtM(v[1])} · pago ${fmtM(v[2])}.`:'Sem execução registrada em '+ult+'.'}<br>O que você quer saber dela?`,[{l:'Página da unidade',h:'#unidade/'+enc_(un)},{l:'Crédito disponível',q:'Crédito disponível da '+sigla(un)},{l:'Anos anteriores',q:'Quanto a '+sigla(un)+' empenhou de '+(ult-2)+' a '+ult+'?'}],{semfb:true})}
 function rBusca(q){const R=gsFind(q).slice(0,6);if(!R.length)return null;const acts=R.map(x=>{const id='f'+(++AS.nf);AS.fn[id]=x.go;return {l:(x.g+': '+x.l).slice(0,60),f:id}});
  return aBot(`Encontrei isto no portal para “${esc(q.slice(0,80))}”:`,acts)}
+/* natureza dos pregões: item a item, pelos empenhos reais (4.4.90.52 ou 3.3.90.30) e, sem empenho, pela base do classificador */
+async function natPregoes(sit){await catLoad();const L=D.filter(r=>r.tipo==='Material'&&(!sit||r.situacao===sit));
+ for(const r of L){if(r._nat)continue;const emp={};for(const e of r.empenhos||[])for(const [n] of e.itens||[])emp[n]=(emp[n]||'')+(/^44/.test(String(e.nd))?'P':'C');
+  const c={P:0,C:0,D:0,X:0},exP=[],exC=[];let porEmp=0;
+  for(const i of (r.itens||[]).filter(i=>!/fracass|desert|cancel|anulad/i.test(i.sit||''))){let k;const e=emp[i.n];
+   if(e){porEmp++;k=e.includes('P')&&e.includes('C')?'D':e[0]}else{const b=catBusca(i.d).B[0];k=b&&b.sc_>=4?b.c:'X'}
+   c[k]++;if(k==='P'&&exP.length<4)exP.push(i.d);if(k==='C'&&exC.length<4)exC.push(i.d)}
+  const t=c.P+c.C+c.D;r._nat={nat:!t?'indefinido':c.P/t>=.8?'permanente':c.C/t>=.8?'consumo':'misto',c,exP,exC,porEmp,tot:t+c.X}}
+ return L}
+async function rNatPregoes(q){const n=aN(q),alvo=/consumo/.test(n)&&!/permanente/.test(n)?'consumo':'permanente';const enc=/encerrad|antig|todos|historic/.test(n);
+ const L=await natPregoes(enc?null:'Vigente');const so=L.filter(r=>r._nat.nat===alvo),mi=L.filter(r=>r._nat.nat==='misto'&&(alvo==='permanente'?r._nat.c.P:r._nat.c.C));
+ const li=r=>`• <b>${esc(String(r.pregao).split(/\s*[-(]/)[0])}</b>: ${esc(String(r.objetoPNCP||r.objeto).replace(/^Aquisi[çc][ãa]o de /i,'').slice(0,70))}${r.situacao==='Vigente'?` · vigente até ${esc(r.vigencia)}`:''}`;
+ AS.ctx.i='natureza';AS.ctx.nat={alvo,enc};
+ return aBot(`<b>${so.length} ${so.length===1?'pregão':'pregões'} ${enc?'':'vigentes '}de material ${alvo==='consumo'?'de consumo':'permanente'}</b>${mi.length?`, e mais <b>${mi.length}</b> mistos, com itens ${alvo==='permanente'?'permanentes':'de consumo'} junto com ${alvo==='permanente'?'consumo':'permanentes'}`:''}.${so.length?'<br>'+so.slice(0,8).map(li).join('<br>')+(so.length>8?`<br><span class="mini">e mais ${so.length-8}.</span>`:''):''}`,
+ [...(mi.length?[{l:'Ver os mistos',q:`Quais pregões ${enc?'':'vigentes '}são mistos, com itens ${alvo==='permanente'?'permanentes':'de consumo'}?`}]:[]),{l:alvo==='permanente'?'E os de consumo?':'E os de material permanente?',q:`Quantos pregões ${enc?'':'vigentes '}são de material ${alvo==='permanente'?'de consumo':'permanente'}?`},...(enc?[]:[{l:'Incluir os encerrados',q:`Quantos pregões de material ${alvo}, incluindo os encerrados?`}]),{l:'Abrir Gestão das atas',h:'#atas'}])}
+function rNatMistos(q){const c=AS.ctx.nat||{alvo:'permanente'};return natPregoes(c.enc?null:'Vigente').then(L=>{const mi=L.filter(r=>r._nat.nat==='misto');
+ return aBot(`<b>${mi.length} pregões mistos</b>${c.enc?'':' vigentes'}, com itens permanentes e de consumo:<br>${mi.slice(0,10).map(r=>`• <b>${esc(String(r.pregao).split(/\s*[-(]/)[0])}</b>: ${esc(String(r.objetoPNCP||r.objeto).slice(0,60))} · ${r._nat.c.P} itens permanentes, ${r._nat.c.C} de consumo${r._nat.exP.length?` (ex.: ${esc(r._nat.exP.slice(0,2).join(', ').slice(0,60))})`:''}`).join('<br>')}`,[{l:'Abrir Gestão das atas',h:'#atas'}])})}
+/* garantia pelo número do empenho: NE → itens do pregão → garantia de cada item, contada do recebimento */
+const NEK=ne=>{const m=String(ne||'').match(/(20\d{2})NE0*(\d{1,6})$/i);return m?m[1]+'NE'+m[2].padStart(6,'0'):''};
+function neIdx(){if(BI.neIdx)return BI.neIdx;const m={};for(const r of D)for(const e of r.empenhos||[]){const k=NEK(e.ne);if(k)(m[k]=m[k]||[]).push({r,e})}return BI.neIdx=m}
+function neAcha(txt){const t=String(txt||'').toUpperCase().replace(/\s+/g,' ');const ix=neIdx();
+ let m=/(20\d{2})\s*NE\s*0*(\d{1,6})/.exec(t)||/NE\s*0*(\d{1,6})\s*(?:\/|DE)?\s*(20\d{2})/.exec(t);
+ if(m){const [a,n]=/^20/.test(m[1])?[m[1],m[2]]:[m[2],m[1]];const k=a+'NE'+n.padStart(6,'0');return ix[k]?[k]:[]}
+ m=/\b(\d{1,6})\b/.exec(t.replace(/20\d{2}/g,' '));if(m){const n=m[1].padStart(6,'0');return Object.keys(ix).filter(k=>k.endsWith('NE'+n)).sort().reverse()}return []}
+async function garantiaNE(k){const L=neIdx()[k];if(!L)return null;const out=[];
+ for(const {r,e} of L){const ini=parseBR(e.receb?.[0]?.atest)||parseBR(e.receb?.[0]?.aut)||parseBR(e.liqDt)||null,base=ini?'recebimento':'';
+  for(const [n,q,v] of e.itens||[]){const it=(r.itens||[]).find(i=>i.n===n);if(!it){out.push({r,e,n,q,v,it:null});continue}
+   let g={};try{g=await garantiaItem(r,it,[])}catch{}
+   const meses=g.meses!=null?g.meses:(g.faixa&&g.faixa.length===1?g.faixa[0]:null);const fim=ini&&meses?addMeses(ini,meses):null;
+   const forn=(r.fornecedores||[]).find(f=>f.cnpj===e.cnpj||nomeN(f.nome)===nomeN(e.fav));
+   out.push({r,e,n,q,v,it,g,meses,ini,base,fim,dias:fim?dd(fim):null,forn})}}
+ return out}
+function garCont(f){const c=f?.contato;if(!c)return '';if(typeof c==='string')return c;return [...(c.emails||[]).slice(0,2),...(c.fones||[]).slice(0,2)].join(' · ')}
+function garNEHtml(k,L,curto){const e0=L[0].e,r0=L[0].r;const pr=String(r0.pregao).split(/\s*[-(]/)[0];
+ const lin=L.map(x=>{if(!x.it)return `<li>Item ${x.n}: não localizado no ${esc(pr)}.</li>`;
+  const gl=x.g.lab||(x.meses!=null?x.meses+' meses':x.g.faixa?x.g.faixa.join(' a ')+' meses (varia por item)':x.g.txt||'');
+  const st=x.fim?(x.dias>=0?`<b class="ok">vigente</b> até <b>${x.fim.toLocaleDateString('pt-BR')}</b> (${x.dias} dias)`:`<b class="no">vencida</b> em ${x.fim.toLocaleDateString('pt-BR')}`):x.meses&&!x.ini?'conta a partir do recebimento, que ainda não consta no SIPAC':'';
+  return `<li><b>Item ${x.n}</b> · ${esc(x.it.d.slice(0,90))} · ${x.q} un. · ${fmtR(x.v)}<br>Garantia: <b>${esc(gl||'não identificada no edital/TR')}</b>${x.g.tipo?' · '+esc(x.g.tipo):''}${st?' · '+st:''}${!curto&&x.g.p?` <span class="mini">(${esc(x.r.docs[x.g.d]?.titulo||'documento')}, p. ${x.g.p})</span>`:''}${!curto&&x.g.acionar?`<br><span class="mini">Como acionar: ${esc(String(x.g.acionar).slice(0,220))}</span>`:''}</li>`}).join('');
+ const f=L.find(x=>x.forn)?.forn,c=garCont(f);
+ return `Empenho <b>${esc(k)}</b> · ${esc(pr)} (${esc(String(r0.objetoPNCP||r0.objeto).slice(0,70))})<br>Fornecedor: <b>${esc(e0.fav||'')}</b>${c?' · '+esc(c):''}${L[0].ini?`<br>Recebido em ${L[0].ini.toLocaleDateString('pt-BR')}`:''}<ul>${lin}</ul>`}
+async function rGarantiaNE(q,ks){ks=ks||neAcha(q);if(!ks.length)return aBot('Não achei esse empenho nos pregões do portal. Confira o número (ex.: <i>2026NE003374</i>); se a compra não foi por pregão da UFPB, a garantia está na nota de empenho ou no contrato.',[{l:'Abrir Garantia dos bens',h:'#bens'}],{semfb:true});
+ if(ks.length>1)return aBot(`Achei ${ks.length} empenhos com esse número. Qual deles?`,ks.slice(0,4).map(k=>({l:k,q:'garantia do empenho '+k})),{semfb:true});
+ const L=await garantiaNE(ks[0]);AS.ctx.i='garantia';return aBot(garNEHtml(ks[0],L,true),[{l:'Ver detalhes da garantia',h:'#bens',f:null,ng:ks[0]},{l:'Abrir a nota de empenho',ne:L[0].e.ne}])}
+/* sugestões enquanto digita: número do empenho (parcial ou aproximado), fornecedor ou item */
+function neLista(){if(BI.neL)return BI.neL;const ix=neIdx();BI.neL=Object.entries(ix).map(([k,L])=>{const r=L[0].r,e=L[0].e;const it=(e.itens||[]).map(([n])=>(r.itens||[]).find(i=>i.n===n)?.d||'').filter(Boolean);
+  return {k,a:+k.slice(0,4),num:String(+k.slice(6)),fav:e.fav||'',it,pr:String(r.pregao).split(/\s*[-(]/)[0],dt:parseBR(e.dt),nd:String(e.nd||''),h:norm((e.fav||'')+' '+it.join(' ')+' '+r.pregao)}}).sort((a,b)=>(b.dt||0)-(a.dt||0));return BI.neL}
+const NEQ={q:[]};
+function neSugere(v){NEQ.q=[];const L=neLista(),t=String(v||'').toUpperCase().replace(/\s+/g,'');if(!t)return [];
+ const m=/^(20\d{0,2})?(?:N|NE)?0*(\d*)$/.exec(t.replace(/\//g,''));const out=[];
+ if(m&&(m[1]||m[2])){const ano=m[1]||'',dig=m[2]||'';
+  for(const x of L){const a=String(x.a);let sc=0;
+   if(ano&&!a.startsWith(ano))continue;if(ano.length===4)sc+=2;
+   if(dig){if(x.num===dig)sc+=10;else if(x.num.startsWith(dig))sc+=6;else if(x.num.includes(dig))sc+=3;else if(!ano&&dig.length>=4&&(a+x.num).includes(dig))sc+=2;else continue}
+   out.push([sc,x])}}
+ else{let q=tok(v).map(w=>closest(w)||w);if(!BI.neV){const V=new Set();for(const x of L)for(const w of x.h.split(' '))if(w.length>3)V.add(w);BI.neV=[...V]}
+  q=q.map(w=>{if(w.length<4||L.some(x=>(' '+x.h).includes(' '+w)))return w;let best=w,bd=9;for(const c of BI.neV){if(Math.abs(c.length-w.length)>2||c[0]!==w[0])continue;const d=cLev(w,c,2);if(d<bd){bd=d;best=c}}return bd<=(w.length>6?2:1)?best:w});
+  const inv={};for(const [w,c] of Object.entries(CSIN))(inv[c]=inv[c]||[]).push(w.replace(/_/g,' '));const sin=w=>CSIN[w]!=null?inv[CSIN[w]].filter(z=>z!==w):[];
+  NEQ.q=q.flatMap(w=>[w,...sin(w)]);if(q.length)for(const x of L){const H=' '+x.h,F=' '+norm(x.fav);let sc=0;for(const w of q){if(F.includes(' '+w))sc+=4;else if(H.includes(' '+w))sc+=3;else if(sin(w).some(z=>H.includes(' '+z)))sc+=2.5;else if(w.length>4&&H.includes(' '+w.slice(0,-1)))sc+=1.5;else if(w.length>4&&H.includes(w))sc+=1;else{sc=0;break}}if(sc)out.push([sc,x])}}
+ out.sort((a,b)=>b[0]-a[0]||(b[1].dt||0)-(a[1].dt||0));return out.map(z=>z[1])}
+function neSugLiga(){const inp=$('neg-in'),box=$('neg-sug');if(!inp||inp._lig)return;inp._lig=1;let sel=-1,cur=[];
+ const fecha=()=>{box.hidden=true;sel=-1;inp.setAttribute('aria-expanded','false')};
+ const escolhe=x=>{inp.value=x.k;fecha();bensNE()};
+ const pinta=()=>{const v=inp.value.trim();cur=neSugere(v);if(!v||!cur.length){box.innerHTML=v&&v.length>=3?'<div class="nsv">Nenhum empenho parecido nos pregões do portal.</div>':'';box.hidden=!(v&&v.length>=3);return}
+  const mx=8;box.innerHTML=cur.slice(0,mx).map((x,i)=>`<button type="button" role="option" class="nso${i===sel?' on':''}" data-i="${i}" aria-selected="${i===sel}"><b>${esc(x.k)}</b><span>${(()=>{const i0=x.it.find(d=>NEQ.q.some(w=>(' '+norm(d)).includes(' '+w)))||x.it[0]||'';return esc(i0.slice(0,60))})()}${x.it.length>1?` e mais ${x.it.length-1}`:''}</span><small>${esc(x.fav.slice(0,40))} · ${esc(x.pr)}${x.dt?' · '+x.dt.toLocaleDateString('pt-BR'):''}${/^44/.test(x.nd)?' · permanente':/^33/.test(x.nd)?' · consumo':''}</small></button>`).join('')+(cur.length>mx?`<div class="nsv">e mais ${cur.length-mx}; continue digitando para refinar</div>`:'');box.hidden=false;inp.setAttribute('aria-expanded','true')};
+ inp.setAttribute('role','combobox');inp.setAttribute('aria-autocomplete','list');inp.setAttribute('aria-controls','neg-sug');inp.setAttribute('autocomplete','off');
+ inp.addEventListener('input',()=>{sel=-1;pinta()});inp.addEventListener('focus',()=>{if(inp.value.trim())pinta()});
+ inp.addEventListener('keydown',e=>{if(box.hidden)return;const n=Math.min(8,cur.length);if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%n;pinta()}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+n)%n;pinta()}else if(e.key==='Enter'&&sel>=0){e.preventDefault();escolhe(cur[sel])}else if(e.key==='Escape')fecha()});
+ box.addEventListener('mousedown',e=>{const b=e.target.closest('.nso');if(b){e.preventDefault();escolhe(cur[+b.dataset.i])}});
+ inp.addEventListener('blur',()=>setTimeout(fecha,150))}
+async function bensNE(){const v=$('neg-in').value,o=$('neg-out');let ks=neAcha(v);if(!ks.length&&!/\d{3}/.test(v))ks=neSugere(v).slice(0,4).map(x=>x.k);if(!ks.length){o.innerHTML='<p class="warn">Não achei esse empenho nos pregões do portal. Confira o número, por exemplo <b>2026NE003374</b>. Se a compra não foi por pregão da UFPB, a garantia está na própria nota de empenho ou no contrato.</p>';return}
+ o.innerHTML='<p class="mini">Consultando…</p>';let h='';for(const k of ks.slice(0,4)){const L=await garantiaNE(k);h+=`<div class="box negb">${garNEHtml(k,L,false)}</div>`}o.innerHTML=h}
 /* roteador */
 async function aResponde(q){const n=aN(q);let I=aIntencao(n);const P=AS.pend;AS.pend=null;AS.pend0=P?.i;if(P?.i!=='garantia')AS.ctx.pr=AS.ctx.pr;
+ /* continuação da natureza dos pregões: "e os de consumo?", "e os mistos?" */
+ if(AS.ctx.i==='natureza'&&!P&&n.trim().split(' ').length<=8&&/\b(consumo|permanentes?|mistos?|encerrad\w*|todos)\b/.test(n)&&!aItem(q.replace(/\b(e|os|as|de|material|pregoes?|atas?|consumo|permanentes?|mistos?|encerrad\w*|todos|incluindo|tambem|e os|quais|quantos)\b/gi,'').trim())){const c=AS.ctx.nat;if(/mistos?/.test(n))return rNatMistos(q);return rNatPregoes((/consumo/.test(n)?'consumo':/permanente/.test(n)?'permanente':c.alvo)+(/encerrad|todos/.test(n)||c.enc?' todos':' vigentes'))}
  /* resposta a uma pergunta do assistente */
  if(P&&P.i==='classificar_d'&&!I.filter(x=>x!=='classificar').length){const c=/consumo/.test(n)?'C':/permanente/.test(n)?'P':null;if(c){const b=P.b;AS.miss=0;return aBot(`Então é <b>${c==='C'?'material de consumo':'material permanente'}</b>: <b>${subF(c==='C'?b.sc:b.sp)}</b> ${esc(subN(c==='C'?b.sc:b.sp))}.<br><span class="mini">${esc(c==='C'?b.rc:b.rp)}.</span>`,[{l:'Abrir no classificador',cat:P.item}])}}
  if(P&&!I.length){const t=q.trim();if(P.i==='classificar')return rClassificar(t,aItem(t)||norm(t));if(P.i==='garantia')return await rGarantia(t,aItem(t)||norm(t))||aNaoResolveu(q,'garantia')||rSemGarantia(t);if(P.i==='fornecedor')return rFornecedor(t,aFornecedor('fornecedor '+t));if(P.i==='pregao'){const r=aPregao('pr '+t)||aPregao(t);if(r)return rPregao(t,r);const B=rBusca(t);if(B)return B}if(P.i==='vencedor')return rVencedor(t,aItem(t))||aNaoResolveu(q,'item')}
  /* continuação: "e em 2025?", "e a CT?" */
  const anos=aAnos(n),un=aUnidade(n);if(!I.length&&AS.ctx.i&&(anos.length||un)&&n.trim().split(' ').length<=6){const c=AS.ctx;
   if(c.i==='execucao')return rExec(q,{anos:anos.length?anos:c.anos,un:un||c.un});if(c.i==='credito'&&un)return rCredito('credito '+q);if(c.i==='ranking_u'||c.i==='ranking_f')return rRanking((c.i==='ranking_f'?'fornecedores ':'')+q);if(c.i==='fornecedor'&&anos.length)return rFornecedor(q,c.forn)}
- const ne=/(20\d{2})\s*ne\s*0*(\d{1,6})/.exec(n);if(ne){const k='15306515231'+ne[1]+'NE'+ne[2].padStart(6,'0');return aBot(`Nota de empenho <b>${ne[1]}NE${ne[2].padStart(6,'0')}</b>. Abro o detalhe com valores, itens, liquidação e pagamentos.`,[{l:'Abrir a nota de empenho',ne:k}])}
+ if(/\bne\b|empenho|\d{4}ne\d/.test(n)&&/garantia|assistencia|defeito|quebr|conserto|acionar/.test(n)){const ks=neAcha(q);if(ks.length||/\d/.test(n))return rGarantiaNE(q,ks)}
+ const ne=/(20\d{2})\s*ne\s*0*(\d{1,6})/.exec(n);if(ne){const k='15306515231'+ne[1]+'NE'+ne[2].padStart(6,'0');return aBot(`Nota de empenho <b>${ne[1]}NE${ne[2].padStart(6,'0')}</b>. Abro o detalhe com valores, itens, liquidação e pagamentos.`,[{l:'Abrir a nota de empenho',ne:k},...(neIdx()[ne[1]+'NE'+ne[2].padStart(6,'0')]?[{l:'Garantia dos itens',q:'garantia do empenho '+ne[1]+'NE'+ne[2].padStart(6,'0')}]:[])])}
+ if(I.includes('social'))return rSocial(n);
  if(I.includes('ajuda'))return rAjuda();
- if(I.includes('obrigado')&&I.length===1){AS.miss=0;return aBot('Por nada! Se precisar de mais alguma coisa, é só escrever.',[],{semfb:true})}
+ if(I.includes('obrigado')&&I.length===1){AS.miss=0;return aBot(/obrigad|valeu|vlw/.test(n)?'Por nada! Se precisar de mais alguma coisa, é só escrever.':'Combinado! Se precisar de mais alguma coisa, é só escrever.',[],{semfb:true})}
  if(I.includes('contato'))return aBot(`A <b>Divisão de Patrimônio (DIPA/PRA/UFPB)</b> atende pelo e-mail <a href="mailto:${DIPA_MAIL}">${DIPA_MAIL}</a>. Diga o número do empenho, do processo ou do tombamento para agilizar.`,[{l:'Escrever para a DIPA',mail:1}],{semfb:true});
  const tem=k=>I.includes(k);
+ if(/\b(pregoes?|atas?|licitac\w*|compras)\b/.test(n)&&/\b(permanentes?|consumo|equipamentos?)\b/.test(n)&&/\b(quant[oa]s|quais|lista|liste|existem|ha|tem|temos|abert[oa]s?|vigentes?|ativ[oa]s?|mistos?|em vigor|encerrad[oa]s)\b/.test(n))return /mistos?/.test(n)?rNatMistos(q):rNatPregoes(q);
  if(tem('classificar'))return rClassificar(q);
  if(tem('garvenc'))return rGarVenc(q);
  if(tem('garantia'))return await rGarantia(q)||rSemGarantia(q);
@@ -2144,20 +2235,43 @@ async function aResponde(q){const n=aN(q);let I=aIntencao(n);const P=AS.pend;AS.
  await catLoad();const it=aItem(q);if(it&&it.split(' ').length<=6){const {B}=catBusca(it);if(B[0]&&B[0].sc_>=5)return rClassificar(q,it)}
  return null}
 function rSemGarantia(q){const it=aItem(q);return aBot(`Não achei <b>${esc(it||q)}</b> nos itens dos pregões com garantia registrada. Tente o nome do bem como aparece no pregão, ou o número do pregão.`,[{l:'Ver Garantia dos bens',h:'#bens'}],{semfb:true})}
+async function aLocal(q){let el=await aResponde(q);
+ const conteudo=catTok(q).filter(w=>w.length>3||/\d/.test(w)).length;
+ if(!el&&!conteudo){aBot('Não entendi. Pode escrever a sua dúvida? Por exemplo: <i>HD externo é permanente?</i>, <i>atas que vencem em 30 dias</i> ou <i>quanto o CCS empenhou este ano</i>.',aSug().slice(0,3),{semfb:true})}
+ else if(el)AS.miss=0;else{el=rBusca(q);const nr=aNaoResolveu(q,el?'parcial':'sem resposta');if(!el&&!nr){aBot(`Não entendi bem. Pode dizer de outro jeito? Por exemplo: <i>quanto o CCS empenhou em 2025</i>, <i>garantia da geladeira</i> ou <i>cadeira giratória é permanente?</i>`,[],{semfb:true})}}}
 async function aPergunta(q){q=q.trim();if(!q||AS.ocupado)return;AS.ocupado=true;$('wa-send').disabled=true;aUser(q);const dg=aDigitando();
- try{if(AS.ia&&sample){dg.remove();await aIA(q)}else{await new Promise(r=>setTimeout(r,CALMO?0:260));let el=await aResponde(q);dg.remove();
-  if(el)AS.miss=0;else{el=rBusca(q);const nr=aNaoResolveu(q,el?'parcial':'sem resposta');if(!el&&!nr){aBot(`Não entendi bem. Pode dizer de outro jeito? Por exemplo: <i>quanto o CCS empenhou em 2025</i>, <i>garantia da geladeira</i> ou <i>cadeira giratória é permanente?</i>`,sample?[{l:'Tentar com IA',ia:q}]:[],{semfb:true})}}}}
+ try{const nq=aN(q),soc=/^\s*$/.test(nq)||aIntencao(nq).some(k=>k==='social'||k==='obrigado'&&aIntencao(nq).length===1)||!catTok(q).filter(w=>w.length>3||/\d/.test(w)).length;
+  if(AS.ia&&sample&&!soc){dg.remove();await aIA(q)}else{await new Promise(r=>setTimeout(r,CALMO?0:260));dg.remove();await aLocal(q)}}
  catch(e){dg.remove();aBot('Tive um problema para consultar os dados agora. Tente de novo em instantes.',[],{semfb:true})}
  AS.ocupado=false;$('wa-send').disabled=false}
 /* modo com IA: a IA usa as mesmas consultas do portal como ferramentas */
-const INSTR_A=`Você é o assistente do Portal de dados da Pró-Reitoria de Administração (PRA) da UFPB, mantido pela Divisão de Patrimônio (DIPA). Responda em português do Brasil, curto e orientado à solução: resolva a demanda com passo a passo quando couber.
-Use SEMPRE as ferramentas para consultar os dados (pregões, garantias, atas, execução orçamentária, fornecedores, classificação consumo ou permanente). Nunca invente valores, prazos, fornecedores ou classificações. Cite a fonte (documento e página, ou Tesouro Gerencial).
-Se a pergunta for ambígua, pergunte antes de responder; não presuma. Diferencie dúvida geral de caso específico em andamento. Se não conseguir resolver, indique a DIPA: ${DIPA_MAIL}.
-Classificação de material: siga a Portaria STN 448/2002 (cinco critérios excludentes); o valor sozinho não define a classificação.
+const INSTR_A=`Você é o assistente do Portal de dados da Pró-Reitoria de Administração (PRA) da UFPB, mantido pela Divisão de Patrimônio (DIPA). Fale em português do Brasil, de forma natural, como um servidor experiente que atende bem.
+
+COMO RESPONDER
+1. Responda primeiro. A primeira frase traz a resposta direta: o número, o sim ou não, o prazo, a classificação. Depois, no máximo seis itens curtos de detalhe. Não escreva fonte, glossário, definições de termos nem notas sobre método ou origem dos dados.
+2. Não devolva dúvidas ao usuário. Se a pergunta tiver mais de uma leitura, adote a mais provável no contexto da PRA, responda com ela, deixando a leitura clara na própria frase (ex.: "Há 7 atas vigentes de material permanente"), sem nota à parte. A outra leitura vira uma sugestão no fim.
+3. Só pergunte antes de responder quando nenhuma leitura for razoável (ex.: falta o nome do item) ou quando uma resposta errada levaria a um ato com consequência (empenhar na natureza errada, perder um prazo). Mesmo assim, faça uma única pergunta curta, já com as opções.
+4. Use as ferramentas sempre, e quantas forem precisas, antes de responder. Combine-as: por exemplo, pregoes_por_natureza para pregões de permanente ou consumo; alertas para o que vence; consultar_portal para execução orçamentária; garantia_dos_itens para garantia; classificar_material para um item. Nunca invente valores, prazos, fornecedores ou classificações.
+5. Orientado à solução: quando o usuário quiser fazer algo (acionar garantia, empenhar, aderir a uma ata), dê o passo a passo com quem procurar e o que ter em mãos.
+6. Diferencie dúvida geral de caso específico em andamento (número de empenho, processo, tombamento, "meu notebook"). No caso específico, peça só o dado que falta para localizar.
+7. Não traga pendências ou assuntos que não foram pedidos.
+8. Se depois de duas tentativas não resolver, indique a DIPA: ${DIPA_MAIL}.
+9. Termine SEMPRE com uma linha no formato ">> sugestão 1 | sugestão 2 | sugestão 3": de uma a três perguntas curtas que o usuário provavelmente fará em seguida, escritas como ele escreveria.
+
+VOCABULÁRIO DA PRA
+- Pregão aberto, ativo, em vigor ou vigente = ata de registro de preços vigente (homologada e dentro da vigência). IRP aberta = intenção de registro de preços em andamento. O portal não acompanha pregões ainda em disputa.
+- Material permanente = 4.4.90.52; material de consumo = 3.3.90.30. A natureza de um pregão é a dos seus itens; pregões com os dois tipos são mistos.
+- Classificação de material: Portaria STN 448/2002 (durabilidade, fragilidade, perecibilidade, incorporabilidade e transformabilidade); o valor sozinho não define.
+- Unidade, centro ou setor = UG Responsável no Tesouro Gerencial (CCEN, CT, CCS, Reitoria...). Este ano = o exercício atual.
+
 Hoje é ${today.toLocaleDateString('pt-BR')}.`;
 const TOOLS_A=()=>[...TOOLS,
  {name:'consultar_portal',description:'Responde pelo motor do portal a perguntas sobre execução orçamentária (empenhado, liquidado, pago, crédito disponível, restos a pagar, por ano e por unidade), rankings de unidades e fornecedores, fornecedor específico, garantias que vencem e atas/IRPs/contratos vencendo. Passe a pergunta em linguagem natural, com ano e unidade se houver.',inputSchema:{type:'object',properties:{pergunta:{type:'string'}},required:['pergunta']},
   execute:async({pergunta})=>{const box=document.createElement('div');const keep=AS.hist.length;const lst=$('wa-list');const tmp=document.createElement('div');const real=lst.id;lst.id='';tmp.id='wa-list';box.append(tmp);document.body.append(box);box.hidden=true;let t='';try{const el=await aResponde(pergunta);t=el?el.querySelector('.wa-t').innerText:'Sem resposta no portal.'}finally{box.remove();lst.id=real;AS.hist.length=keep}return t}},
+ {name:'garantia_por_empenho',description:'Dado o número de uma nota de empenho (ex.: 2026NE003374, NE 3374/2026 ou só 3374), devolve os itens empenhados, o pregão, o fornecedor e contato, e a garantia de cada item pelo edital/TR, com a data de recebimento e até quando a garantia vale. Use sempre que a pessoa informar um empenho.',inputSchema:{type:'object',properties:{empenho:{type:'string'}},required:['empenho']},
+  execute:async({empenho})=>{const ks=neAcha(empenho);if(!ks.length)return{erro:'empenho não encontrado nos pregões do portal'};if(ks.length>1)return{varios:ks.slice(0,6),orientacao:'pergunte qual ano'};const L=await garantiaNE(ks[0]);return{empenho:ks[0],pregao:L[0].r.pregao,fornecedor:L[0].e.fav,contato:garCont(L.find(x=>x.forn)?.forn)||null,recebido_em:L[0].ini?L[0].ini.toLocaleDateString('pt-BR'):null,itens:L.map(x=>({item:x.n,descricao:x.it?.d,quantidade:x.q,valor:x.v,garantia:x.g?.lab||(x.meses!=null?x.meses+' meses':x.g?.txt||'não identificada'),tipo:x.g?.tipo||null,como_acionar:x.g?.acionar||null,documento:x.it?x.r.docs[x.g?.d]?.titulo:null,pagina:x.g?.p||null,vale_ate:x.fim?x.fim.toLocaleDateString('pt-BR'):null,dias_restantes:x.dias}))}}},
+ {name:'pregoes_por_natureza',description:'Lista os pregões de material e diz, item a item, se são de material permanente (4.4.90.52), de consumo (3.3.90.30) ou mistos, pelos empenhos já feitos em cada item e, nos itens sem empenho, pelo classificador do portal. Use para perguntas como "quantos pregões de material permanente estão abertos". situacao: "Vigente" (padrão, equivale a aberto/ativo/em vigor) ou "todos".',inputSchema:{type:'object',properties:{situacao:{type:'string'},natureza:{type:'string',description:'permanente, consumo, misto ou vazio para todos'}}},
+  execute:async({situacao,natureza})=>{const L=await natPregoes(/todos|encerr/i.test(situacao||'')?null:'Vigente');const F=L.filter(r=>!natureza||r._nat.nat===natureza);const cont={};for(const r of L)cont[r._nat.nat]=(cont[r._nat.nat]||0)+1;return{criterio:'situação '+(situacao||'Vigente')+'; natureza pelos empenhos de cada item e, sem empenho, pelo classificador',contagem:cont,pregoes:F.slice(0,25).map(r=>({pregao:r.pregao,objeto:String(r.objetoPNCP||r.objeto).slice(0,90),vigencia:r.vigencia,situacao:r.situacao,natureza:r._nat.nat,itens_permanentes:r._nat.c.P,itens_consumo:r._nat.c.C,itens_depende:r._nat.c.D,exemplos_permanentes:r._nat.exP,exemplos_consumo:r._nat.exC}))}}},
  {name:'classificar_material',description:'Classifica um material como consumo (3.3.90.30) ou permanente (4.4.90.52) pela base do portal (Portaria STN 448/2002) e pelo histórico de empenhos da UFPB. Devolve subelemento, critério, casos que dependem do tipo e o histórico.',inputSchema:{type:'object',properties:{item:{type:'string'}},required:['item']},
   execute:async({item})=>{await catLoad();const {B,H}=catBusca(item);return{base:B.slice(0,3).map(b=>({termo:b.mt||b.t[0],classificacao:b.c==='C'?'consumo':b.c==='P'?'permanente':'depende do tipo',subelemento:b.c==='D'?{consumo:subF(b.sc)+' '+subN(b.sc),quando_consumo:b.rc,permanente:subF(b.sp)+' '+subN(b.sp),quando_permanente:b.rp}:subF(b.s)+' '+subN(b.s),criterio:(CRIT[b.k]||[''])[0],orientacao:b.n})),historico_ufpb:H.slice(0,5).map(h=>({item:h.p,vezes_consumo:h.nc,vezes_permanente:h.np,preco_mediano_consumo:h.mc,preco_mediano_permanente:h.mp}))}}}];
 /* texto da IA em HTML simples: títulos, listas, negrito; nada de HTML vindo da IA */
@@ -2167,12 +2281,14 @@ function aMd(t){const L=esc(String(t||'').trim()).split('\n');let h='',lista=nul
  fecha();return h}
 async function aIA(q){const el=aBot('<span class="mini">Consultando os dados…</span>',[],{semfb:true,ia:true});const t=el.querySelector('.wa-t');AS.hia=AS.hia||[];AS.hia.push({role:'user',content:q});
  const msgs=AS.hia.map((m,i)=>i===0?{role:'user',content:INSTR_A+'\n\nPergunta: '+m.content}:m);
- try{const res=await sample(msgs,{tools:TOOLS_A(),cache:false,onText:({text})=>{t.textContent=text}});t.innerHTML=aMd(res.text);AS.hia.push({role:'assistant',content:res.text});el._m.h=t.innerHTML;aSalva()}
- catch(e){t.textContent=e.code==='rate_limited'?'Muitas perguntas seguidas. Aguarde um pouco e tente de novo.':'Não consegui usar a IA agora. Desligue a IA para responder pelos dados do portal.';AS.hia.pop()}}
+ try{const res=await Promise.race([new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('tempo'),{code:'timeout'})),45000)),sample(msgs,{tools:TOOLS_A(),cache:false,onText:({text})=>{t.textContent=String(text).replace(/\n?\s*>>[^\n]*$/,'')}})]);let tx=String(res.text||'');const sm=/\n?\s*>>\s*(.+)\s*$/.exec(tx);let sg=[];if(sm){tx=tx.slice(0,sm.index);sg=sm[1].split('|').map(x=>x.trim().replace(/^["“]|["”]$/g,'')).filter(x=>x&&x.length<=90).slice(0,3)}
+  t.innerHTML=aMd(tx);AS.hia.push({role:'assistant',content:res.text});el._m.h=t.innerHTML;if(sg.length){el._m.a=sg.map(x=>({l:x,q:x}));const d=document.createElement('div');d.innerHTML=aAcoes(el._m.a);const ac=d.firstElementChild;if(ac)t.after(ac)}aSalva()}
+ catch(e){AS.hia.pop();el.remove();const k=AS.hist.lastIndexOf(el._m);if(k>=0)AS.hist.splice(k,1);await aLocal(q)}}
 /* ações dos botões */
 function aAcao(a){if(a.q)return aPergunta(a.q);if(a.ia){const v=AS.ia;AS.ia=true;aPergunta(a.ia).finally(()=>{AS.ia=v});return}
  if(a.mail){location.href='mailto:'+DIPA_MAIL;return}if(a.ne)return openNE(a.ne);if(a.f&&AS.fn[a.f])return AS.fn[a.f]();
  if(a.cat){CAT.q=a.cat;location.hash='#catalogo';return}if(a.prd)return;
+ if(a.ng){location.hash='#bens';setTimeout(()=>{const i=$('neg-in');if(i){i.value=a.ng;bensNE()}},500);return}
  if(a.h){location.hash=a.h;if(a.sc)setTimeout(()=>$(a.sc)?.scrollIntoView({block:'start'}),900)}}
 async function aPendentes(){const box=$('wa-pend');if(!box||!DB)return;try{const s=await DB.collection('assistente').get();const L=s.docs.map(d=>d.data()).sort((a,b)=>b.quando-a.quando);
  if(!L.length){box.hidden=true;return}box.hidden=false;const g=grp(L,x=>{const w=aItem(x.q).split(' ').filter(z=>z.length>3);return w[0]||'outras'},()=>1).slice(0,12);
@@ -2184,11 +2300,11 @@ function vChatNovo(){if(AS.lig){aPendentes();return}AS.lig=1;
  $('wa-in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('wa-f').requestSubmit()}};
  $('wa-in').oninput=e=>{const t=e.target;t.style.height='';t.style.height=Math.min(t.scrollHeight,140)+'px'};
  L.addEventListener('click',e=>{const b=e.target.closest('.wa-ac');if(b){const m=b.closest('.wa-m')._m;const a=m.a[+b.dataset.i];if(a)aAcao(a);return}
-  const f=e.target.closest('[data-fb]');if(f){const box=f.closest('.wa-fb'),m=f.closest('.wa-m')._m;m.fb=false;aSalva();if(f.dataset.fb==='1'){AS.miss=0;box.innerHTML='<span>Que bom!</span>'}else{box.innerHTML='<span>Obrigado por avisar.</span>';const pq=[...AS.hist].reverse().find((x,i,arr)=>x.r==='u'&&AS.hist.indexOf(x)<AS.hist.indexOf(m));const nr=aNaoResolveu(pq?.t||'','nao resolveu');if(!nr)aBot('Vamos tentar de novo: me diga com outras palavras o que você precisa, ou informe o número do empenho, do processo ou do pregão.',sample?[{l:'Tentar com IA',ia:pq?.t||''}]:[],{semfb:true})}}});
+  const f=e.target.closest('[data-fb]');if(f){const box=f.closest('.wa-fb'),m=f.closest('.wa-m')._m;m.fb=false;aSalva();if(f.dataset.fb==='1'){AS.miss=0;box.innerHTML='<span>Que bom!</span>'}else{box.innerHTML='<span>Obrigado por avisar.</span>';const pq=[...AS.hist].reverse().find((x,i,arr)=>x.r==='u'&&AS.hist.indexOf(x)<AS.hist.indexOf(m));const nr=aNaoResolveu(pq?.t||'','nao resolveu');if(!nr)aBot('Vamos tentar de novo: me diga com outras palavras o que você precisa, ou informe o número do empenho, do processo ou do pregão.',[],{semfb:true})}}});
  $('wa-novo').onclick=()=>{AS.hist=[];AS.ctx={};AS.hia=[];AS.miss=0;AS.pend=null;aSalva();L.innerHTML='';rAjuda()};
- const tg=$('wa-ia');if(sample){tg.hidden=false;tg.onclick=()=>{AS.ia=!AS.ia;tg.setAttribute('aria-pressed',AS.ia);$('wa-st').textContent=AS.ia?'respondendo com IA e os dados do portal':'responde pelos dados do portal'}}
+ if(sample){AS.ia=true;$('wa-st').textContent='responde com IA e os dados do portal'}
  aPendentes()}
-window.claude?.use?.('sample').then(s=>{if(s&&$('wa-ia')&&AS.lig){$('wa-ia').hidden=false;$('wa-ia').onclick=()=>{AS.ia=!AS.ia;$('wa-ia').setAttribute('aria-pressed',AS.ia);$('wa-st').textContent=AS.ia?'respondendo com IA e os dados do portal':'responde pelos dados do portal'}}}).catch(()=>{});
+window.claude?.use?.('sample').then(s=>{if(s&&AS.lig){AS.ia=true;$('wa-st').textContent='responde com IA e os dados do portal'}}).catch(()=>{});
 
 /* ---------- capa: entrada em tela cheia, com vídeo, história em capítulos e acesso ao painel ---------- */
 const CAPA={stop:null};
