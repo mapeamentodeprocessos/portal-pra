@@ -52,7 +52,7 @@ jobs:
           git config user.name "Portal PRA (atualização automática)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data tools/estado
-          if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Atualização semanal dos dados ($(date -u +%Y-%m-%d))" && git push; fi
+          if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Atualização semanal dos dados ($(date -u +%Y-%m-%d))" && git pull -q --rebase origin main && git push; fi
 
       - name: Resumo da semana
         if: always()
