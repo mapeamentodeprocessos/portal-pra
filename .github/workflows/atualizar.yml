@@ -1,0 +1,76 @@
+# Atualização semanal do Portal de dados da PRA
+# Toda segunda às 07h37 (Brasília) e também pelo botão "Run workflow" na aba Actions.
+# Coleta os dados (planilha, PNCP, site da PRA, SIGov, SIPAC, Portal da Transparência e Tesouro Gerencial),
+# confere todas as páginas do portal e só grava os dados novos se a autoconferência aprovar.
+name: Atualizar dados do portal
+
+on:
+  schedule:
+    - cron: "37 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-por poppler-utils
+          pip install -q pypdf playwright google-auth requests
+          python -m playwright install --with-deps chromium
+
+      - name: Baixar a planilha de pregões
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PLANILHA_ID: ${{ vars.PLANILHA_ID }}
+        run: python -I tools/baixar_planilha.py sheets.json
+
+      - name: Coletar, processar e conferir
+        run: python -I tools/atualizar.py --sheets sheets.json --estado tools/estado --anterior data/pregoes.json --saida saida --site .
+
+      - name: Gravar os dados novos
+        run: |
+          test -d saida/publicar || { echo "Nada para publicar"; exit 1; }
+          cp -r saida/publicar/. .
+          git config user.name "Portal PRA (atualização automática)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data tools/estado
+          if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Atualização semanal dos dados ($(date -u +%Y-%m-%d))" && git push; fi
+
+      - name: Resumo da semana
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -I tools/resumo.py . saida/relatorio.json > resumo.md || echo "# Resumo indisponível" > resumo.md
+          if [ "${{ job.status }}" != "success" ]; then printf '\n> ⚠️ A atualização não terminou. Os dados do portal continuam os da semana anterior. Veja o registro da execução: %s\n' "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> resumo.md; fi
+          cat resumo.md >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --title "Resumo semanal – $(TZ=America/Sao_Paulo date +%d/%m/%Y)" --body-file resumo.md || true
+
+      - name: Guardar fotos da autoconferência
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conferencia
+          path: |
+            saida/conferencia
+            saida/relatorio.json
+          retention-days: 14
+          if-no-files-found: ignore

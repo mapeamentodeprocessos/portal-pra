@@ -1,0 +1,250 @@
+# Base curada de classificação: consumo (3.3.90.30) × permanente (4.4.90.52)
+# termos (separados por ;) | classe C=consumo P=permanente D=depende | subelemento (D: consumo>permanente) | critério | nota
+# critérios da Portaria STN 448/2002, art. 3º: D durabilidade, F fragilidade, P perecibilidade, I incorporabilidade, T transformabilidade; + permanente (não perde a identidade e dura mais de 2 anos); L Lei 10.753/2003
+## Expediente
+papel a4;papel sulfite;papel oficio;resma de papel|C|33903016|D|Consumido no uso.
+caneta;caneta esferografica;caneta marca texto;marca-texto;pincel atomico;marcador permanente|C|33903016|D|Consumido no uso.
+lapis;lapiseira;grafite;borracha escolar;apontador|C|33903016|D|Consumido ou de curta duração.
+grampeador de mesa;grampeador pequeno|C|33903016|F|Material de pequeno porte e baixo valor de expediente; grampeadores industriais de grande porte vão para 4.4.90.52.36.
+grampeador industrial;grampeador de grande capacidade;grampeador eletrico|P|44905236|+|Máquina de escritório durável.
+grampo para grampeador;clips;clipe;percevejo;alfinete de mapa|C|33903016|D|Consumido no uso.
+perfurador de papel;furador de papel|C|33903016|F|Expediente de pequeno porte; perfuradores industriais vão para 4.4.90.52.36.
+tesoura de escritorio;estilete;regua;esquadro;transferidor;compasso escolar|C|33903016|D|Expediente de uso individual e curta duração.
+cola branca;cola bastao;fita adesiva;fita durex;fita crepe;fita dupla face|C|33903016|D|Consumida no uso.
+envelope;pasta suspensa;pasta catalogo;pasta aba elastico;pasta az;fichario;classificador|C|33903016|D|Desgaste rápido no uso.
+agenda;bloco de notas;caderno;post-it;bloco adesivo;livro ata;livro de protocolo|C|33903016|D|Consumido no uso.
+carimbo;almofada para carimbo;tinta para carimbo;numerador manual;datador|C|33903016|D|Material de expediente.
+quadro branco;lousa branca;quadro de vidro|P|44905242|+|Mobiliário durável (quadro fixo); quadros pequenos de uso pessoal podem ser consumo.
+apagador de quadro;pincel para quadro branco;giz|C|33903016|D|Consumido no uso.
+quadro de avisos;quadro de cortica;quadro feltro|P|44905242|+|Mobiliário durável.
+calculadora de mesa;calculadora de bolso|D|33903016>44905236|F|consumo: calculadora simples de bolso, baixo custo e vida curta || permanente: calculadora de mesa com bobina, científica ou financeira de maior valor e durabilidade
+porta-lapis;porta-clips;bandeja para documentos;caixa arquivo;organizador de mesa|C|33903016|F|Material de expediente frágil, de pequeno valor.
+## TIC (processamento de dados)
+computador;microcomputador;desktop;estacao de trabalho;all in one|P|44905241|+|Equipamento de TIC durável.
+notebook;laptop;ultrabook;chromebook|P|44905241|+|Equipamento de TIC durável.
+tablet;ipad|P|44905241|+|Equipamento de TIC durável (tablets de uso institucional são tombados).
+monitor;monitor de video;tela de computador|P|44905235|+|Periférico durável que mantém a identidade.
+servidor de rede;servidor rack;storage;unidade de armazenamento em rede;nas|P|44905243|+|Equipamento de TIC durável.
+impressora;impressora laser;impressora jato de tinta;multifuncional;impressora 3d;impressora termica;impressora de etiquetas;plotter|P|44905245|+|Equipamento durável.
+scanner;digitalizador de documentos|P|44905235|+|Equipamento durável.
+switch;roteador;access point;ponto de acesso;firewall;modem;transceiver gbic|P|44905237|+|Ativo de rede durável.
+nobreak;no-break;ups|P|44905235|+|Equipamento durável.
+estabilizador de tensao;estabilizador|D|33903017>44905235|D|consumo: estabilizador pequeno de baixo custo, quando a unidade o trata como suprimento || permanente: estabilizador/nobreak de maior potência e durabilidade (regra geral)
+teclado;mouse;teclado e mouse|C|33903017|D|Periférico de desgaste rápido e baixo valor; teclados especiais (braile, industriais) podem ser permanentes.
+webcam;camera web|C|33903017|F|Periférico simples de baixo valor; câmeras de videoconferência profissionais vão para 4.4.90.52.33.
+headset;fone de ouvido;fone com microfone|C|33903017|F|Frágil e de vida curta.
+pen drive;pendrive;cartao de memoria;cartao sd;micro sd|C|33903017|F|Mídia de pequeno porte, frágil.
+hd externo;disco rigido externo;ssd externo|D|33903017>44905235|F|consumo: HD/SSD externo portátil de baixa capacidade e valor || permanente: unidades de armazenamento de alta capacidade e valor relevante, quando a DIPA orientar o tombamento
+hd interno;disco rigido;ssd;memoria ram;placa mae;processador;placa de video;fonte de alimentacao para computador;cooler|C|33903017|I|Peça que se incorpora ao equipamento.
+cartucho de tinta;toner;refil de tinta;fita para impressora;ribbon;cilindro fotocondutor;unidade de imagem|C|33903017|D|Suprimento consumido.
+cabo de rede;cabo utp;patch cord;conector rj45;cabo hdmi;cabo usb;cabo vga;adaptador hdmi;extensor hdmi|C|33903017|I|Acessório/peça de ligação, de baixo valor.
+mouse pad;apoio de punho;suporte para notebook;suporte para monitor|C|33903017|F|Acessório de pequeno valor.
+dock station;docking station;hub usb;adaptador usb|C|33903017|F|Acessório de pequeno valor; docks de alto valor podem ser tombados conforme orientação.
+leitor de codigo de barras;coletor de dados|P|44905235|+|Equipamento durável.
+leitor de cartao;leitor biometrico;token;certificado digital em token|C|33903017|F|Dispositivo de pequeno valor/uso pessoal.
+software;licenca de software;antivirus|C|33903017|D|Licença não é bem físico (cessão de uso costuma ser 3.3.90.40); software de prateleira de curta validade é consumo.
+rack para servidor;rack de parede;rack 19 polegadas|P|44905237|+|Estrutura durável de TIC.
+patch panel;organizador de cabos;regua de tomadas para rack|C|33903017|I|Incorpora-se à infraestrutura.
+telefone ip;aparelho telefonico;telefone fixo;telefone sem fio|P|44905247|+|Equipamento de telefonia durável.
+celular;smartphone;aparelho celular|P|44905247|+|Equipamento durável.
+capa para celular;pelicula para celular;bateria para notebook;bateria de notebook;bateria para celular;fonte para notebook;suporte para celular;suporte veicular para celular;suporte de mesa para celular;bastao de selfie;carregador de celular;cabo de carregador|C|33903017|F|Acessório frágil e de pequeno valor.
+## Áudio, vídeo e foto
+camera fotografica;maquina fotografica;camera digital;camera dslr;camera mirrorless|P|44905233|+|Equipamento durável.
+filmadora;camera de video;camcorder|P|44905233|+|Equipamento durável.
+projetor;projetor multimidia;datashow;data show|P|44905233|+|Equipamento durável.
+lampada para projetor|C|33903029|I|Peça de reposição.
+tela de projecao;telao|P|44905233|+|Equipamento durável.
+televisor;televisao;smart tv;tv|P|44905233|+|Equipamento durável.
+caixa de som;caixa acustica;alto-falante;soundbar|D|33903029>44905233|F|consumo: caixinha de som simples para computador, de baixo valor || permanente: caixas acústicas amplificadas, sistemas de som e soundbars
+microfone|D|33903029>44905233|F|consumo: microfone simples de lapela ou de computador, de baixo valor || permanente: microfones profissionais, sem fio com receptor, de estúdio
+mesa de som;mixer de audio;amplificador;receptor de audio;equalizador|P|44905233|+|Equipamento durável.
+tripe|D|33903029>44905233|F|consumo: tripé para celular, mini tripé e bastão de selfie, frágeis e de baixo custo || permanente: tripé profissional para câmera fotográfica ou filmadora, com cabeça e estrutura metálica
+tripe para celular;mini tripe;bastao de selfie;pau de selfie|C|33903029|F|Acessório frágil e de baixo custo.
+tripe para camera;tripe profissional;tripe para filmadora|P|44905233|+|Acessório durável de equipamento de vídeo/foto.
+ring light;iluminador led para video;softbox|D|33903029>44905233|F|consumo: ring light pequeno de mesa ou para celular || permanente: iluminação profissional de estúdio
+lente objetiva;lente fotografica|P|44905233|+|Acessório durável e de valor relevante.
+flash fotografico|P|44905233|+|Equipamento durável.
+bateria para camera;cartao de memoria para camera;filtro de lente;bolsa para camera;alça de camera|C|33903029|F|Acessório de reposição/frágil.
+gimbal;estabilizador de camera|D|33903029>44905233|F|consumo: estabilizador simples para celular || permanente: gimbal profissional para câmera
+drone|P|44905233|+|Equipamento durável.
+fone de ouvido profissional;monitor de audio|P|44905233|+|Equipamento de áudio profissional.
+cabo p10;cabo xlr;cabo de audio;conector p2;adaptador de audio|C|33903029|I|Acessório de ligação.
+## Mobiliário
+cadeira;cadeira giratoria;cadeira fixa;cadeira de escritorio;poltrona|P|44905242|+|Mobiliário durável.
+cadeira plastica;cadeira de plastico empilhavel|D|33903099>44905242|F|consumo: cadeira plástica simples, frágil e de baixo valor, quando a DIPA orientar || permanente: regra geral para cadeiras de uso duradouro
+mesa;mesa de escritorio;mesa de reuniao;mesa redonda;escrivaninha;bancada|P|44905242|+|Mobiliário durável.
+armario;armario de aco;armario alto;armario baixo;guarda-volumes|P|44905242|+|Mobiliário durável.
+estante;estante de aco;prateleira de aco;estante para livros|P|44905242|+|Mobiliário durável.
+arquivo de aco;arquivo deslizante;gaveteiro;gaveteiro movel|P|44905242|+|Mobiliário durável.
+sofa;longarina;banco de espera;puff|P|44905242|+|Mobiliário durável.
+carteira escolar;cadeira universitaria;conjunto aluno|P|44905242|+|Mobiliário durável.
+divisoria;biombo;painel divisoria|D|33903024>44905242|T|consumo: divisórias fixas sob medida, incorporadas ao imóvel (transformabilidade/incorporabilidade) || permanente: biombos e painéis móveis que mantêm a identidade
+persiana;cortina;blackout|C|33903024|I|Incorpora-se ao imóvel; desgaste.
+tapete;capacho;passadeira|C|33903020|D|Desgaste no uso.
+porta-guarda-chuva;lixeira;cesto de lixo;cinzeiro|C|33903022|F|Utensílio simples de baixo valor; lixeiras grandes de aço/contêineres podem ser permanentes.
+lixeira grande;conteiner de lixo;coletor de residuos de 240 litros|P|44905234|+|Equipamento durável.
+suporte para tv;suporte de parede para projetor|C|33903024|I|Incorpora-se ao imóvel.
+cofre|P|44905242|+|Mobiliário durável.
+claviculario;quadro de chaves|P|44905242|+|Mobiliário durável.
+## Eletrodomésticos e copa
+geladeira;refrigerador;frigobar;freezer|P|44905212|+|Aparelho doméstico durável.
+fogao;cooktop;forno eletrico;forno de micro-ondas;micro-ondas|P|44905212|+|Aparelho doméstico durável.
+bebedouro;purificador de agua;filtro de agua eletrico|P|44905212|+|Aparelho durável.
+filtro de barro;vela de filtro;refil de purificador|C|33903021|F|Frágil ou de reposição.
+cafeteira;cafeteira eletrica|D|33903021>44905212|F|consumo: cafeteira doméstica simples de baixo valor || permanente: cafeteiras industriais e máquinas de café expresso
+garrafa termica;jarra;bule|C|33903021|F|Utensílio frágil.
+liquidificador;batedeira;espremedor de frutas;processador de alimentos|D|33903021>44905212|F|consumo: modelos domésticos simples de baixo valor || permanente: modelos industriais ou de alta potência
+sanduicheira;torradeira;chaleira eletrica|C|33903021|F|Eletroportátil de baixo valor e vida curta.
+ventilador;ventilador de teto;ventilador de mesa;circulador de ar|P|44905212|+|Aparelho durável.
+ar condicionado;aparelho de ar condicionado;split|P|44905212|+|Aparelho durável (unidades centrais/VRF podem ser obra ou instalação).
+climatizador;umidificador de ar;desumidificador|P|44905212|+|Aparelho durável.
+aspirador de po;enceradeira;lavadora de alta pressao|P|44905212|+|Aparelho durável.
+ferro de passar|C|33903021|F|Eletroportátil de baixo valor.
+copo;xicara;prato;talher;faca de cozinha;garfo;colher;bandeja de cozinha|C|33903021|F|Utensílio frágil.
+panela;frigideira;caldeirao;assadeira;forma de bolo|C|33903021|D|Utensílio de copa e cozinha.
+panela industrial;caldeirao industrial;fogao industrial;forno industrial;fritadeira industrial;chapa industrial|P|44905212|+|Equipamento de cozinha industrial durável.
+fritadeira eletrica;air fryer|D|33903021>44905212|F|consumo: fritadeira doméstica de baixo valor || permanente: fritadeira industrial
+copo descartavel;prato descartavel;guardanapo;papel toalha;filtro de cafe|C|33903021|D|Descartável.
+cafe;acucar;adocante;cha|C|33903007|P|Gênero alimentício perecível.
+agua mineral;galao de agua|C|33903007|P|Gênero alimentício.
+## Limpeza
+detergente;desinfetante;agua sanitaria;sabao;alcool em gel;alcool 70;sabonete liquido;limpa vidros|C|33903022|P|Produto consumido.
+vassoura;rodo;pa de lixo;balde;esfregao;mop;pano de chao;flanela;esponja|C|33903022|D|Desgaste rápido.
+saco de lixo;papel higienico;papel toalha interfolha|C|33903022|D|Descartável.
+dispensador de sabonete;dispenser de papel;saboneteira|C|33903022|F|Utensílio simples de baixo valor.
+carrinho de limpeza;carro funcional de limpeza|P|44905234|+|Equipamento durável.
+## Ferramentas e oficina
+martelo;chave de fenda;chave philips;alicate;chave inglesa;serrote;formao;lima;trena;nivel de bolha|C|33903042|D|Ferramenta manual de pequeno porte, de desgaste.
+jogo de chaves;kit de ferramentas;maleta de ferramentas|D|33903042>44905238|D|consumo: jogos simples de ferramentas manuais || permanente: kits completos de alto valor e grande durabilidade, quando a DIPA orientar
+furadeira;parafusadeira;esmerilhadeira;lixadeira;serra circular;serra tico-tico;tupia;soprador termico|P|44905238|+|Máquina-ferramenta elétrica durável.
+broca;disco de corte;lixa;serra para serra copo;bit de parafusadeira|C|33903042|D|Acessório consumido no uso.
+torno mecanico;fresadora;prensa;compressor de ar;maquina de solda;inversora de solda|P|44905238|+|Máquina de oficina durável.
+eletrodo de solda;arame de solda;vareta de solda|C|33903042|T|Consumido no uso.
+escada;escada de aluminio;escada extensiva|P|44905234|+|Equipamento durável.
+carrinho de mao;carrinho de carga;paleteira;transpaleteira|P|44905234|+|Equipamento durável.
+multimetro;alicate amperimetro;testador de cabos|D|33903042>44905204|F|consumo: multímetro e testador simples de baixo valor || permanente: instrumentos de medição de precisão e de maior valor
+parafuso;porca;arruela;prego;bucha;rebite|C|33903024|I|Incorpora-se ao bem.
+## Manutenção de imóveis e instalações
+tinta;tinta acrilica;massa corrida;selador;verniz;solvente|C|33903024|T|Transformado no uso.
+cimento;areia;brita;argamassa;rejunte;tijolo;bloco de concreto;telha|C|33903024|T|Transformado/incorporado ao imóvel.
+cano pvc;tubo pvc;conexao pvc;joelho;luva;registro hidraulico;torneira;sifao;valvula de descarga;boia de caixa d agua|C|33903024|I|Incorpora-se ao imóvel.
+caixa d agua;reservatorio de agua|D|33903024>44905239|I|consumo: quando instalada e incorporada ao imóvel || permanente: reservatório móvel que mantém a identidade
+fechadura;cadeado;macaneta;dobradica;trinco;mola de porta|C|33903024|I|Incorpora-se ao imóvel.
+porta;janela;vidro;espelho de parede;piso;revestimento ceramico;forro|C|33903024|I|Incorpora-se ao imóvel.
+vaso sanitario;pia;lavatorio;cuba;chuveiro|C|33903024|I|Incorpora-se ao imóvel.
+## Elétrico e eletrônico
+lampada;lampada led;tubular led;reator;soquete|C|33903026|D|Vida útil curta ou peça de reposição.
+luminaria;refletor;holofote|D|33903026>44905239|I|consumo: luminárias e refletores instalados no imóvel (incorporam-se) || permanente: refletores e luminárias portáteis que mantêm a identidade
+fio eletrico;cabo eletrico;cabo pp;eletroduto;disjuntor;tomada;interruptor;quadro de distribuicao;fusivel|C|33903026|I|Incorpora-se à instalação.
+extensao eletrica;filtro de linha;regua de tomadas;benjamim;adaptador de tomada|C|33903026|F|Acessório de baixo valor.
+pilha;bateria alcalina;bateria recarregavel|C|33903026|D|Consumida no uso.
+carregador de pilhas|C|33903026|F|Acessório de baixo valor.
+gerador;grupo gerador;gerador de energia|P|44905230|+|Máquina energética durável.
+inversor solar;placa solar;painel fotovoltaico|P|44905230|+|Equipamento energético (quando instalado como sistema, pode ser obra/instalação).
+transformador de energia|P|44905230|+|Equipamento durável.
+fonte de alimentacao de bancada;fonte dc de laboratorio|P|44905208|+|Equipamento de laboratório durável.
+fonte de alimentacao;fonte chaveada;carregador de notebook|C|33903026|I|Peça/acessório de reposição.
+componente eletronico;resistor;capacitor;transistor;circuito integrado;placa arduino;sensor eletronico;protoboard;led|C|33903026|T|Transformado ou incorporado em montagens.
+osciloscopio;gerador de funcoes;analisador de espectro;fonte de bancada programavel|P|44905204|+|Instrumento de medição durável.
+## Laboratório
+microscopio;estereomicroscopio;lupa estereoscopica|P|44905208|+|Equipamento de laboratório durável.
+lupa de mao|C|33903035|F|Instrumento simples de baixo valor.
+centrifuga;microcentrifuga;estufa;autoclave;capela de exaustao;fluxo laminar;cabine de seguranca biologica|P|44905208|+|Equipamento de laboratório durável.
+balanca analitica;balanca de precisao;balanca semi-analitica|P|44905208|+|Equipamento de medição durável.
+balanca;balanca digital;balanca de cozinha|D|33903035>44905204|F|consumo: balança doméstica simples de baixo valor || permanente: balanças de precisão, industriais ou de laboratório
+phmetro;medidor de ph;condutivimetro;espectrofotometro;colorimetro;turbidimetro;refratometro|P|44905208|+|Equipamento de laboratório durável.
+eletrodo de ph;eletrodo de medicao|C|33903035|F|Peça frágil de reposição.
+agitador magnetico;chapa aquecedora;banho-maria;agitador vortex;incubadora;shaker|P|44905208|+|Equipamento de laboratório durável.
+micropipeta;pipetador automatico|D|33903035>44905208|F|consumo: pipetadores simples (pera, pipetador manual) || permanente: micropipetas monocanal/multicanal ajustáveis, de precisão e valor relevante
+ponteira;ponteira para micropipeta;pera de borracha|C|33903035|D|Descartável.
+vidraria;bequer;becker;proveta;erlenmeyer;balao volumetrico;tubo de ensaio;pipeta de vidro;bureta;placa de petri;funil de vidro;dessecador|C|33903035|F|Vidraria frágil.
+termometro|D|33903035>44905204|F|consumo: termômetros simples (vidro, digital de espeto, clínico) || permanente: termômetros/registradores de precisão e data loggers de maior valor
+cronometro|C|33903035|F|Instrumento simples de baixo valor.
+reagente;acido;solvente de laboratorio;meio de cultura;corante;indicador quimico|C|33903011|P|Consumido/perecível.
+luva de procedimento;mascara descartavel;touca;propes;avental descartavel|C|33903036|D|Descartável.
+modelo anatomico;esqueleto didatico;torso anatomico;simulador anatomico|D|33903014>44905208|F|consumo: peças didáticas pequenas e frágeis || permanente: modelos anatômicos completos e simuladores de valor relevante
+destilador de agua;deionizador;ultrapurificador de agua|P|44905208|+|Equipamento de laboratório durável.
+geladeira de laboratorio;freezer -80;ultrafreezer;criostato;botijao de nitrogenio|P|44905208|+|Equipamento durável.
+cubeta;lamina de microscopio;laminula;suporte para tubos;estante para tubos|C|33903035|F|Material frágil ou de reposição.
+## Hospitalar, odontológico e saúde
+estetoscopio;esfigmomanometro;aparelho de pressao|D|33903036>44905208|F|consumo: aparelhos simples de uso individual e baixo valor || permanente: monitores e aparelhos de pressão digitais de bancada ou de valor relevante
+cadeira odontologica;equipo odontologico;autoclave odontologica;fotopolimerizador;aparelho de raio x odontologico|P|44905208|+|Equipamento odontológico durável.
+broca odontologica;lima endodontica;resina composta;anestesico odontologico;sugador descartavel|C|33903010|D|Consumido no uso.
+seringa;agulha;cateter;equipo de soro;gaze;atadura;esparadrapo|C|33903036|D|Descartável.
+maca;cadeira de rodas;andador;muleta|P|44905208|+|Equipamento durável.
+desfibrilador;dea;oximetro de bancada;monitor multiparametrico;eletrocardiografo;ultrassom|P|44905208|+|Equipamento médico durável.
+oximetro de dedo;termometro clinico;glicosimetro|C|33903036|F|Instrumento simples de baixo valor.
+medicamento;soro fisiologico;vacina|C|33903009|P|Perecível.
+## Esportes e educação física
+bola;bola de futebol;bola de volei;bola de basquete|C|33903014|D|Desgaste rápido no uso.
+rede de volei;rede de futsal;rede de basquete|C|33903014|D|Desgaste no uso.
+trave;tabela de basquete;mesa de tenis de mesa;barra fixa|P|44905210|+|Equipamento esportivo durável.
+halter;haltere;anilha;barra de musculacao;kettlebell|D|33903014>44905210|D|consumo: halteres e anilhas leves de baixo valor || permanente: equipamentos de musculação, conjuntos de anilhas e barras olímpicas de valor relevante
+esteira ergometrica;bicicleta ergometrica;estacao de musculacao;leg press|P|44905210|+|Aparelho esportivo durável.
+colchonete;tatame;bambole;corda de pular;cone de treinamento;apito;cronometro esportivo|C|33903014|D|Desgaste no uso.
+jogo de xadrez;jogo de dama;domino;brinquedo|C|33903014|F|Material educativo/recreativo de baixo valor.
+brinquedo de playground;escorregador;gangorra;balanço de parque|P|44905210|+|Equipamento de diversão durável.
+## Instrumentos musicais
+violao;guitarra;contrabaixo;teclado musical;piano;bateria musical;saxofone;flauta transversal;violino;trompete|P|44905226|+|Instrumento musical durável.
+flauta doce;pandeiro;chocalho;apito musical;triangulo musical|D|33903014>44905226|F|consumo: instrumentos de percussão simples e flauta doce de uso didático e baixo valor || permanente: instrumentos profissionais de valor relevante
+corda para violao;palheta;encordoamento;baqueta;pele de bateria|C|33903014|D|Consumido no uso.
+estante de partitura;suporte para instrumento|D|33903014>44905226|F|consumo: estante dobrável simples || permanente: estantes e suportes de estrutura robusta
+## Livros e material bibliográfico
+livro;livros;obra literaria;livro tecnico;livro didatico|D|33903046>44905218|L|consumo: livros para bibliotecas, pois a Lei 10.753/2003 (art. 18) diz que o livro não é considerado material permanente para fins de controle patrimonial das bibliotecas || permanente: coleções e obras de referência de valor, quando a orientação da Biblioteca/DIPA for tombar
+assinatura de periodico;revista;jornal|C|33903046|P|Perecível (periódicos de curta validade); assinaturas eletrônicas costumam ser serviço.
+mapa;atlas;globo terrestre|D|33903014>44905218|F|consumo: mapas de papel e atlas escolares || permanente: globos e mapas de coleção de valor relevante
+## Veículos e transporte
+automovel;veiculo;carro;caminhonete;van;onibus;micro-onibus;caminhao|P|44905252|+|Veículo de tração mecânica.
+motocicleta;moto|P|44905252|+|Veículo de tração mecânica.
+bicicleta;triciclo|P|44905248|+|Veículo diverso.
+reboque;carreta;carretinha|P|44905248|+|Veículo diverso.
+pneu;camara de ar;bateria automotiva;oleo lubrificante;filtro de oleo;pastilha de freio;palheta de limpador|C|33903039|I|Peça de reposição ou consumível de veículo.
+macaco hidraulico;chave de roda;triangulo de sinalizacao;extintor veicular|C|33903039|D|Acessório de veículo.
+gasolina;diesel;etanol;combustivel|C|33903001|P|Combustível.
+## Proteção e segurança
+extintor de incendio;extintor|P|44905224|+|Equipamento de segurança durável (recarga é serviço).
+capacete de seguranca;oculos de protecao;protetor auricular;luva de seguranca;bota de seguranca;colete refletivo;cinto de seguranca para altura|C|33903028|D|EPI de desgaste.
+camera de seguranca;camera de cftv;dvr;nvr;cftv|P|44905224|+|Equipamento de segurança durável.
+alarme;central de alarme;sensor de presenca;detector de fumaca|D|33903028>44905224|I|consumo: sensores e detectores instalados no imóvel || permanente: centrais de alarme e sistemas que mantêm a identidade
+detector de metais;catraca;controle de acesso|P|44905224|+|Equipamento de segurança durável.
+lanterna|D|33903028>44905224|F|consumo: lanterna simples de mão, de baixo valor || permanente: lanternas e holofotes táticos ou recarregáveis de alto valor
+kit primeiros socorros;maleta de primeiros socorros|C|33903036|D|Conteúdo consumível.
+## Agrícola e jardinagem
+trator;microtrator;rocadeira;motosserra;cortador de grama;motobomba;pulverizador costal motorizado|P|44905240|+|Máquina agrícola durável.
+enxada;pa;picareta;rastelo;tesoura de poda;regador;mangueira de jardim|C|33903042|D|Ferramenta manual de desgaste.
+pulverizador costal manual|D|33903042>44905240|D|consumo: pulverizadores manuais simples || permanente: pulverizadores costais de alto padrão e motorizados
+semente;muda;adubo;fertilizante;calcario;defensivo agricola;substrato|C|33903031|P|Perecível/transformado.
+racao;alimento para animais|C|33903006|P|Perecível.
+## Comunicação e sinalização
+radio comunicador;radio ht;walkie talkie;transceptor|P|44905206|+|Aparelho de comunicação durável.
+antena;cabo coaxial;conector de antena|C|33903030|I|Incorpora-se à instalação.
+placa de sinalizacao;placa de identificacao;adesivo;faixa de sinalizacao;cone de sinalizacao|C|33903044|D|Material de sinalização.
+totem de sinalizacao;painel de led;letreiro luminoso|P|44905234|+|Equipamento durável.
+bandeira;flamula;mastro de bandeira|C|33903050|D|Bandeiras e insígnias.
+banner;faixa;folder;cartaz|C|33903059|D|Material de divulgação.
+## Cama, mesa e banho; uniformes
+lencol;fronha;toalha;cobertor;travesseiro;colchao|C|33903020|D|Desgaste no uso.
+colchao hospitalar;colchao de espuma para alojamento|C|33903020|D|Desgaste no uso.
+uniforme;camiseta;jaleco;avental;bone;calca;sapato|C|33903023|D|Desgaste no uso.
+tecido;linha de costura;botao;ziper|C|33903023|T|Transformado no uso.
+## Gráfica
+guilhotina;encadernadora;plastificadora;impressora grafica;duplicadora;maquina de corte e vinco|P|44905232|+|Máquina gráfica durável.
+espiral para encadernacao;capa para encadernacao;bobina para plastificacao;papel couche;papel fotografico|C|33903041|T|Consumido no uso.
+## Medição e orientação
+gps;receptor gps;estacao total;teodolito;nivel topografico|P|44905204|+|Instrumento de medição durável.
+trena laser;medidor de distancia a laser|D|33903042>44905204|F|consumo: trenas laser simples de baixo valor || permanente: medidores de precisão
+anemometro;luximetro;decibelimetro;higrometro;termo-higrometro|D|33903035>44905204|F|consumo: medidores simples de baixo valor || permanente: instrumentos calibráveis de precisão
+estacao meteorologica|P|44905204|+|Equipamento durável.
+## Diversos
+relogio de parede|C|33903016|F|Frágil, de baixo valor.
+relogio de ponto;relogio ponto eletronico|P|44905236|+|Máquina de escritório durável.
+fragmentadora de papel|P|44905236|+|Máquina de escritório durável.
+maquina de costura|P|44905234|+|Máquina durável.
+cortina de ar|P|44905212|+|Aparelho durável.
+guarda-sol;tenda;gazebo;barraca|D|33903099>44905234|F|consumo: guarda-sóis e tendas simples de baixo valor || permanente: tendas e gazebos estruturados de grande porte
+cadeado com segredo;corrente;cabo de aco|C|33903024|D|Acessório de segurança simples.
+chaveiro;cordao de cracha;porta-cracha;cracha|C|33903016|F|Material de pequeno valor.
+trofeu;medalha;placa de homenagem|C|33903015|D|Material para festividades e homenagens.
+kit de robotica;kit didatico de eletronica|D|33903014>44905234|T|consumo: kits de montagem e componentes (transformabilidade) || permanente: robôs e plataformas didáticas completas de valor relevante
+impressora de cracha|P|44905245|+|Equipamento durável.
+obra de arte;quadro decorativo;escultura|P|44905234|+|Bens de arte (há subelemento próprio para obras de arte e peças de museu no plano de contas).
