@@ -102,7 +102,7 @@ def conferir_paginas(D, fotos, falhas, avisos):
     P = carregar(os.path.join(D, 'data/pregoes.json'), [])
     preg = '#pregao-' + P[0]['id'].replace('/', '-') if P else None
     # rota, seletor que precisa existir, quantidade mínima, clique opcional para descer um nível
-    R = [('inicio', '#ini .kpi b', 6, None), ('inicio', '.ciclo .cp', 7, None), ('mapa', '#mapa tbody tr', 10, None), ('atas', '#ats tbody tr', 10, None), ('catalogo', '#cat .kpi b', 4, None), ('chat', '#wa-list .wa-m', 1, None), ('catalogo', '.csl .cso', 30, None), ('analises', '#anl .ec canvas', 6, None),
+    R = [('capa', '#capa .kp-cap', 5, None), ('inicio', '#ini .kpi b', 6, None), ('inicio', '.ciclo .cp', 7, None), ('mapa', '#mapa tbody tr', 10, None), ('atas', '#ats tbody tr', 10, None), ('catalogo', '#cat .kpi b', 4, None), ('chat', '#wa-list .wa-m', 1, None), ('catalogo', '.csl .cso', 30, None), ('analises', '#anl .ec canvas', 6, None),
          ('busca', '#list > *', 1, None), ('bi-unidades', '#bib .bcard', 2, None),
          ('bi-empenhos', '#bib table tbody tr', 5, None), ('bi-itens', '#bib .bcard, #bib table', 1, None),
          ('bi-modalidade', '#bib .bcard', 1, None), ('bi-centros', '#bib table tbody tr', 5, None),

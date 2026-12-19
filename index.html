@@ -153,6 +153,63 @@ tr.rsk td{background:color-mix(in srgb,#d64a52 8%,transparent)}
 .cafi:hover{border-color:var(--acc)}.cafi small{grid-column:1/-1;color:var(--mute);font:600 12px ui-monospace,monospace}.cafi i{font-style:normal}
 .cs-d{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px "Red Hat Text",system-ui,sans-serif;background:#f0b44c;color:#2b1d00}
 .cafi .cs-c,.cafi .cs-p,.cafi .cs-d{font-size:11px;padding:2px 8px}
+</style>
+<style>
+/* capa */
+html.na-capa body{background:#06142f}html.na-capa .app{display:none!important}
+.capa{color:#fff;background:#06142f;font-family:"Red Hat Text",system-ui,sans-serif}
+.kp-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,40px);transition:background .3s,backdrop-filter .3s}
+.capa .kp-nav{background:linear-gradient(180deg,rgba(6,20,47,.6),rgba(6,20,47,0));box-shadow:none;border:0}.capa .kp-nav.sol{background:rgba(6,20,47,.82);backdrop-filter:blur(10px)}
+.kp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.kp-lg svg{width:38px;height:38px;display:block;background:#fff;border-radius:50%;padding:2px}.kp-logo b{font:800 18px "Red Hat Display",sans-serif}.kp-logo small{color:#bfe3f4;font-size:12.5px}
+.kp-nav nav{display:flex;gap:4px;margin-left:auto}.kp-nav nav a{color:#e5f2fb;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:999px}.kp-nav nav a:hover{background:rgba(255,255,255,.12)}
+.kp-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#43bab8;color:#06142f;font-weight:800;text-decoration:none;white-space:nowrap}.kp-cta:hover{background:#6fd3d1}.capa .kp-cta,.capa .kp-cta:visited{color:#06142f!important;opacity:1}.kp-cta.big{min-height:54px;padding:0 30px;font-size:17px}
+.kp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.kp-topo{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate;background:#0a275f}
+.kp-topo::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,20,47,.86) 0%,rgba(6,20,47,.5) 50%,rgba(6,20,47,.15) 100%),linear-gradient(0deg,rgba(6,20,47,.9) 0%,rgba(6,20,47,0) 35%)}
+.kp-in{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:110px clamp(16px,4vw,48px) 90px}
+.kp-k{margin:0 0 14px;color:#9fdcdb;font-weight:700;letter-spacing:.02em}
+.kp-topo h1{margin:0;max-width:880px;font:800 clamp(38px,6.4vw,82px)/1.02 "Red Hat Display",sans-serif;letter-spacing:-.02em;animation:sobe 1s cubic-bezier(.2,.7,.2,1) both}.kp-topo h1 em{font-style:normal;color:#7fd6d4}
+.kp-sub{max-width:640px;margin:20px 0 26px;font-size:clamp(17px,1.6vw,20px);color:#dbe9f6;animation:sobe 1s .12s cubic-bezier(.2,.7,.2,1) both}
+.capa .kp-busca{margin:0;width:100%;flex:none;max-width:720px;animation:sobe 1s .22s cubic-bezier(.2,.7,.2,1) both}.kp-busca input{width:100%;min-height:62px;border-radius:999px;border:0;padding:0 26px;font-size:17px;color:#0c1f3f;background:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.kp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;animation:sobe 1s .3s cubic-bezier(.2,.7,.2,1) both}.kp-chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 14px "Red Hat Text",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}.kp-chips button:hover{background:rgba(255,255,255,.2)}
+.kp-role{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50% 0;margin:0;font-size:13px;color:#cfe3f3;animation:kpb 2s infinite}@keyframes kpb{50%{translate:-50% 6px}}
+.kp-hist{position:relative;height:520vh;background:#06142f}
+.kp-pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.kp-pin::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,20,47,.82) 0%,rgba(6,20,47,.25) 60%,rgba(6,20,47,.1) 100%)}
+.kp-num{position:absolute;z-index:2;top:110px;right:clamp(16px,4vw,48px);text-align:right}.kp-num b{display:block;font:800 clamp(40px,6vw,84px)/1 "Red Hat Display",sans-serif;color:#fff}.kp-num span{color:#9fdcdb;font-weight:700}
+.kp-pass{position:absolute;z-index:2;left:clamp(16px,4vw,48px);top:110px;margin:0;padding:0;list-style:none;display:flex;gap:6px}.kp-pass li{width:42px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}.kp-pass li.ok,.kp-pass li.on{background:#43bab8}.kp-pass span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kp-cap{position:absolute;z-index:2;left:clamp(16px,4vw,48px);bottom:clamp(40px,10vh,110px);max-width:min(620px,88vw);opacity:0;translate:0 30px;transition:opacity .6s,translate .6s;pointer-events:none}
+.kp-cap.on{opacity:1;translate:0 0;pointer-events:auto}.kp-cap small{color:#9fdcdb;font-weight:700}.kp-cap h2{margin:6px 0 10px;font:800 clamp(40px,6.6vw,92px)/1 "Red Hat Display",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.kp-cap p{margin:0 0 14px;font-size:clamp(17px,1.5vw,20px);color:#e2eef8}.kp-cap a{color:#7fd6d4;font-weight:800;text-decoration:none}.kp-cap a:hover{text-decoration:underline}
+.kp-ini{max-width:1240px;margin:0 auto;padding:90px clamp(16px,4vw,48px) 40px}.kp-ini h2{margin:0 0 24px;font:800 clamp(30px,4vw,48px)/1.05 "Red Hat Display",sans-serif}
+.kp-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kp-card{display:grid;align-content:end;gap:8px;min-height:260px;padding:22px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#1084bd 0%,#133d91 60%,#0a275f 100%);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.kp-card:nth-child(2){background:linear-gradient(160deg,#43bab8 0%,#1084bd 70%)}.kp-card:nth-child(3){background:linear-gradient(160deg,#264184 0%,#0a275f 100%)}.kp-card:nth-child(4){background:linear-gradient(160deg,#1084bd 0%,#43bab8 100%)}
+.kp-card::before{content:'';position:absolute;width:180px;height:180px;border-radius:50%;right:-50px;top:-50px;background:rgba(255,255,255,.1)}
+.kp-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(0,0,0,.7)}.kp-card b{font:800 22px/1.15 "Red Hat Display",sans-serif}.kp-card span{color:#e3f1fa}.kp-card i{font-style:normal;font-weight:800;color:#fff}
+.kp-num2{max-width:1240px;margin:0 auto;padding:40px clamp(16px,4vw,48px) 90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.kp-num2 div{border-top:2px solid #43bab8;padding-top:14px}.kp-num2 b{display:block;font:800 clamp(28px,3.4vw,44px)/1.05 "Red Hat Display",sans-serif}.kp-num2 span{color:#b9d4ea}
+.kp-num2 p{grid-column:1/-1;margin:8px 0 0;color:#8fb0cf;font-size:14px}.kp-num2 .kp-cta{grid-column:1/-1;justify-self:start;margin-top:10px}
+.kp-rod{display:flex;flex-wrap:wrap;gap:6px 18px;padding:26px clamp(16px,4vw,48px);border-top:1px solid rgba(255,255,255,.12);color:#9fb7cf;font-size:14px}.kp-rod b{color:#fff}
+.capa .gsl{color:var(--ink)}
+@media(max-width:900px){.kp-nav nav{display:none}.kp-logo small{display:none}.kp-cards,.kp-num2{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-hist{height:440vh}}
+@media(max-width:520px){.kp-cta{padding:0 14px;font-size:14px}.kp-cards{grid-template-columns:minmax(0,1fr)}.kp-card{min-height:170px}.kp-num{top:auto;bottom:calc(100svh - 150px)}}
+@media(prefers-reduced-motion:reduce){.kp-hist{height:auto}.kp-pin{position:relative;height:auto;min-height:100svh;padding:140px 16px 60px;display:grid;gap:30px}.kp-cap{position:relative;left:auto;bottom:auto;opacity:1;translate:none;pointer-events:auto}.kp-num,.kp-pass{display:none}}
+html.ac .capa,html.ac .kp-topo,html.ac .kp-pin{background:#000}html.ac .kp-bg{display:none}html.ac .kp-card{background:#000;border:2px solid #fff}
+.kp-geo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;translate:0 calc(var(--gy,0)*60px)}
+.kp-geo .w1,.kp-geo .w2,.kp-geo .w3{stroke-dasharray:2400;stroke-dashoffset:2400;animation:kpw 2.4s .3s cubic-bezier(.3,.7,.2,1) forwards}.kp-geo .w2{animation-delay:.45s}.kp-geo .w3{animation-delay:.6s}@keyframes kpw{to{stroke-dashoffset:0}}
+.kp-box{max-width:760px;animation:sobe 1s .22s cubic-bezier(.2,.7,.2,1) both}.kp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.kp-tabs button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(6,20,47,.35);color:#fff;font:700 13.5px "Red Hat Text",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}.kp-tabs button[aria-selected=true]{background:#fff;color:#133d91;border-color:#fff}
+.kp-rot{position:absolute;z-index:2;top:112px;left:50%;translate:-50% 0;margin:0;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:#bfe3f4;white-space:nowrap}.kp-rot b{color:#7fd6d4}
+.kp-hud{position:absolute;z-index:2;top:150px;right:clamp(16px,4vw,48px);width:72px;height:72px;display:grid;place-items:center}.kp-hud svg{position:absolute;inset:0;rotate:-90deg}.kp-hud circle{fill:none;stroke:rgba(255,255,255,.22);stroke-width:3}.kp-hud #kpr{stroke:#43bab8;stroke-dasharray:0 100;stroke-linecap:round}.kp-hud span{font:700 13px ui-monospace,monospace;color:#fff}
+.kp-num{top:236px!important}
+.kp-vbar{position:absolute;z-index:2;left:clamp(10px,1.6vw,22px);top:30%;height:40%;width:3px;border-radius:2px;background:rgba(255,255,255,.18)}.kp-vbar i{display:block;width:100%;height:0;border-radius:2px;background:#43bab8}
+.kp-card em{justify-self:start;font-style:normal;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2);margin-bottom:auto}.kp-card{align-content:stretch;grid-template-rows:auto 1fr auto auto auto}
+.kp-rod{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:24px;padding:40px clamp(16px,4vw,48px);border-top:1px solid rgba(255,255,255,.12);background:#04102a;color:#9fb7cf;font-size:14px}.kp-rod>div{display:grid;align-content:start;gap:6px}.kp-rod h3{margin:0 0 4px;color:#fff;font-size:14px}.kp-rod a{color:#cfe3f3;text-decoration:none}.kp-rod a:hover{text-decoration:underline}.kp-rod p{margin:0}.kp-rod b{color:#fff;font:800 18px "Red Hat Display",sans-serif}
+.kp-cred{grid-column:1/-1;font-size:12.5px;color:#7f9bbb;border-top:1px solid rgba(255,255,255,.08);padding-top:14px}
+@media(max-width:900px){.kp-rod{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-rot{display:none}}
+@media(max-width:520px){.kp-hud{top:120px;width:56px;height:56px}.kp-num{top:auto!important;bottom:calc(100svh - 230px)}.kp-rod{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.kp-geo .w1,.kp-geo .w2,.kp-geo .w3{animation:none;stroke-dashoffset:0}.kp-hud,.kp-rot,.kp-vbar{display:none}}
+html.ac .kp-geo{display:none}
 .prod .notas{display:none!important}
 </style>
 </head>
@@ -191,9 +248,10 @@ header p{color:#cfe0f3;max-width:760px;margin:10px 0 0}
 .tabs a{padding:12px 20px;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0;color:#cfe0f3;min-height:44px}
 .tabs a[aria-current=true]{background:var(--bg);color:var(--ink)}
 </style>
+<div class="capa" id="capa" hidden></div>
 <div class="app" id="app">
 <aside class="side" id="side" aria-label="Menu">
- <a class="brand" href="#inicio"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32Q24.28 16.85 46.32 5.07A30.5 30.5 0 0 1 46.32 58.93Q48.87 34.07 32 32Z" fill="#1084bd"/><path d="M32 32Q48.87 34.07 46.32 58.93A30.5 30.5 0 0 1 2.17 38.34Q25.36 47.65 32 32Z" fill="#43bab8"/><path d="M32 32Q25.36 47.65 2.17 38.34A30.5 30.5 0 0 1 46.32 5.07Q24.28 16.85 32 32Z" fill="#133d91"/><path d="M32 32Q24.28 16.85 46.32 5.07" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M32 32Q48.87 34.07 46.32 58.93" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M32 32Q25.36 47.65 2.17 38.34" fill="none" stroke="#fff" stroke-width="2.2"/><g stroke="#e9eef4" stroke-width="2.6" stroke-linejoin="round"><path d="M32 17.5l12.5 7.2-12.5 7.2-12.5-7.2z" fill="#133d91"/><path d="M19.5 24.7l12.5 7.2v14.6l-12.5-7.2z" fill="#43bab8"/><path d="M44.5 24.7l-12.5 7.2v14.6l12.5-7.2z" fill="#1084bd"/></g></svg><span><b>PRA <span>|</span> UFPB</b><small>Portal de dados da Pró-Reitoria de Administração</small></span></a>
+ <a class="brand" href="#capa" title="Capa do portal"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32Q24.28 16.85 46.32 5.07A30.5 30.5 0 0 1 46.32 58.93Q48.87 34.07 32 32Z" fill="#1084bd"/><path d="M32 32Q48.87 34.07 46.32 58.93A30.5 30.5 0 0 1 2.17 38.34Q25.36 47.65 32 32Z" fill="#43bab8"/><path d="M32 32Q25.36 47.65 2.17 38.34A30.5 30.5 0 0 1 46.32 5.07Q24.28 16.85 32 32Z" fill="#133d91"/><path d="M32 32Q24.28 16.85 46.32 5.07" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M32 32Q48.87 34.07 46.32 58.93" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M32 32Q25.36 47.65 2.17 38.34" fill="none" stroke="#fff" stroke-width="2.2"/><g stroke="#e9eef4" stroke-width="2.6" stroke-linejoin="round"><path d="M32 17.5l12.5 7.2-12.5 7.2-12.5-7.2z" fill="#133d91"/><path d="M19.5 24.7l12.5 7.2v14.6l-12.5-7.2z" fill="#43bab8"/><path d="M44.5 24.7l-12.5 7.2v14.6l12.5-7.2z" fill="#1084bd"/></g></svg><span><b>PRA <span>|</span> UFPB</b><small>Portal de dados da Pró-Reitoria de Administração</small></span></a>
  <nav>
   <h4>Visão geral</h4>
   <a href="#inicio" id="t-inicio">Início</a><a href="#mapa" id="t-mapa">Mapa 3D da execução</a>
@@ -1416,6 +1474,9 @@ function biFromQS(qs){if(!qs)return;const q=new URLSearchParams(qs);const a=(q.g
 /* ---------- navegação ---------- */
 const BIV=['unidades','empenhos','itens','modalidade','centros','rap','credito'];
 function route(){const [h,qs]=location.hash.split('?');let v='inicio',bv='';
+ const naCapa=h===''||h==='#'||h==='#capa';document.documentElement.classList.toggle('na-capa',naCapa);$('capa').hidden=!naCapa;$('app').hidden=naCapa;
+ if(naCapa){CAPA.stop?.();fxStop?.();cineStop?.();mapaStop?.();anlStop?.();document.title='Portal de dados da PRA – UFPB';if(prevV!=='capa')scrollTo(0,0);prevV='capa';vCapa();return}
+ CAPA.stop?.();$('capa').querySelectorAll('video').forEach(x=>{try{x.pause()}catch(e){}});
  if(h.startsWith('#bi-')&&BIV.includes(h.slice(4))){v='bi';bv=h.slice(4);biFromQS(qs)}
  else if(['busca','chat','painel','bens','fontes','inicio','mapa','analises','atas','catalogo'].includes(h.slice(1)))v=h.slice(1);
  else if(h==='#unidades'||h==='#fornecedores'||h.startsWith('#unidade/')||h.startsWith('#fornecedor/'))v='ent';
@@ -1704,7 +1765,7 @@ prefAplica();
 $('ajuda').onclick=()=>$('guia').showModal();$('guiax').onclick=()=>$('guia').close();
 $('guia').addEventListener('close',()=>{PREF.guia=1;prefSalva()});
 document.querySelectorAll('#guia [data-ex]').forEach(b=>b.onclick=()=>{$('guia').close();const i=$('gq');i.value=b.dataset.ex;i.focus();i.dispatchEvent(new Event('input'))});
-if(!PREF.guia)setTimeout(()=>{if(!document.querySelector('dialog[open]'))$('guia').showModal()},1800);
+{const abreGuia=()=>{if(!PREF.guia&&!document.documentElement.classList.contains('na-capa'))setTimeout(()=>{if(!PREF.guia&&!document.querySelector('dialog[open]')&&!document.documentElement.classList.contains('na-capa'))$('guia').showModal()},1800)};abreGuia();addEventListener('hashchange',abreGuia)}
 
 /* ---------- favoritos (neste navegador) ---------- */
 const FAV=(()=>{try{return JSON.parse(localStorage.getItem('pra-fav')||'[]')}catch(e){return []}})();
@@ -2045,6 +2106,59 @@ function vChatNovo(){if(AS.lig){aPendentes();return}AS.lig=1;
  const tg=$('wa-ia');if(sample){tg.hidden=false;tg.onclick=()=>{AS.ia=!AS.ia;tg.setAttribute('aria-pressed',AS.ia);$('wa-st').textContent=AS.ia?'respondendo com IA e os dados do portal':'responde pelos dados do portal'}}
  aPendentes()}
 window.claude?.use?.('sample').then(s=>{if(s&&$('wa-ia')&&AS.lig){$('wa-ia').hidden=false;$('wa-ia').onclick=()=>{AS.ia=!AS.ia;$('wa-ia').setAttribute('aria-pressed',AS.ia);$('wa-st').textContent=AS.ia?'respondendo com IA e os dados do portal':'responde pelos dados do portal'}}}).catch(()=>{});
+
+/* ---------- capa: entrada em tela cheia, com vídeo, história em capítulos e acesso ao painel ---------- */
+const CAPA={stop:null};
+function capaVideos(){/* vídeos da capa: capa/topo.mp4 (fundo do topo, em laço) e capa/historia.mp4 (avança com a rolagem); sem eles, usa a abertura */
+ const m=matchMedia('(max-width:900px)').matches;return {topo:m?'capa/topo-720.mp4':'capa/topo.mp4',topoP:m?'capa/topo-720.jpg':'capa/topo.jpg',hist:'capa/historia.mp4',histP:'capa/historia.jpg',reserva:'abertura.mp4',reservaP:'abertura-poster.jpg'}}
+async function vCapa(){await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos),s=M.resumo[ult]||{};const V=capaVideos();
+ const vig=D.filter(r=>r.situacao==='Vigente');const eq=D.flatMap(r=>(r.empenhos||[]).filter(e=>e.nd==='449052'));const rec=eq.filter(e=>(e.receb||[]).length).length;
+ const CAP=[
+  ['O pregão',nfmt(D.length),'pregões','Cada compra começa com uma licitação. Edital, termo de referência, itens, vencedores e garantias de cada pregão, lidos direto dos documentos.','#busca','Consultar pregões'],
+  ['A ata',nfmt(vig.length),'atas vigentes','Atas válidas permitem comprar sem nova licitação. O portal mostra quanto de cada uma já foi usado e quais vencem logo.','#atas','Gestão das atas'],
+  ['O empenho',fmtM(s.emp),'empenhados em '+ult,'O compromisso do dinheiro público, unidade por unidade, natureza por natureza, com o item comprado.','#bi-empenhos','Ver os empenhos'],
+  ['A entrega',nfmt(rec),'equipamentos recebidos','O bem chega ao almoxarifado, é conferido e vira patrimônio da universidade, com garantia acompanhada até o fim.','#bens','Garantia dos bens'],
+  ['O pagamento',fmtM(s.pagt),'pagos em '+ult,`O ciclo se fecha: ${pct(s.pagt,s.emp)} do empenhado já foi pago ao fornecedor.`,'#bi-empenhos','Ver a execução']];
+ const GEO=`<svg class="kp-geo" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="kpd" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.2" fill="#fff"/></pattern><linearGradient id="kpm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient><mask id="kpk"><rect width="1600" height="900" fill="url(#kpm)"/></mask></defs><rect x="1040" y="90" width="520" height="420" fill="url(#kpd)" opacity=".22" mask="url(#kpk)"/><path class="w1" d="M-40 760 C 260 640, 470 880, 760 770 S 1250 640, 1660 760" fill="none" stroke="#f6a21a" stroke-width="16" stroke-linecap="round"/><path class="w2" d="M-40 812 C 260 692, 470 932, 760 822 S 1250 692, 1660 812" fill="none" stroke="#ffd34d" stroke-width="7" stroke-linecap="round" opacity=".8"/><path class="w3" d="M-40 860 C 260 740, 470 980, 760 870 S 1250 740, 1660 860" fill="none" stroke="#43bab8" stroke-width="4" stroke-linecap="round" opacity=".9"/></svg>`;
+ const KTAB=[["Tudo","Busque um empenho, item, fornecedor, unidade ou pregão"],["Empenho","Ex.: 2025NE3364"],["Item","Ex.: notebook, cadeira giratória, micropipeta"],["Fornecedor","Ex.: nome da empresa ou CNPJ"],["Unidade","Ex.: CCS, CT, PRAPE"],["Pregão","Ex.: Pr 02/2026 ou material de limpeza"]];
+ const CARDS=[['#catalogo','Consumo ou permanente?','A natureza e o subelemento de qualquer item, com o histórico da UFPB.','Mais usado'],['#chat','Assistente de dados','Pergunte do seu jeito: garantias, atas, empenhos, fornecedores.','Novo'],['#unidades','Unidades','Quanto cada centro e pró-reitoria empenhou, liquidou e pagou.','Consulta'],['#analises','Análises avançadas','Mapa de calor, radar, matriz de risco e o fluxo do dinheiro.','Gráficos']];
+ $('capa').innerHTML=`<header class="kp-nav"><a class="kp-logo" href="#capa" aria-label="Portal de dados da PRA, início"><span class="kp-lg">${$('side').querySelector('.logo')?.outerHTML||''}</span><b>PRA | UFPB</b><small>Portal de dados</small></a>
+  <nav aria-label="Atalhos"><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></nav><a class="kp-cta" href="#inicio">Acessar o painel</a></header>
+ <section class="kp-topo" aria-labelledby="kp-h"><video class="kp-bg" id="kpv1" autoplay muted loop playsinline preload="auto" poster="${V.topoP}" aria-hidden="true" tabindex="-1"><source src="${V.topo}" type="video/mp4"></video>${GEO}
+  <div class="kp-in"><p class="kp-k">Pró-Reitoria de Administração · UFPB</p><h1 id="kp-h">Cada compra da universidade, <em>do pregão ao pagamento.</em></h1>
+  <p class="kp-sub">Pregões, empenhos, entregas, garantias e pagamentos da UFPB num só lugar, com os dados oficiais atualizados toda semana.</p>
+  <div class="kp-box"><div class="kp-tabs" role="tablist" aria-label="O que buscar">${KTAB.map((t,i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}" data-kt="${i}">${esc(t[0])}</button>`).join('')}</div>
+  <div class="gs kp-busca"><input type="search" id="kq" placeholder="${esc(KTAB[0][1])}" aria-label="Buscar no portal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ksl"><ul id="ksl" class="gsl" role="listbox" hidden></ul></div></div>
+  <div class="kp-chips">${['notebook é consumo ou permanente?','garantia da geladeira','atas que vencem em 30 dias','quanto o CCS empenhou'].map(q=>`<button type="button" data-kq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+  <p class="kp-role" aria-hidden="true">Role para conhecer</p></section>
+ <section class="kp-hist" id="kph" aria-label="O caminho de uma compra"><div class="kp-pin"><video class="kp-bg" id="kpv2" muted playsinline preload="auto" poster="${V.histP}" aria-hidden="true" tabindex="-1"><source src="${V.hist}" type="video/mp4"></video>
+  <p class="kp-rot" aria-hidden="true">PRA · O CAMINHO DA COMPRA · <b id="kpc">01</b></p>
+  <div class="kp-hud" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle id="kpr" cx="40" cy="40" r="34" pathLength="100"/></svg><span id="kpi">1/${CAP.length}</span></div>
+  <div class="kp-num" aria-hidden="true"><b id="kpn">${CAP[0][1]}</b><span id="kpl">${CAP[0][2]}</span></div>
+  <div class="kp-vbar" aria-hidden="true"><i id="kpb"></i></div>
+  <ol class="kp-pass" aria-hidden="true">${CAP.map((c,i)=>`<li${i?'':' class="on"'}><span>${esc(c[0])}</span></li>`).join('')}</ol>
+  ${CAP.map((c,i)=>`<article class="kp-cap${i?'':' on'}" data-i="${i}"><small>${i+1} de ${CAP.length}</small><h2>${esc(c[0])}</h2><p>${esc(c[3])}</p><a href="${c[4]}">${esc(c[5])} →</a></article>`).join('')}</div></section>
+ <section class="kp-ini" aria-labelledby="kp-h2"><h2 id="kp-h2">Por onde começar</h2><div class="kp-cards">${CARDS.map(([h,t,d,g],i)=>`<a class="kp-card" href="${h}" style="--i:${i}"><em>${esc(g)}</em><b>${esc(t)}</b><span>${esc(d)}</span><i>Abrir →</i></a>`).join('')}</div></section>
+ <section class="kp-num2" aria-label="Números de ${ult}">${[[fmtM(s.emp),'empenhados em '+ult],[fmtM(s.pagt),'pagos'],[nfmt(vig.length),'atas vigentes'],[nfmt(D.length),'pregões acompanhados']].map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join('')}
+  <p>Fontes: Tesouro Gerencial, PNCP, SIGov, SIPAC e Portal da Transparência · atualizado em ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p><a class="kp-cta big" href="#inicio">Acessar o painel completo</a></section>
+ <footer class="kp-rod"><div><b>PRA | UFPB</b><p>Portal de dados da Pró-Reitoria de Administração da Universidade Federal da Paraíba, mantido pela Divisão de Patrimônio (DIPA).</p></div>
+  <div><h3>Portal</h3><a href="#inicio">Painel</a><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></div>
+  <div><h3>Fontes</h3><span>Tesouro Gerencial</span><span>PNCP</span><span>SIGov e SIPAC</span><span>Portal da Transparência</span></div>
+  <div><h3>Contato</h3><span>Divisão de Patrimônio (DIPA/PRA)</span><span>${esc(DIPA_MAIL)}</span></div>
+  <p class="kp-cred">Fotos do Campus I: Gustavo Ribeiro, Oriel Farias e Angélica Gouveia · Ascom UFPB, acervo Fotos de Divulgação</p></footer>`;
+ gsBind($('kq'),$('ksl'));$('capa').querySelectorAll('[data-kt]').forEach(b=>b.onclick=()=>{$('capa').querySelectorAll('[data-kt]').forEach(x=>x.setAttribute('aria-selected',x===b));const q=$('kq');q.placeholder=KTAB[+b.dataset.kt][1];q.focus()});$('capa').querySelectorAll('[data-kq]').forEach(b=>b.onclick=()=>{location.hash='#chat';setTimeout(()=>aPergunta(b.dataset.kq),500)});
+ const reserva=(v,src,poster)=>{let u=false;const f=()=>{if(u)return;u=true;v.poster=poster;v.querySelector('source').src=src;v.load()};v.querySelector('source').addEventListener('error',f);v.addEventListener('error',f,true)};
+ reserva($('kpv1'),V.reserva,V.reservaP);reserva($('kpv2'),V.reserva,V.reservaP);if(CALMO.matches)$('kpv1').removeAttribute('autoplay');
+ capaLiga(CAP)}
+function capaLiga(CAP){CAPA.stop?.();const S=$('kph'),pin=S.querySelector('.kp-pin'),v=$('kpv2'),A=[...S.querySelectorAll('.kp-cap')],T=[...S.querySelectorAll('.kp-pass li')],nav=$('capa').querySelector('.kp-nav');
+ let alvo=0,raf=0,ok=false,ci=-1;const seek=()=>{raf=0;if(!ok)return;const d=alvo-v.currentTime;if(Math.abs(d)<.015)return;if(!v.seeking)v.currentTime=v.currentTime+d*(Math.abs(d)<.12?1:.35);raf=requestAnimationFrame(seek)};
+ const upd=()=>{nav.classList.toggle('sol',scrollY>40);const r=S.getBoundingClientRect(),tot=Math.max(1,S.offsetHeight-innerHeight),p=cl(-r.top/tot);
+  const i=Math.min(CAP.length-1,Math.floor(p*CAP.length*.999));if(i!==ci){ci=i;A.forEach((a,k)=>a.classList.toggle('on',k===i));T.forEach((t,k)=>{t.classList.toggle('on',k===i);t.classList.toggle('ok',k<i)});const n=$('kpn');n.textContent=CAP[i][1];delete n.dataset.c;$('kpl').textContent=CAP[i][2];contar(n);$('kpc').textContent=String(i+1).padStart(2,'0');$('kpi').textContent=(i+1)+'/'+CAP.length}
+  $('kpr').style.strokeDasharray=`${(p*100).toFixed(1)} 100`;$('kpb').style.height=(p*100).toFixed(1)+'%';$('capa').querySelector('.kp-geo')?.style.setProperty('--gy',Math.min(1,scrollY/innerHeight).toFixed(3));
+  S.style.setProperty('--kp',p.toFixed(3));if(ok&&!CALMO.matches){const D=v.duration-.05;alvo=p*D;if(!raf)raf=requestAnimationFrame(seek)}};
+ const pronto=()=>{ok=true;upd()};v.addEventListener('loadeddata',pronto);if(v.readyState>=2)pronto();try{const pr=v.play();pr&&pr.then(()=>v.pause()).catch(()=>{})}catch(e){}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ CAPA.stop=()=>{removeEventListener('scroll',upd);removeEventListener('resize',upd);cancelAnimationFrame(raf);CAPA.stop=null}}
 
 addEventListener('hashchange',()=>trocaVista(route));route();
 let deb,si=-1;const sug=$('sug');
