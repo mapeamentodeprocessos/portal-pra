@@ -79,9 +79,9 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 .mct #mgi[aria-pressed=true]{border-color:var(--acc);color:var(--acc-ink)}
 .mlg{position:absolute;left:14px;top:14px;display:grid;grid-template-columns:auto 130px;grid-template-rows:auto auto;column-gap:8px;align-items:center;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--panel) 85%,transparent);padding:8px 10px;border-radius:10px}
 .mlg i{height:10px;border-radius:5px;background:linear-gradient(90deg,rgb(214,74,82),rgb(240,176,76) 45%,rgb(26,166,162) 75%)}.mlg span{grid-row:1;font-weight:700;color:var(--ink)}.mlg small{grid-row:2;font-size:11px}.mlg small:nth-of-type(1){grid-column:2;justify-self:start}.mlg small:nth-of-type(2){grid-column:2;justify-self:center}.mlg small:nth-of-type(3){grid-column:2;justify-self:end}
-.mdc{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;color:var(--mute)}
+.mdc{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;color:var(--mute)}.cnota{margin:-6px 0 16px;max-width:900px}
 .pdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-@media(max-width:600px){.mct{top:auto;bottom:34px;right:8px}.mlg{grid-template-columns:auto 90px}}
+@media(max-width:600px){.mct{position:static;padding:4px 12px 8px;justify-content:flex-start}.mlg{grid-template-columns:auto 90px}.mst .mdc{position:static;padding:0 12px 10px}}
 </style>
 <style>
 .so-dl{display:none!important}.dl .so-dl{display:flex!important}
@@ -1251,7 +1251,7 @@ async function vInicio(){await biLoadMeta();const M=BI.meta;const anos=M.anos;co
  const disp=M.disp.r.reduce((a,x)=>a+(+x[M.disp.c.indexOf('Crédito Disponível')]||0),0);
  const vig=D.filter(r=>r.situacao==='Vigente');const eq=D.flatMap(r=>(r.empenhos||[]).filter(e=>e.nd==='449052'));
  const serie=anos.map(a=>[a,(M.resumo[a]||{}).emp||0,(M.resumo[a]||{}).pagt||0]);const mx=Math.max(...serie.map(x=>x[1]))||1;
- const mods=[['#catalogo','Consumo ou permanente?','Classifica qualquer item em 3.3.90.30 ou 4.4.90.52, com subelemento, critério e o histórico da UFPB.'],['#atas','Gestão das atas','Quanto de cada ata vigente já foi usado e quais vencem logo com pouco uso.'],['#analises','Análises avançadas','Mapa de calor, matriz de risco, radar, fluxo do dinheiro, explosão solar e rio da execução.'],['#mapa','Mapa 3D da execução','Cada unidade como uma coluna: altura pelo empenhado, cor pelo que já foi pago. Gire e clique.'],['#bi-unidades','Unidades executoras e responsáveis','Quanto cada pró-reitoria, centro e órgão empenhou, por mês, natureza e fonte.'],['#bi-empenhos','Empenhos e pagamentos','Cada nota de empenho com liquidação, pagamento e restos a pagar, pesquisável.'],['#bi-itens','Itens empenhados','O que foi comprado, item a item, com quantidade e valor unitário.'],['#bi-modalidade','Modalidade de licitação','Pregões, dispensas e inexigibilidades, por subelemento e por compra.'],['#bi-centros','Centros e unidades','Execução completa de cada unidade responsável.'],['#bi-rap','Restos a pagar','Inscritos, pagos, cancelados e a pagar, processados e não processados.'],['#bi-credito','Crédito disponível','Saldo ainda não empenhado, por célula orçamentária.'],['#busca','Pregões',`${vig.length} atas vigentes com garantia, prazos, itens, empenhos e recebimento.`],['#painel','Alertas e contratos','Atas e contratos que vencem, IRPs abertas e garantias.'],['#bens','Garantia dos bens','Cruza o relatório de bens do SIPAC com as garantias dos pregões.']];
+ const mods=[['#catalogo','Consumo ou permanente?','Classifica qualquer item em 3.3.90.30 ou 4.4.90.52, com subelemento, critério e o histórico da UFPB.'],['#atas','Gestão das atas','Quanto de cada ata vigente já foi usado e quais vencem logo com pouco uso.'],['#analises','Análises avançadas','Mapa de calor, matriz de risco, radar, fluxo do dinheiro, explosão solar e rio da execução.'],['#mapa','Mapa 3D da execução','Os prédios do Campus I em 3D, com a cor e a altura da execução de cada unidade, ou as unidades como colunas.'],['#bi-unidades','Unidades executoras e responsáveis','Quanto cada pró-reitoria, centro e órgão empenhou, por mês, natureza e fonte.'],['#bi-empenhos','Empenhos e pagamentos','Cada nota de empenho com liquidação, pagamento e restos a pagar, pesquisável.'],['#bi-itens','Itens empenhados','O que foi comprado, item a item, com quantidade e valor unitário.'],['#bi-modalidade','Modalidade de licitação','Pregões, dispensas e inexigibilidades, por subelemento e por compra.'],['#bi-centros','Centros e unidades','Execução completa de cada unidade responsável.'],['#bi-rap','Restos a pagar','Inscritos, pagos, cancelados e a pagar, processados e não processados.'],['#bi-credito','Crédito disponível','Saldo ainda não empenhado, por célula orçamentária.'],['#busca','Pregões',`${vig.length} atas vigentes com garantia, prazos, itens, empenhos e recebimento.`],['#painel','Alertas e contratos','Atas e contratos que vencem, IRPs abertas e garantias.'],['#bens','Garantia dos bens','Cruza o relatório de bens do SIPAC com as garantias dos pregões.']];
  $('ini').innerHTML=`<div class="cine" id="cine"><div class="hero big cst"><video id="cv" muted playsinline preload="auto" poster="abertura-poster.jpg" aria-hidden="true" tabindex="-1"><source src="abertura.mp4" type="video/mp4"></video><h1>A UFPB empenhou ${fmtM(s.emp)} em ${ult} e já pagou ${pct(s.pagt,s.emp)}</h1>
  <p>Execução orçamentária do Tesouro Gerencial ao lado dos pregões, empenhos, recebimentos e contratos da Pró-Reitoria de Administração, num só lugar.</p>
  <div class="gs hs"><input type="search" id="hq" placeholder="O que você procura? Ex.: 2025NE3364, notebook, Delta Eletromóveis, CCEN, pregão 90002" aria-label="Buscar no portal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hsl"><ul id="hsl" class="gsl" role="listbox" hidden></ul></div>
@@ -1374,13 +1374,14 @@ function morphApl(raiz,S){if(!raiz||CALMO.matches)return;let houve=false;
  const h=raiz.querySelector('.lead h2');if(h&&S.k.has('__lead'))contarDe(h,S.k.get('__lead'));
  if(houve)raiz.querySelectorAll(REV).forEach(e=>{e.classList.add('rv','in')})}
 /* ---------- mapa 3D da execução: cada coluna é uma unidade ---------- */
-const MAPA={ano:null,yaw:-.62,pitch:.62,zoom:1,H:{},auto:true,sel:-1,hov:-1,U:[],run:0};
+const MAPA={ano:null,yaw:-.62,pitch:.62,zoom:1,H:{},auto:true,sel:-1,hov:-1,U:[],run:0,modo:'campus'};
 let mapaStop=null;
 const corPago=p=>{const S=[[0,[214,74,82]],[.45,[240,176,76]],[.75,[26,166,162]],[1,[26,166,162]]];let i=0;while(i<S.length-2&&p>S[i+1][0])i++;const [a,ca]=S[i],[b,cb]=S[i+1],k=cl((p-a)/(b-a));return ca.map((v,j)=>Math.round(v+(cb[j]-v)*k))};
 async function vMapa(){mapaStop?.();await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos);MAPA.ano=MAPA.ano&&M.anos.includes(MAPA.ano)?MAPA.ano:ult;
  $('mapa').innerHTML='<p class="empty">Montando o mapa…</p>';await biEnsure([MAPA.ano]);
  const P=M.porUGR[MAPA.ano]||{},tipo={};for(const r of BI.rows)if(r.ano===MAPA.ano&&!tipo[r.ugr])tipo[r.ugr]=r.tipo;
  const U=Object.entries(P).map(([n,v])=>({n,s:sigla(n),e:v[0],p:v[2],t:tipo[n]||'Outras'})).filter(u=>u.e>0).sort((a,b)=>b.e-a.e);
+ U.forEach(u=>u.pp=u.e?cl(u.p/u.e):0);if(MAPA.modo!=='colunas'){MAPA.yaw=MAPA.yawC??-.5;MAPA.pitch=MAPA.pitchC??.9;MAPA.zoom=1;return vCampus(U,M)}MAPA.yaw=-.62;MAPA.pitch=.62;MAPA.zoom=1;
  const tot=U.reduce((a,u)=>a+u.e,0),pgT=U.reduce((a,u)=>a+u.p,0),mx=U[0]?.e||1;
  const G=[...new Set(U.map(u=>u.t))].sort((a,b)=>U.filter(u=>u.t===b).length-U.filter(u=>u.t===a).length);
  const NC=8,SX=1.6,SZ=1.7,GG=1.4;let z0=0;const GB=[];
@@ -1392,13 +1393,14 @@ async function vMapa(){mapaStop?.();await biLoadMeta();const M=BI.meta,ult=Math.
  const baixo=[...U].sort((a,b)=>a.pp-b.pp).filter(u=>u.e>=tot*.01).slice(0,3);
  $('mapa').innerHTML=`<div class="lead"><h2>Onde está a execução de ${MAPA.ano}</h2><p>Cada coluna é uma unidade responsável: a altura é o valor empenhado e a cor é quanto já foi pago. ${U.length} unidades somam ${fmtM(tot)} empenhados, ${pct(pgT,tot)} pagos.${baixo.length?` Menor percentual pago entre as maiores: ${baixo.map(u=>`${esc(u.s)} (${pct(u.p,u.e)})`).join(', ')}.`:''}</p></div>
  <div class="anos" id="mpa"><span>Exercício</span>${M.anos.map(a=>`<button type="button" class="chip${a===MAPA.ano?' on':''}" data-ma="${a}" aria-pressed="${a===MAPA.ano}">${a}</button>`).join('')}<span class="mini" id="biprog"></span></div>
+ <div class="anos">${mapaTroca()}</div>
  <div class="mst"><canvas id="mcv" tabindex="0" role="img" aria-label="Mapa 3D da execução de ${MAPA.ano}: ${U.length} unidades. Use as setas para escolher uma unidade e Enter para abrir a página dela."></canvas>
  <div class="mtt" id="mtt" hidden></div>
  <div class="mct"><button type="button" class="btn alt sm" id="mgi" aria-pressed="true">Girar</button><button type="button" class="btn alt sm" id="mzm" aria-label="Aproximar">+</button><button type="button" class="btn alt sm" id="mzo" aria-label="Afastar">−</button><button type="button" class="btn alt sm" id="mrs">Vista inicial</button></div>
  <div class="mlg"><span>Pago</span><i></i><small>0%</small><small>50%</small><small>100%</small></div>
  <p class="mdc">Arraste para girar · clique numa coluna para abrir a unidade</p></div>
  <div class="bgrid">${card('Unidades por valor empenhado em '+MAPA.ano,`<div class="scroll"><table class="tb stack"><thead><tr><th>Unidade</th><th>Tipo</th><th class="n">Empenhado</th><th class="n">Pago</th><th class="n">% pago</th></tr></thead><tbody>${U.map(u=>`<tr><td><a href="#unidade/${enc_(u.n)}"><b>${esc(u.s)}</b></a><br><span class="mini">${esc(u.n)}</span></td><td><span class="mini">${esc(u.t)}</span></td><td class="n">${fmtR(u.e)}</td><td class="n">${fmtR(u.p)}</td><td class="n"><span class="pdot" style="background:rgb(${corPago(u.pp)})"></span>${pct(u.p,u.e)}</td></tr>`).join('')}</tbody></table></div>`,'wide')}</div>`;
- document.querySelectorAll('#mpa [data-ma]').forEach(b=>b.onclick=()=>{MAPA.ano=+b.dataset.ma;vMapa()});
+ document.querySelectorAll('#mpa [data-ma]').forEach(b=>b.onclick=()=>{MAPA.ano=+b.dataset.ma;vMapa()});mapaTrocaLiga();
  mapaLiga()}
 function mapaLiga(){const cv=$('mcv'),g=cv.getContext('2d'),tt=$('mtt'),st=cv.parentElement;let W=0,H=0,dpr=1,polys=[],arr=null,mov=0,raf=0,vis=true;
  const U=MAPA.U;const ext=Math.max(20,Math.max(...U.map(u=>Math.abs(u.x)))*2.9+9,Math.max(...U.map(u=>Math.abs(u.z)))*3.4+12);
@@ -1438,6 +1440,86 @@ function mapaLiga(){const cv=$('mcv'),g=cv.getContext('2d'),tt=$('mtt'),st=cv.pa
  $('mzm').onclick=()=>zoom(1.2);$('mzo').onclick=()=>zoom(1/1.2);
  $('mgi').onclick=()=>{MAPA.auto=!MAPA.auto;$('mgi').setAttribute('aria-pressed',MAPA.auto);pede()};
  $('mrs').onclick=()=>{MAPA.yaw=-.62;MAPA.pitch=.62;MAPA.zoom=1;draw()};
+ if(CALMO.matches){MAPA.auto=false;$('mgi').setAttribute('aria-pressed','false')}
+ const ro=new ResizeObserver(size);ro.observe(st);
+ const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)pede()});io.observe(cv);
+ const vc=()=>pede();document.addEventListener('visibilitychange',vc);
+ mapaStop=()=>{cancelAnimationFrame(raf);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',vc);mapaStop=null};
+ size();pede()}
+
+/* ---------- mapa 3D: planta do Campus I ---------- */
+const CAMPUS={d:null,img:null,c:{}};const CAMPI={campus:{arq:'data/campus1.json',nome:'Campus I',lugar:'Castelo Branco, em João Pessoa'},mangabeira:{arq:'data/mangabeira.json',nome:'Campus I – Mangabeira',lugar:'Mangabeira, em João Pessoa, onde funcionam o CI e o CTDR'},riotinto:{arq:'data/riotinto.json',nome:'Campus IV – Rio Tinto',lugar:'Rio Tinto, do CCAE'},mamanguape:{arq:'data/mamanguape.json',nome:'Campus IV – Mamanguape',lugar:'Mamanguape, do CCAE'},areia:{arq:'data/areia.json',nome:'Campus II – Areia',lugar:'Areia, do CCA'},bananeiras:{arq:'data/bananeiras.json',nome:'Campus III – Bananeiras',lugar:'Bananeiras, do CCHSA'},santarita:{arq:'data/santarita.json',nome:'Campus I – Santa Rita',lugar:'Santa Rita, do CCJ'}};
+async function campusCarrega(){const k=CAMPI[MAPA.modo]?MAPA.modo:'campus';CAMPUS.img=null;if(CAMPUS.c[k]){CAMPUS.d=CAMPUS.c[k];return CAMPUS.d}const r=await fetch(CAMPI[k].arq);CAMPUS.d=CAMPUS.c[k]=await r.json();
+ if(CAMPUS.d.piso)await new Promise(ok=>{const im=new Image();im.onload=()=>{CAMPUS.img=im;ok()};im.onerror=()=>ok();im.src=CAMPUS.d.piso});return CAMPUS.d}
+function mapaTroca(){const b=(k,t)=>`<button type="button" class="chip${MAPA.modo===k?' on':''}" data-mm="${k}" aria-pressed="${MAPA.modo===k}">${t}</button>`;return `<span>Vista</span>${b('campus','Campus I em 3D')}${b('mangabeira','Mangabeira')}${b('riotinto','Rio Tinto')}${b('mamanguape','Mamanguape')}${b('areia','Areia')}${b('bananeiras','Bananeiras')}${b('santarita','Santa Rita')}`+`<button type="button" class="chip${MAPA.modo==='colunas'?' on':''}" data-mm="colunas" aria-pressed="${MAPA.modo==='colunas'}">Colunas por unidade</button>`}
+function mapaTrocaLiga(){document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{MAPA.modo=b.dataset.mm;vMapa()})}
+async function vCampus(U,M){const D=await campusCarrega();const CK=CAMPI[MAPA.modo]||CAMPI.campus;const por={},GRP={};U.forEach(u=>por[u.n]=u);
+ const B=D.b.map((b,i)=>{let a=0,cx=0,cz=0;const p=b.p;for(let k=0,j=p.length-1;k<p.length;j=k++){const c=p[j][0]*p[k][1]-p[k][0]*p[j][1];a+=c;cx+=(p[j][0]+p[k][0])*c;cz+=(p[j][1]+p[k][1])*c}a/=2;
+  const us=b.o?[]:(Array.isArray(b.u)?b.u:b.u?[b.u]:[]).map(n=>por[n]).filter(Boolean);let u=us[0]||null;
+  if(us.length>1){const k=us.map(x=>x.n).join('|');u=GRP[k]||(GRP[k]={s:'Reitoria e Pró-Reitorias',n:'Unidades que funcionam no prédio da Reitoria',e:us.reduce((a,x)=>a+x.e,0),p:us.reduce((a,x)=>a+x.p,0),m:[us[0],...us.slice(1).sort((a,b)=>b.e-a.e)],grp:1});u.pp=u.e?cl(u.p/u.e):0}
+  return {i,p,o:b.o,un:Array.isArray(b.u)?b.u[0]:b.u,u,us,nm:b.nm||'',l:b.l||0,s:a>0?1:-1,area:Math.abs(a),cx:a?cx/(6*a):p[0][0],cz:a?cz/(6*a):p[0][1]}});
+ const mx=Math.max(1,...B.filter(b=>b.u).map(b=>b.u.e),...U.map(u=>u.e),...U.filter(u=>/REITORIA/.test(u.n)).reduce((a,u)=>[a[0]+u.e],[0]));
+ B.forEach(b=>{const fl=1+.18*(Math.max(1,b.l)-1);b.h=(b.u?.3+2.6*Math.sqrt(b.u.e/mx):b.o?.12:.2)*fl*(Math.max(D.w,D.h)/20)});
+ const noMapa=[...new Set(B.flatMap(b=>b.us))].sort((a,b)=>b.e-a.e);
+ const tot=noMapa.reduce((a,u)=>a+u.e,0),totG=U.reduce((a,u)=>a+u.e,0);
+ const fora=U.filter(u=>!noMapa.includes(u)).slice(0,6);
+ CAMPUS.B=B;CAMPUS.L=[...new Set(B.filter(b=>b.u).map(b=>b.u))].sort((a,b)=>b.e-a.e);CAMPUS.t=0;
+ $('mapa').innerHTML=`<div class="lead"><h2>A execução de ${MAPA.ano} no ${esc(CK.nome)}</h2><p>Cada prédio do campus de ${esc(CK.lugar)}, aparece com a cor e a altura da unidade a que pertence: mais alto, mais empenhado; a cor mostra quanto já foi pago. ${MAPA.modo==='campus'?'O prédio da Reitoria soma a Reitoria e a parte administrativa das Pró-Reitorias; a PRAPE e a PROEX aparecem também nos seus outros prédios.':''} As ${noMapa.length} unidades com prédios no mapa somam ${fmtM(tot)} empenhados, ${pct(tot,totG)} do total da UFPB no ano.</p></div>
+ <div class="anos" id="mpa"><span>Exercício</span>${M.anos.map(a=>`<button type="button" class="chip${a===MAPA.ano?' on':''}" data-ma="${a}" aria-pressed="${a===MAPA.ano}">${a}</button>`).join('')}<span class="mini" id="biprog"></span></div>
+ <div class="anos">${mapaTroca()}</div>
+ <div class="mst"><canvas id="mcv" tabindex="0" role="img" aria-label="Planta 3D do ${esc(CK.nome)} com a execução de ${MAPA.ano}. Use as setas para escolher uma unidade e Enter para abrir a página dela."></canvas>
+ <div class="mtt" id="mtt" hidden></div>
+ <div class="mct"><button type="button" class="btn alt sm" id="mgi" aria-pressed="true">Girar</button><button type="button" class="btn alt sm" id="mzm" aria-label="Aproximar">+</button><button type="button" class="btn alt sm" id="mzo" aria-label="Afastar">−</button><button type="button" class="btn alt sm" id="mrs">Vista inicial</button></div>
+ <div class="mlg"><span>Pago</span><i></i><small>0%</small><small>50%</small><small>100%</small></div>
+ <p class="mdc">Arraste para girar · clique num prédio para abrir a unidade · prédios baixos em cinza: sem unidade ligada ou obra parada</p></div>
+ <p class="mini cnota">Protótipo. ${esc(D.fonte)}${MAPA.modo==='campus'?'; prédios sem nome seguem o prédio vizinho mais próximo':''} e ainda precisam de conferência. A altura também considera o número de andares quando ele está cadastrado. ${MAPA.modo==='campus'?'A PRAPE e a PROEX também têm estruturas fora do campus, e o CI e o CTDR estão na vista de Mangabeira.':''}${fora.length?` Unidades sem prédio neste mapa: ${fora.map(u=>esc(u.s)).join(', ')}${U.length-noMapa.length>fora.length?' e outras':''}.`:''}</p>
+ <div class="bgrid">${card('Unidades no mapa do '+CK.nome,`<div class="scroll"><table class="tb stack"><thead><tr><th>Unidade</th><th class="n">Prédios</th><th class="n">Empenhado</th><th class="n">% pago</th></tr></thead><tbody>${noMapa.map(u=>`<tr><td><a href="#unidade/${enc_(u.n)}"><b>${esc(u.s)}</b></a><br><span class="mini">${esc(u.n)}</span></td><td class="n">${B.filter(b=>b.us.includes(u)).length}</td><td class="n">${fmtR(u.e)}</td><td class="n"><span class="pdot" style="background:rgb(${corPago(u.pp)})"></span>${pct(u.p,u.e)}</td></tr>`).join('')}</tbody></table></div>`,'wide')}</div>`;
+ document.querySelectorAll('#mpa [data-ma]').forEach(b=>b.onclick=()=>{MAPA.ano=+b.dataset.ma;vMapa()});mapaTrocaLiga();
+ campusLiga()}
+function campusLiga(){const cv=$('mcv'),g=cv.getContext('2d'),tt=$('mtt'),st=cv.parentElement,D=CAMPUS.d,B=CAMPUS.B,L=CAMPUS.L;
+ let W=0,H=0,dpr=1,hit=[],arr=null,mov=0,raf=0,vis=true,hovU=null,selU=-1;const cx=D.w/2,cz=D.h/2;
+ const C=()=>{const f=Math.min(W,H*1.55)/(Math.max(D.w,D.h)*(W<640?.86:1.26))*MAPA.zoom;return {c:Math.cos(MAPA.yaw),s:Math.sin(MAPA.yaw),f,sp:Math.sin(MAPA.pitch),cp:Math.cos(MAPA.pitch)}};
+ const pr=(k,x,z,y)=>{const X=(x-cx)*k.c-(z-cz)*k.s,Z=(x-cx)*k.s+(z-cz)*k.c;return [W/2+X*k.f,H*.54+Z*k.f*k.sp-y*k.f*k.cp,Z]};
+ const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=st.clientWidth;H=Math.max(W<640?420:380,Math.min(640,Math.round(W*.62)));cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';draw()};
+ const escuro=()=>matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+ const ease=t=>1-Math.pow(1-t,3);
+ function draw(){g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const k=C(),dk=escuro(),t=ease(Math.min(1,CAMPUS.t));hit=[];
+  if(D.limite){g.beginPath();D.limite.forEach(([x,z],m)=>{const p=pr(k,x,z,0);m?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();g.fillStyle=dk?'rgba(120,170,130,.16)':'rgba(120,175,120,.2)';g.fill();g.lineWidth=1.5;g.setLineDash([6,5]);g.strokeStyle=dk?'rgba(200,220,240,.35)':'rgba(40,70,110,.35)';g.stroke();g.setLineDash([])}
+  if(CAMPUS.img){const q=CAMPUS.img.width/D.w;g.save();g.setTransform(dpr*k.f*k.c/q,dpr*k.f*k.sp*k.s/q,-dpr*k.f*k.s/q,dpr*k.f*k.sp*k.c/q,dpr*(W/2+k.f*(-k.c*cx+k.s*cz)),dpr*(H*.54+k.f*k.sp*(-k.s*cx-k.c*cz)));g.globalAlpha=dk?1:.9;g.drawImage(CAMPUS.img,0,0);g.restore();g.setTransform(dpr,0,0,dpr,0,0)}
+  const ord=B.map(b=>({b,z:pr(k,b.cx,b.cz,0)[2]})).sort((a,c)=>a.z-c.z);
+  const neutro=dk?[74,94,124]:[196,207,221],obra=dk?[60,66,78]:[170,174,182];
+  for(const {b} of ord){const hh=b.h*(b.u?t:1);const col=b.u?corPago(b.u.pp):b.o?obra:neutro;const on=b.u&&(b.u===hovU||L[selU]===b.u);
+   const T=b.p.map(([x,z])=>pr(k,x,z,hh)),Bs=b.p.map(([x,z])=>pr(k,x,z,0)),n=b.p.length,ps=[];
+   for(let a=0;a<n;a++){const c2=(a+1)%n,ex=b.p[c2][0]-b.p[a][0],ez=b.p[c2][1]-b.p[a][1];const nx=ez*b.s,nz=-ex*b.s;const vz=nx*k.s+nz*k.c;if(vz<=0)continue;
+    const ln=Math.hypot(nx,nz)||1,sh=.58+.3*Math.abs((nx*k.c-nz*k.s)/ln);const q=[T[a],T[c2],Bs[c2],Bs[a]];
+    g.fillStyle=`rgb(${col.map(v=>Math.round(v*sh)).join(',')})`;g.beginPath();q.forEach((p,m)=>m?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();ps.push(q)}
+   g.fillStyle=`rgb(${col.map(v=>Math.min(255,Math.round(v*1.08+12))).join(',')})`;g.beginPath();T.forEach((p,m)=>m?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();
+   g.lineWidth=on?2:.6;g.strokeStyle=on?(dk?'#fff':'#0c1f3f'):(dk?'rgba(255,255,255,.18)':'rgba(255,255,255,.7)');g.stroke();
+   if(on)for(const q of ps){g.beginPath();q.forEach((p,m)=>m?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke()}
+   ps.push(T);hit.push({b,ps})}
+  const nl=W<640?5:9;L.slice(0,nl).concat(hovU&&!L.slice(0,nl).includes(hovU)?[hovU]:[]).forEach(u=>{const bs=B.filter(b=>b.u===u);const bg=bs.reduce((m,b)=>b.area>m.area?b:m,bs[0]);const hb=bg.h*t;const p=pr(k,bg.cx,bg.cz,hb);
+   const on=u===hovU;g.font=`${on?800:700} ${on?14:12}px "Red Hat Display",system-ui,sans-serif`;g.textAlign='center';g.lineWidth=4;g.strokeStyle=dk?'rgba(6,22,46,.9)':'rgba(255,255,255,.95)';g.strokeText(u.s,p[0],p[1]-10);g.fillStyle=dk?'#e6eef8':'#0c1f3f';g.fillText(u.s,p[0],p[1]-10)})}
+ const dentro=(x,y,q)=>{let o=false;for(let a=0,b=q.length-1;a<q.length;b=a++){const [xa,ya]=q[a],[xb,yb]=q[b];if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)o=!o}return o};
+ const acha=(x,y)=>{for(let m=hit.length-1;m>=0;m--)if(hit[m].ps.some(q=>dentro(x,y,q)))return hit[m].b;return null};
+ const dica=(b,x,y)=>{if(!b){tt.hidden=true;return}const u=b.u;
+  const nm=b.nm?`<span><i>${esc(b.nm)}</i></span>`:'';
+  tt.innerHTML=u?.grp?`<b>${esc(u.s)}</b>${nm}<span>${fmtM(u.e)} empenhados · ${pct(u.p,u.e)} pagos</span>${u.m.map(x=>`<span>${esc(x.s)}: ${fmtM(x.e)}</span>`).join('')}<span><i>Clique para abrir ${esc(u.m[0].s)}; as demais estão na tabela abaixo</i></span>`:u?`<b>${esc(u.s)}</b>${nm}<span>${esc(u.n)}</span><span>${fmtM(u.e)} empenhados · ${fmtM(u.p)} pagos (${pct(u.p,u.e)})</span><span>${B.filter(c=>c.u===u).length} prédios no mapa</span>`:b.o?`<b>Obra parada</b><span>Situação da planta de 2020</span>`:b.un?`<b>${esc(sigla(b.un))}</b>${nm}<span>Sem empenho em ${MAPA.ano}</span>`:`<b>${esc(b.nm||'Prédio sem unidade ligada')}</b><span>${b.nm?'Sem unidade ligada no protótipo':'Ainda a conferir no levantamento'}</span>`;
+  tt.hidden=false;const r=tt.getBoundingClientRect();tt.style.left=Math.min(W-r.width-8,Math.max(8,x+14))+'px';tt.style.top=Math.max(8,y-r.height-12)+'px'};
+ const pede=()=>{if(!raf&&vis)raf=requestAnimationFrame(passo)};
+ function passo(){raf=0;let mexe=false;if(CAMPUS.t<1){CAMPUS.t=CALMO.matches?1:CAMPUS.t+.025;mexe=true}if(MAPA.auto&&!CALMO.matches){MAPA.yaw+=.0016;mexe=true}draw();if(mexe&&vis&&!document.hidden)pede()}
+ cv.addEventListener('pointerdown',e=>{arr={x:e.clientX,y:e.clientY,yaw:MAPA.yaw,pit:MAPA.pitch};mov=0;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(arr){const dx=e.clientX-arr.x,dy=e.clientY-arr.y;mov=Math.max(mov,Math.abs(dx)+Math.abs(dy));if(mov>4){MAPA.auto=false;$('mgi').setAttribute('aria-pressed','false');MAPA.yaw=arr.yaw+dx*.008;MAPA.pitch=cl(arr.pit+dy*.005,.35,1.35);tt.hidden=true;draw()}return}
+  const b=acha(x,y),u=b?.u||null;if(u!==hovU){hovU=u;draw()}cv.style.cursor=u?'pointer':'grab';dica(b,x,y)});
+ cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect();if(arr&&mov<=4){const b=acha(e.clientX-r.left,e.clientY-r.top);if(b?.u)location.hash='#unidade/'+enc_((b.u.m?b.u.m[0]:b.u).n)}arr=null});
+ cv.addEventListener('pointerleave',()=>{if(!arr){hovU=null;tt.hidden=true;draw()}});
+ cv.addEventListener('keydown',e=>{const kk=e.key;if((kk==='ArrowRight'||kk==='ArrowLeft')&&L.length){e.preventDefault();selU=(selU+(kk==='ArrowRight'?1:-1)+L.length)%L.length;hovU=L[selU];draw();const bs=B.filter(b=>b.u===hovU),p=pr(C(),bs[0].cx,bs[0].cz,bs[0].h);dica(bs[0],p[0],p[1])}
+  else if(kk==='ArrowUp'||kk==='ArrowDown'){e.preventDefault();MAPA.pitch=cl(MAPA.pitch+(kk==='ArrowUp'?-.08:.08),.35,1.35);draw()}
+  else if(kk==='Enter'&&selU>=0)location.hash='#unidade/'+enc_((L[selU].m?L[selU].m[0]:L[selU]).n);else if(kk==='+'||kk==='=')zoom(1.15);else if(kk==='-')zoom(1/1.15)});
+ const zoom=f=>{MAPA.zoom=cl(MAPA.zoom*f,.7,3);draw()};
+ $('mzm').onclick=()=>zoom(1.2);$('mzo').onclick=()=>zoom(1/1.2);
+ $('mgi').onclick=()=>{MAPA.auto=!MAPA.auto;$('mgi').setAttribute('aria-pressed',MAPA.auto);pede()};
+ $('mrs').onclick=()=>{MAPA.yaw=-.5;MAPA.pitch=.9;MAPA.zoom=1;draw()};
  if(CALMO.matches){MAPA.auto=false;$('mgi').setAttribute('aria-pressed','false')}
  const ro=new ResizeObserver(size);ro.observe(st);
  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)pede()});io.observe(cv);
