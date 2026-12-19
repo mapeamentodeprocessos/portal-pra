@@ -161,6 +161,7 @@ html.na-capa body{background:#06142f}html.na-capa .app{display:none!important}
 .kp-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,40px);transition:background .3s,backdrop-filter .3s}
 .capa .kp-nav{background:linear-gradient(180deg,rgba(6,20,47,.6),rgba(6,20,47,0));box-shadow:none;border:0}.capa .kp-nav.sol{background:rgba(6,20,47,.82);backdrop-filter:blur(10px)}
 .kp-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.kp-lg svg{width:38px;height:38px;display:block;background:#fff;border-radius:50%;padding:2px}.kp-logo b{font:800 18px "Red Hat Display",sans-serif}.kp-logo small{color:#bfe3f4;font-size:12.5px}
+.kp-ufpb{height:46px;width:auto;padding-left:16px;border-left:1px solid rgba(255,255,255,.3)}.kp-ufpb2{height:72px;width:auto;justify-self:start;margin-bottom:8px}
 .kp-nav nav{display:flex;gap:4px;margin-left:auto}.kp-nav nav a{color:#e5f2fb;text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:999px}.kp-nav nav a:hover{background:rgba(255,255,255,.12)}
 .kp-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#43bab8;color:#06142f;font-weight:800;text-decoration:none;white-space:nowrap}.kp-cta:hover{background:#6fd3d1}.capa .kp-cta,.capa .kp-cta:visited{color:#06142f!important;opacity:1}.kp-cta.big{min-height:54px;padding:0 30px;font-size:17px}
 .kp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -192,8 +193,8 @@ html.na-capa body{background:#06142f}html.na-capa .app{display:none!important}
 .kp-num2 p{grid-column:1/-1;margin:8px 0 0;color:#8fb0cf;font-size:14px}.kp-num2 .kp-cta{grid-column:1/-1;justify-self:start;margin-top:10px}
 .kp-rod{display:flex;flex-wrap:wrap;gap:6px 18px;padding:26px clamp(16px,4vw,48px);border-top:1px solid rgba(255,255,255,.12);color:#9fb7cf;font-size:14px}.kp-rod b{color:#fff}
 .capa .gsl{color:var(--ink)}
-@media(max-width:900px){.kp-nav nav{display:none}.kp-logo small{display:none}.kp-cards,.kp-num2{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-hist{height:440vh}}
-@media(max-width:520px){.kp-cta{padding:0 14px;font-size:14px}.kp-cards{grid-template-columns:minmax(0,1fr)}.kp-card{min-height:170px}.kp-num{top:auto;bottom:calc(100svh - 150px)}}
+@media(max-width:900px){.kp-nav nav{display:none}.kp-logo small{display:none}.kp-ufpb{margin-right:auto}.kp-cards,.kp-num2{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-hist{height:440vh}}
+@media(max-width:520px){.kp-nav{gap:10px}.kp-ufpb{height:36px;padding-left:10px}.kp-logo b{display:none}.kp-cta{padding:0 14px;font-size:14px}.kp-cards{grid-template-columns:minmax(0,1fr)}.kp-card{min-height:170px}.kp-num{top:auto;bottom:calc(100svh - 150px)}}
 @media(prefers-reduced-motion:reduce){.kp-hist{height:auto}.kp-pin{position:relative;height:auto;min-height:100svh;padding:140px 16px 60px;display:grid;gap:30px}.kp-cap{position:relative;left:auto;bottom:auto;opacity:1;translate:none;pointer-events:auto}.kp-num,.kp-pass{display:none}}
 html.ac .capa,html.ac .kp-topo,html.ac .kp-pin{background:#000}html.ac .kp-bg{display:none}html.ac .kp-card{background:#000;border:2px solid #fff}
 .kp-geo{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;translate:0 calc(var(--gy,0)*60px)}
@@ -2123,7 +2124,7 @@ async function vCapa(){await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos
  const KTAB=[["Tudo","Busque um empenho, item, fornecedor, unidade ou pregão"],["Empenho","Ex.: 2025NE3364"],["Item","Ex.: notebook, cadeira giratória, micropipeta"],["Fornecedor","Ex.: nome da empresa ou CNPJ"],["Unidade","Ex.: CCS, CT, PRAPE"],["Pregão","Ex.: Pr 02/2026 ou material de limpeza"]];
  const CARDS=[['#catalogo','Consumo ou permanente?','A natureza e o subelemento de qualquer item, com o histórico da UFPB.','Mais usado'],['#chat','Assistente de dados','Pergunte do seu jeito: garantias, atas, empenhos, fornecedores.','Novo'],['#unidades','Unidades','Quanto cada centro e pró-reitoria empenhou, liquidou e pagou.','Consulta'],['#analises','Análises avançadas','Mapa de calor, radar, matriz de risco e o fluxo do dinheiro.','Gráficos']];
  $('capa').innerHTML=`<header class="kp-nav"><a class="kp-logo" href="#capa" aria-label="Portal de dados da PRA, início"><span class="kp-lg">${$('side').querySelector('.logo')?.outerHTML||''}</span><b>PRA | UFPB</b><small>Portal de dados</small></a>
-  <nav aria-label="Atalhos"><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></nav><a class="kp-cta" href="#inicio">Acessar o painel</a></header>
+  <img class="kp-ufpb" src="capa/brasao-ufpb.svg" alt="Universidade Federal da Paraíba"><nav aria-label="Atalhos"><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></nav><a class="kp-cta" href="#inicio">Acessar o painel</a></header>
  <section class="kp-topo" aria-labelledby="kp-h"><video class="kp-bg" id="kpv1" autoplay muted loop playsinline preload="auto" poster="${V.topoP}" aria-hidden="true" tabindex="-1"><source src="${V.topo}" type="video/mp4"></video>${GEO}
   <div class="kp-in"><p class="kp-k">Pró-Reitoria de Administração · UFPB</p><h1 id="kp-h">Cada compra da universidade, <em>do pregão ao pagamento.</em></h1>
   <p class="kp-sub">Pregões, empenhos, entregas, garantias e pagamentos da UFPB num só lugar, com os dados oficiais atualizados toda semana.</p>
@@ -2141,7 +2142,7 @@ async function vCapa(){await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos
  <section class="kp-ini" aria-labelledby="kp-h2"><h2 id="kp-h2">Por onde começar</h2><div class="kp-cards">${CARDS.map(([h,t,d,g],i)=>`<a class="kp-card" href="${h}" style="--i:${i}"><em>${esc(g)}</em><b>${esc(t)}</b><span>${esc(d)}</span><i>Abrir →</i></a>`).join('')}</div></section>
  <section class="kp-num2" aria-label="Números de ${ult}">${[[fmtM(s.emp),'empenhados em '+ult],[fmtM(s.pagt),'pagos'],[nfmt(vig.length),'atas vigentes'],[nfmt(D.length),'pregões acompanhados']].map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join('')}
   <p>Fontes: Tesouro Gerencial, PNCP, SIGov, SIPAC e Portal da Transparência · atualizado em ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p><a class="kp-cta big" href="#inicio">Acessar o painel completo</a></section>
- <footer class="kp-rod"><div><b>PRA | UFPB</b><p>Portal de dados da Pró-Reitoria de Administração da Universidade Federal da Paraíba, mantido pela Divisão de Patrimônio (DIPA).</p></div>
+ <footer class="kp-rod"><div><img class="kp-ufpb2" src="capa/brasao-ufpb.svg" alt="Universidade Federal da Paraíba"><b>PRA | UFPB</b><p>Portal de dados da Pró-Reitoria de Administração da Universidade Federal da Paraíba, mantido pela Divisão de Patrimônio (DIPA).</p></div>
   <div><h3>Portal</h3><a href="#inicio">Painel</a><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></div>
   <div><h3>Fontes</h3><span>Tesouro Gerencial</span><span>PNCP</span><span>SIGov e SIPAC</span><span>Portal da Transparência</span></div>
   <div><h3>Contato</h3><span>Divisão de Patrimônio (DIPA/PRA)</span><span>${esc(DIPA_MAIL)}</span></div>
