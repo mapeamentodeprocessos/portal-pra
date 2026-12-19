@@ -7,7 +7,7 @@
    - iaUrl:           o endereço da função "assistente-ia" (https://xxxx.supabase.co/functions/v1/assistente-ia).
                       Deixe vazio para o assistente funcionar só com o motor próprio, sem IA. */
 window.PORTAL_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
-  iaUrl: ''
+  supabaseUrl: 'https://vuxfcgjqvjncbcnvppux.supabase.co',
+  supabaseAnonKey: 'sb_publishable_7RAgoyOO4uwPxbkFHpCJhg_pw-JwbA5',
+  iaUrl: 'https://vuxfcgjqvjncbcnvppux.supabase.co/functions/v1/assistente-ia'
 };

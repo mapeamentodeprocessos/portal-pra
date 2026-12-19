@@ -11,7 +11,9 @@
   const C = window.PORTAL_CONFIG || {};
   document.documentElement.classList.add('prod');
   const SB = C.supabaseUrl && C.supabaseAnonKey ? { url: C.supabaseUrl.replace(/\/+$/, ''), k: C.supabaseAnonKey } : null;
-  const cab = () => ({ apikey: SB.k, Authorization: 'Bearer ' + SB.k, 'Content-Type': 'application/json' });
+  /* chave nova (sb_publishable_…) vai só no cabeçalho apikey; a antiga (anon, JWT) também em Authorization */
+  const auth = () => SB ? (SB.k.startsWith('sb_') ? { apikey: SB.k } : { apikey: SB.k, Authorization: 'Bearer ' + SB.k }) : {};
+  const cab = () => ({ ...auth(), 'Content-Type': 'application/json' });
   const falha = (msg, code = 'unavailable') => Object.assign(new Error(msg), { code });
   const lsGet = k => { try { return JSON.parse(localStorage.getItem('pra-local-' + k) || 'null'); } catch { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem('pra-local-' + k, JSON.stringify(v)); } catch {} };
@@ -101,7 +103,7 @@
     for (let volta = 0; volta < 6; volta++) {
       let r, j;
       try {
-        r = await fetch(C.iaUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(SB ? { apikey: SB.k, Authorization: 'Bearer ' + SB.k } : {}) }, body: JSON.stringify({ sessao: SES, contents, tools: decl }) });
+        r = await fetch(C.iaUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth() }, body: JSON.stringify({ sessao: SES, contents, tools: decl }) });
         j = await r.json();
       } catch { throw falha('IA fora do ar'); }
       if (r.status === 429 || j.erro === 'limite') throw falha('limite de uso da IA', 'rate_limited');

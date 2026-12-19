@@ -17,7 +17,7 @@ create policy "publico registra pergunta" on public.perguntas_assistente
   with check (char_length(pergunta) between 1 and 300 and (motivo is null or char_length(motivo) <= 40));
 -- sem política de leitura: o site não consegue listar as perguntas
 
--- Resumo para a DIPA: as palavras mais frequentes do mês (rode quando quiser)
+-- Resumo para a DIPA: quantas perguntas ficaram sem resposta por semana
 create or replace view public.perguntas_assistente_resumo as
   select date_trunc('week', criado_em)::date as semana, motivo, count(*) as quantidade
   from public.perguntas_assistente group by 1, 2 order by 1 desc, 3 desc;
@@ -45,3 +45,4 @@ begin
   return true;
 end $$;
 revoke execute on function public.ia_registrar(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.ia_registrar(text, integer, integer) to service_role;

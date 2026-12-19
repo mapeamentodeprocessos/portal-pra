@@ -9,7 +9,7 @@
 //   ORIGENS_PERMITIDAS   obrigatório – endereço do portal, ex.: https://mapeamentodeprocessos.github.io
 //   IA_LIMITE_DIA        opcional – consultas por dia, somando todos (padrão 400)
 //   IA_LIMITE_VISITANTE  opcional – consultas por dia de um mesmo visitante (padrão 60)
-// SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem em toda função do Supabase.
+// SUPABASE_URL e a chave de serviço já existem em toda função do Supabase.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const CHAVE = Deno.env.get("GEMINI_API_KEY") ?? "";
@@ -17,7 +17,13 @@ const MODELO = Deno.env.get("GEMINI_MODELO") || "gemini-3.1-flash-lite";
 const ORIGENS = (Deno.env.get("ORIGENS_PERMITIDAS") ?? "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
 const LIM_DIA = Number(Deno.env.get("IA_LIMITE_DIA") || 400);
 const LIM_VIS = Number(Deno.env.get("IA_LIMITE_VISITANTE") || 60);
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+// chave de serviço: a antiga (SUPABASE_SERVICE_ROLE_KEY) ou a nova (SUPABASE_SECRET_KEYS, formato JSON)
+const segredoServico = (() => {
+  const antiga = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (antiga) return antiga;
+  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return k.default ?? Object.values(k)[0] ?? ""; } catch { return ""; }
+})();
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, String(segredoServico));
 
 const REGRAS = [
   "Você é o assistente do Portal de dados da Pró-Reitoria de Administração (PRA) da UFPB, órgão público federal, mantido pela Divisão de Patrimônio (DIPA).",
