@@ -42,6 +42,7 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 .itop .kpi b{font-size:clamp(16px,1.5vw,21px)!important;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.itop .kpis{grid-template-columns:1fr 1fr!important}.itop .kpi b{font-size:15px!important;white-space:normal}}
 .br>b{font-variant-numeric:tabular-nums}
+@media(max-width:960px){body.nav-aberto::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(7,27,66,.45);cursor:pointer}body.nav-aberto{overflow:hidden}}
 </style>
 <style>
 .hero.big{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% 40%,#2160c4 0%,#163d8f 46%,#0a275f 100%);min-height:min(74vh,620px);display:flex;flex-direction:column;justify-content:center}
@@ -1618,6 +1619,11 @@ function route(){const [h,qs]=location.hash.split('?');let v='inicio',bv='';
  if(v!=='inicio'){fxStop?.();cineStop?.()}if(v!=='mapa')mapaStop?.();if(v==='mapa')vMapa();if(v!=='analises')anlStop?.();if(v==='analises')vAnalises();if(v==='atas')vAtas();if(v==='catalogo')vCatalogo();if(v==='chat')vChatNovo();if(v==='painel')painel();if(v==='inicio')vInicio();if(v==='fontes')biLoadMeta().then(vFontes);if(v==='bi')biView(bv);
  if(v==='busca'&&prevV==='pregao')requestAnimationFrame(()=>scrollTo(0,lastScroll));else if(v!==prevV&&v!=='pregao')scrollTo(0,0);if(v!=='pregao')navApp=navApp&&false;prevV=v}
 $('menu').onclick=()=>{const o=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};
+(()=>{const S=$('side'),B=$('menu'),MOVEL=matchMedia('(max-width:960px)');MOVEL.addEventListener?.('change',()=>{if(!MOVEL.matches)fecha()});const fecha=()=>{if(!S.classList.contains('open'))return;S.classList.remove('open');B.setAttribute('aria-expanded','false')};
+ new MutationObserver(()=>document.body.classList.toggle('nav-aberto',S.classList.contains('open'))).observe(S,{attributes:true,attributeFilter:['class']});
+ S.addEventListener('click',e=>{if(e.target.closest('a[href]'))setTimeout(fecha,0)},true);
+ document.addEventListener('click',e=>{if(MOVEL.matches&&S.classList.contains('open')&&!S.contains(e.target)&&!B.contains(e.target)){e.preventDefault();e.stopPropagation();fecha()}},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&S.classList.contains('open')){fecha();B.focus()}})})();
 function pnav(r){const i=LISTA.indexOf(r);$('pnav').innerHTML=i>=0?`${i+1} de ${LISTA.length} resultados <button type="button" class="btn alt sm" id="pprev" ${i<1?'disabled':''}>◀ Anterior</button><button type="button" class="btn alt sm" id="pnext" ${i>=LISTA.length-1?'disabled':''}>Próximo ▶</button>`:'';
  $('pprev')&&($('pprev').onclick=()=>{location.replace('#'+slugOf(LISTA[i-1]))});$('pnext')&&($('pnext').onclick=()=>{location.replace('#'+slugOf(LISTA[i+1]))})}
 $('back').onclick=()=>{if(navApp)history.back();else location.hash='#busca'};
