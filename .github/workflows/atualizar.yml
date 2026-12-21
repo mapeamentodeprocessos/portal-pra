@@ -43,9 +43,9 @@ jobs:
         run: python -I tools/baixar_planilha.py sheets.json
 
       - name: Baixar a última coleta boa do PNCP (reserva)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release download pncp-cache -p pncp.json.gz -D reserva || echo "Sem reserva do PNCP ainda."
+        run: |
+          mkdir -p reserva
+          if git fetch -q --depth 1 origin reserva-pncp; then git show FETCH_HEAD:pncp.json.gz > reserva/pncp.json.gz && ls -la reserva; else echo "Sem reserva do PNCP ainda."; fi
 
       - name: Coletar, processar e conferir
         run: python -I tools/atualizar.py --sheets sheets.json --estado tools/estado --anterior data/pregoes.json --saida saida --site . --pncp-cache reserva/pncp.json.gz
@@ -60,10 +60,12 @@ jobs:
           if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Atualização semanal dos dados ($(date -u +%Y-%m-%d))" && git pull -q --rebase origin main && git push; fi
 
       - name: Guardar a coleta nova do PNCP como reserva
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f saida/cache/pncp.json.gz ]; then gh release upload pncp-cache saida/cache/pncp.json.gz --clobber; else echo "PNCP não foi coletado de novo nesta semana; a reserva continua a mesma."; fi
+          if [ ! -f saida/cache/pncp.json.gz ]; then echo "PNCP não foi coletado de novo nesta semana; a reserva continua a mesma."; exit 0; fi
+          R=$(mktemp -d) && cp saida/cache/pncp.json.gz "$R/" && cd "$R"
+          git init -q -b reserva-pncp && echo "Reserva da última coleta completa do PNCP, usada quando ele não responde aos servidores do GitHub." > LEIAME.txt
+          git add -A && git -c user.name="Portal PRA (atualização automática)" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Reserva do PNCP ($(date -u +%Y-%m-%d))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reserva-pncp
 
       - name: Resumo da semana
         if: always()
