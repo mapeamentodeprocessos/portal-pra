@@ -36,6 +36,12 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 .itop .kpi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
 .itop-f{margin:16px 0 0;font-size:12.5px;color:rgba(255,255,255,.72)}
 @media(max-width:640px){.itop .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.itop h1{max-width:none}}
+.sc b{font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.serie{grid-template-columns:repeat(6,minmax(128px,1fr))!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding-bottom:6px;height:220px}}
+.itop .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.itop .kpi b{font-size:clamp(16px,1.5vw,21px)!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.itop .kpis{grid-template-columns:1fr 1fr!important}.itop .kpi b{font-size:15px!important;white-space:normal}}
+.br>b{font-variant-numeric:tabular-nums}
 </style>
 <style>
 .hero.big{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% 40%,#2160c4 0%,#163d8f 46%,#0a275f 100%);min-height:min(74vh,620px);display:flex;flex-direction:column;justify-content:center}
@@ -1147,8 +1153,8 @@ async function painelGarantias(){
 const BI={meta:null,anos:new Set(),rows:[],itens:{},ld:{},F:{anos:[],uge:'',ugr:'',nat:'',tipo:'',fp:'',mod:'',pi:'',emenda:'',q:''},pg:0,ord:['emp',-1],sig:{},cred:{ugr:'',uo:'',grp:'',nat:'',fonte:''}};
 const TXK=['uge','uo','ugr','tipo','fp','nat','pi','ptres','fonte','rl','emenda','tfav','fav','cfav','mod'];
 const DIM={ano:'Exercício',uge:'UG executora',ugr:'UG responsável',nat:'Natureza de despesa',tipo:'Tipo de unidade',fp:'Fontes',mod:'Modalidade de licitação',pi:'PI',emenda:'Emenda parlamentar',uo:'Unidade orçamentária'};
-const fmtM=v=>{v=+v||0;const a=Math.abs(v);return a>=1e9?'R$ '+(v/1e9).toLocaleString('pt-BR',{maximumFractionDigits:2})+' bi':a>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':a>=1e3?'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':fmtR(v)};
-const pct=(a,b)=>b?(a/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+const fmtM=v=>fmtR(Math.round((+v||0)*100)/100);
+const pct=(a,b)=>{if(!b)return '—';const x=a/b*100;return x&&Math.abs(x)<0.05?'menos de 0,1%':x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'};
 const nfmt=v=>(+v||0).toLocaleString('pt-BR');
 const sumK=(L,k)=>L.reduce((a,r)=>a+(r[k]||0),0);
 const sigla=n=>BI.sig[n]||n;
@@ -1262,7 +1268,7 @@ function vCredito(){const M=BI.meta,C=BI.cred;const c=M.disp.c,ix=n=>c.indexOf(n
  const sel=(k,l)=>{const vs=[...new Set(R.map(r=>r[K[k]]).filter(Boolean))].sort();return `<label>${l}<select data-c="${k}" id="cf-${k}"><option value="">Todos</option>${vs.map(v=>`<option value="${esc(v)}"${C[k]===v?' selected':''}>${esc(k==='ugr'?sigla(v)+' · '+v:v)}</option>`).join('')}</select></label>`};
  $('bib').innerHTML=`<div class="lead"><h2>${fmtM(tot)} de crédito disponível no exercício ${esc(R[0]?.['Ano Lançamento']||'')}</h2><p>Saldo de crédito ainda não empenhado, por célula orçamentária, segundo o Tesouro Gerencial.</p></div>
  <details class="fx" open><summary>Filtros</summary><div class="fg">${sel('ugr','UG responsável')}${sel('uo','Unidade orçamentária')}${sel('grp','Grupo da despesa')}${sel('nat','Natureza de despesa')}${sel('fonte','Fonte')}</div></details>
- <div class="bgrid">${card('Por UG executora',bars(g('UG Executora')))}${card('Por tipo de unidade',bars(g('Tipo UGR')))}${card('Custeio e capital',bars(g('Célula Orçamentária')))}${card('Por fonte de recursos',bars(g('Fontes de Crédito Disponível'))+bars(g('Fonte Recursos Detalhada'),{top:6}))}
+ <div class="bgrid">${card('Por UG executora',bars(g('UG Executora')))}${card('Por tipo de unidade',bars(g('Tipo UGR')))}${card('Custeio e capital',bars(g('Célula Orçamentária')))}${card('Origem do crédito',bars(g('Fontes de Crédito Disponível'),{lab:x=>x==='Fontes Próprias'?'Orçamento da UFPB':x==='Outras Fontes'?'Recebido de outros órgãos':x,sub:x=>x})+'<p class="mini">Classificação do Tesouro Gerencial: "Fontes Próprias" é o crédito do orçamento da UFPB; "Outras Fontes", o descentralizado por outros órgãos.</p>')}${card('Por fonte de recursos detalhada',bars(g('Fonte Recursos Detalhada'),{top:12}))}
  ${card('Por natureza de despesa',bars(g('Natureza de Despesa')),'wide')}${card('Por UG responsável',bars(g('UG Responsável'),{lab:sigla,sub:k=>k,top:30}),'wide')}</div>
  ${card('Células orçamentárias',`<div class="scroll"><table class="tb stack"><thead><tr><th>Unidade</th><th>PI</th><th>Natureza</th><th>PTRES · fonte</th><th class="n">Disponível</th></tr></thead><tbody>${L.slice().sort((a,b)=>b['Crédito Disponível']-a['Crédito Disponível']).map(r=>`<tr><td>${esc(sigla(r['UG Responsável']))}<br><span class="mini">${esc(r['UG Executora'])}</span></td><td>${esc(r['Código PI'])}<br><span class="mini">${esc(r['Nome PI'])}</span></td><td><span class="mini">${esc(r['Natureza de Despesa'])}</span></td><td><span class="mini">${esc(r.PTRES)} · ${esc(r['Fonte Recursos Detalhada'])}</span></td><td class="n">${fmtR(+r['Crédito Disponível']||0)}</td></tr>`).join('')}</tbody></table></div>`,'wide')}`;
  $('bib').querySelectorAll('select[data-c]').forEach(s=>s.onchange=()=>{C[s.dataset.c]=s.value;vCredito()})}
@@ -1287,9 +1293,9 @@ async function vInicio(){await biLoadMeta();const M=BI.meta;const anos=M.anos;co
  <p class="itop-e">Visão geral · exercício ${ult}</p>
  <h1 id="itop-t">A UFPB empenhou ${fmtM(s.emp)} em ${ult} e já pagou <em>${pct(s.pagt,s.emp)}</em></h1>
  <p class="itop-s">Execução orçamentária, pregões, empenhos, recebimentos e contratos da Pró-Reitoria de Administração, num só lugar.</p>
- <div class="kpis">${[[fmtM(s.emp),'empenhados em '+ult],[fmtM(s.liqt),'liquidados'],[fmtM(s.pagt),'pagos'],[fmtM(s.aliq),'a liquidar','hot'],[fmtM(disp),'de crédito disponível'],[String(vig.length),'atas de pregão vigentes']].map(([n,l,c])=>`<div class="kpi ${c||''}"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
- <p class="itop-f">Fontes: Tesouro Gerencial, PNCP, SIGov, SIPAC e Portal da Transparência · dados de ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p></div></section>
- <div class="hero sband"><h2>Execução por exercício</h2> <div class="serie">${serie.map(([a,e,p])=>`<a href="#bi-unidades" data-ano="${a}" class="sc"><span class="sb"><i class="e" style="height:${(e/mx*100).toFixed(1)}%"></i><i class="p" style="height:${(p/mx*100).toFixed(1)}%"></i></span><b>${fmtM(e)}</b><small>${a}</small></a>`).join('')}</div>
+ <div class="kpis">${[[fmtM(s.emp),'empenhados em '+ult],[fmtM(s.liqt),'liquidados'],[fmtM(s.pagt),'pagos'],[fmtM(s.aliq),'a liquidar','hot'],[fmtM(disp),'de crédito disponível'],[String(vig.length),'atas de pregão vigentes']].map(([n,l,c])=>`<div class="kpi ${c||''}"><b>${String(n).replace(/\u00a0/g,' ')}</b><span>${l}</span></div>`).join('')}</div>
+ <p class="itop-f">Dados atualizados em ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p></div></section>
+ <div class="hero sband"><h2>Execução por exercício</h2> <div class="serie">${serie.map(([a,e,p])=>`<a href="#bi-unidades" data-ano="${a}" class="sc"><span class="sb"><i class="e" style="height:${(e/mx*100).toFixed(1)}%"></i><i class="p" style="height:${(p/mx*100).toFixed(1)}%"></i></span><b>${fmtM(e).replace('\u00a0',' ')}</b><small>${a}</small></a>`).join('')}</div>
  <p class="mini"><i class="lg e"></i> empenhado <i class="lg p"></i> pago (exercício e restos a pagar) · Tesouro Gerencial, atualizado em ${esc(new Date(M.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))}</p></div></div>
  ${favsHTML()}
  ${cicloHTML(s,ult,vig,eq)}
@@ -2393,7 +2399,7 @@ async function vCapa(){await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos
   ${CAP.map((c,i)=>`<article class="kp-cap${i?'':' on'}" data-i="${i}"><small>${i+1} de ${CAP.length}</small><h2>${esc(c[0])}</h2><p>${esc(c[3])}</p><a href="${c[4]}">${esc(c[5])} →</a></article>`).join('')}</div></section>
  <section class="kp-ini" aria-labelledby="kp-h2"><h2 id="kp-h2">Por onde começar</h2><div class="kp-cards">${CARDS.map(([h,t,d,g],i)=>`<a class="kp-card" href="${h}" style="--i:${i}"><em>${esc(g)}</em><b>${esc(t)}</b><span>${esc(d)}</span><i>Abrir →</i></a>`).join('')}</div></section>
  <section class="kp-num2" aria-label="Números de ${ult}">${[[fmtM(s.emp),'empenhados em '+ult],[fmtM(s.pagt),'pagos'],[nfmt(vig.length),'atas vigentes'],[nfmt(D.length),'pregões acompanhados']].map(([n,l])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join('')}
-  <p>Fontes: Tesouro Gerencial, PNCP, SIGov, SIPAC e Portal da Transparência · atualizado em ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p><a class="kp-cta big" href="#inicio">Acessar o painel completo</a></section>
+  <p>Dados atualizados em ${esc(new Date(M.atualizado).toLocaleDateString('pt-BR'))}</p><a class="kp-cta big" href="#inicio">Acessar o painel completo</a></section>
  <footer class="kp-rod"><div><img class="kp-ufpb2" src="capa/brasao-ufpb.svg" alt="Universidade Federal da Paraíba"><b>PRA | UFPB</b><p>Portal de dados da Pró-Reitoria de Administração da Universidade Federal da Paraíba, mantido pela Divisão de Patrimônio (DIPA).</p></div>
   <div><h3>Portal</h3><a href="#inicio">Painel</a><a href="#busca">Pregões</a><a href="#unidades">Unidades</a><a href="#catalogo">Consumo ou permanente</a><a href="#chat">Assistente</a></div>
   <div><h3>Contato</h3><span>Pró-Reitoria de Administração (PRA)</span><a href="tel:+558332167410">(83) 3216-7410</a><a href="mailto:secretaria@pra.ufpb.br">secretaria@pra.ufpb.br</a><a href="https://www.pra.ufpb.br/" target="_blank" rel="noopener">pra.ufpb.br</a><span>Campus I, Cidade Universitária · João Pessoa/PB · CEP 58051-900</span></div></footer>`;
