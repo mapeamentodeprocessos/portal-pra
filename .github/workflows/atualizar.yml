@@ -42,8 +42,13 @@ jobs:
           PLANILHA_ID: ${{ vars.PLANILHA_ID }}
         run: python -I tools/baixar_planilha.py sheets.json
 
+      - name: Baixar a última coleta boa do PNCP (reserva)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download pncp-cache -p pncp.json.gz -D reserva || echo "Sem reserva do PNCP ainda."
+
       - name: Coletar, processar e conferir
-        run: python -I tools/atualizar.py --sheets sheets.json --estado tools/estado --anterior data/pregoes.json --saida saida --site .
+        run: python -I tools/atualizar.py --sheets sheets.json --estado tools/estado --anterior data/pregoes.json --saida saida --site . --pncp-cache reserva/pncp.json.gz
 
       - name: Gravar os dados novos
         run: |
@@ -53,6 +58,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data tools/estado
           if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Atualização semanal dos dados ($(date -u +%Y-%m-%d))" && git pull -q --rebase origin main && git push; fi
+
+      - name: Guardar a coleta nova do PNCP como reserva
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f saida/cache/pncp.json.gz ]; then gh release upload pncp-cache saida/cache/pncp.json.gz --clobber; else echo "PNCP não foi coletado de novo nesta semana; a reserva continua a mesma."; fi
 
       - name: Resumo da semana
         if: always()

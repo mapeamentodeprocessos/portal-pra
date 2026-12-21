@@ -62,6 +62,12 @@ def main():
                 L.append(f'- {nome}: falhou ({str(v.get("erro") or v.get("erros"))[:160]})')
             elif v is not None:
                 L.append(f'- {nome}: ok')
+        pn = rel.get('pncp') or {}
+        if pn:
+            if pn.get('mantidosDaUltimaColeta'):
+                L.append(f"- PNCP: não respondeu ({rel.get('pncpAcesso', '?')}); mantidos os dados da última coleta boa para {pn['mantidosDaUltimaColeta']} pregões")
+            else:
+                L.append(f"- PNCP: ok ({pn.get('coletadosAgora', 0)} pregões coletados)")
         if rel.get('ocr') is not None:
             L.append(f'- Páginas escaneadas lidas por OCR: {rel["ocr"]}')
         c = rel.get('conferencia') or {}

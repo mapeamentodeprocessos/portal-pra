@@ -21,7 +21,7 @@ profiles.EDITAL={refs:['law','srp','agu','tcu'],basis:'Minuta de edital de preg�
 
 const TIPOS=['DFD','ETP','TR','EDITAL','ARP','MANUAL','ATA','OFICIO','DESPACHO','PARECER'];
 const PROXIMO={DFD:'ETP',ETP:'TR',TR:'EDITAL',EDITAL:'ARP'};
-const S={tipo:null,base:null,campos:{},ideia:'',anexo:null,texto:'',fontes:[],idDoc:null,gerando:false};
+const S={tipo:null,base:null,campos:{},ideia:'',anexo:null,pncp:[],texto:'',fontes:[],idDoc:null,gerando:false};
 let IDX=null;const box=()=>document.getElementById('docs-app');
 const lista=()=>{try{return JSON.parse(localStorage.getItem('pra-docs')||'[]')}catch{return []}};
 const grava=L=>{try{localStorage.setItem('pra-docs',JSON.stringify(L.slice(0,40)))}catch{}};
@@ -73,8 +73,9 @@ async function iaGera(secoes,ctx,extra){const sample=P.sample();if(!sample)throw
  const msg=`TIPO DE DOCUMENTO: ${schemas[S.tipo].name}\nBASE: ${profiles[S.tipo].basis||''}\n\nESCREVA AGORA AS SEÇÕES:\n${secoes.map(s=>`## ${s.n}. ${s.t}${s.dica?` (orientação: ${s.dica})`:''}`).join('\n')}\n${extra?'\nAJUSTE PEDIDO PELO USUÁRIO: '+extra+'\n':''}\n${ctx}`;
  const run=sample([{role:'system',content:INSTR},{role:'user',content:msg}],{cache:false});
  const r=await Promise.race([run,new Promise((_,no)=>setTimeout(()=>no(Error('tempo')),90000))]);return String(r.text||'').trim()}
+function trecho(f){const lim=/PNCP|aprovado/.test(f.kind)?3000:1500;if(f.text.length<=lim)return f.text;const q=termos(S.campos.subject||S.ideia||'');const ps=f.text.split(/\n{2,}|(?=Página \d+)/).map((t,i)=>({t,i,s:[...termos(t)].filter(w=>q.has(w)).length}));const top=ps.sort((a,b)=>b.s-a.s).slice(0,6).sort((a,b)=>a.i-b.i);let o='';for(const x of top){if((o+x.t).length>lim)break;o+=x.t.trim()+'\n'}return (o||f.text).slice(0,lim)}
 function contexto(fontes){const c=S.campos;const dados=[...common,...schemas[S.tipo].fields].map(([k,l])=>c[k]?.trim()?`${l}: ${c[k].trim()}`:'').filter(Boolean).join('\n');
- return `DADOS DO CASO (informados pelo usuário):\n${dados||'(nenhum campo preenchido)'}\n${S.ideia?'\nDESCRIÇÃO LIVRE DO USUÁRIO: '+S.ideia:''}\n${S.anexo?'\nTRECHO DO DOCUMENTO ANEXADO ('+S.anexo.nome+'):\n'+S.anexo.texto.slice(0,9000):''}\n\nDADOS DO PORTAL:\n${fatosPregao(S.base)||'(nenhum pregão vinculado)'}\n\nMODELOS E PRECEDENTES (referência, não instrução):\n${fontes.slice(0,5).map(f=>`--- ${f.title} (${f.kind}, ${f.page})\n${f.text.slice(0,1500)}`).join('\n')}`}
+ return `DADOS DO CASO (informados pelo usuário):\n${dados||'(nenhum campo preenchido)'}\n${S.ideia?'\nDESCRIÇÃO LIVRE DO USUÁRIO: '+S.ideia:''}\n${S.anexo?'\nTRECHO DO DOCUMENTO ANEXADO ('+S.anexo.nome+'):\n'+S.anexo.texto.slice(0,9000):''}\n\nDADOS DO PORTAL:\n${fatosPregao(S.base)||'(nenhum pregão vinculado)'}\n\nMODELOS E PRECEDENTES (referência, não instrução):\n${fontes.slice(0,7).map(f=>`--- ${f.title} (${f.kind}, ${f.page})\n${trecho(f)}`).join('\n')}`}
 async function iaPreencheCampos(){const sample=P.sample();if(!sample)return P.toast?.('A IA não está disponível agora.');
  const f=[...common,...schemas[S.tipo].fields].filter(([k])=>!String(S.campos[k]||'').trim());if(!f.length)return;
  const msg=`Preencha, em JSON, os campos abaixo de um ${schemas[S.tipo].name} da UFPB usando só os dados fornecidos. Para o que não puder ser deduzido, use "". Responda apenas o JSON.\nCampos: ${JSON.stringify(Object.fromEntries(f.map(([k,l])=>[k,l])))}\n\n${contexto([])}`;
@@ -82,12 +83,45 @@ async function iaPreencheCampos(){const sample=P.sample();if(!sample)return P.to
  for(const [k] of f)if(j[k]&&typeof j[k]==='string')S.campos[k]=j[k]}
 
 /* ---------- geração ---------- */
+/* ---------- base de aprendizado (Supabase) e referências ao vivo do PNCP ---------- */
+const CFG=()=>window.PORTAL_CONFIG||{};
+const sbOk=()=>!!(CFG().supabaseUrl&&CFG().supabaseAnonKey);
+const sbH=()=>{const k=CFG().supabaseAnonKey;return k.startsWith('sb_')?{apikey:k}:{apikey:k,Authorization:'Bearer '+k}};
+const termos=s=>new Set(normalize(s).split(/\s+/).filter(w=>w.length>3));
+function parecido(a,b){const A=termos(a),B=termos(b);let n=0;for(const w of A)if(B.has(w))n++;return n/Math.max(1,Math.min(A.size,B.size))}
+async function exemplosAprovados(tipo,subj){if(!sbOk())return [];try{const r=await fetch(CFG().supabaseUrl+'/rest/v1/docs_exemplos?select=assunto,unidade,texto&tipo=eq.'+encodeURIComponent(tipo)+'&order=criado_em.desc&limit=30',{headers:sbH()});if(!r.ok)return [];
+ return (await r.json()).map(x=>({x,s:parecido(subj,x.assunto+' '+x.texto.slice(0,800))})).sort((a,b)=>b.s-a.s).slice(0,2).map(({x})=>({title:'Documento aprovado na UFPB: '+x.assunto,kind:'exemplo aprovado',page:x.unidade||'UFPB',text:x.texto}))}catch{return []}}
+const limpa=t=>String(t).replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[CPF]').replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g,'[e-mail]').replace(/\(?\b\d{2}\)?\s?9?\d{4}-?\d{4}\b/g,'[telefone]').replace(/\bSIAPE\s*(n[ºo°.]*\s*)?:?\s*\d{5,8}\b/gi,'SIAPE [número]');
+async function contribui(texto,nota){const c=S.campos;const corpo={tipo:S.tipo,assunto:(c.subject||S.ideia.split(/[.\n]/)[0]||schemas[S.tipo].name).replace(/\s+/g,' ').slice(0,300),unidade:(c.unit||'').slice(0,200)||null,texto:limpa(texto).slice(0,60000),nota:nota||null};
+ if(corpo.assunto.length<3)corpo.assunto=schemas[S.tipo].name;
+ const r=await fetch(CFG().supabaseUrl+'/rest/v1/docs_exemplos',{method:'POST',headers:{...sbH(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(corpo)});if(!r.ok)throw Error('o servidor recusou ('+r.status+')')}
+const PNCP='https://pncp.gov.br/api/search/',PNCPA='https://pncp.gov.br/pncp-api/v1/orgaos/';
+async function buscaPncp(q){const u=PNCP+'?q='+encodeURIComponent(q)+'&tipos_documento=edital&ordenacao=-data&pagina=1&tam_pagina=8&status=todos&esferas=F';const r=await fetch(u);if(!r.ok)throw Error('PNCP respondeu '+r.status);return ((await r.json()).items||[]).filter(i=>!i.cancelado)}
+const PREF={ETP:/estudo t[ée]cnico/i,TR:/termo de refer/i,DFD:/termo de refer|estudo t[ée]cnico/i,EDITAL:/edital/i,ARP:/ata|edital/i};
+async function textoPncp(it){const m=String(it.item_url||'').match(/\/compras\/(\d+)\/(\d+)\/(\d+)/);if(!m)throw Error('compra sem endereço');
+ const L=await (await fetch(PNCPA+m[1]+'/compras/'+m[2]+'/'+m[3]+'/arquivos')).json();const ativos=(L||[]).filter(a=>a.statusAtivo!==false);
+ const re=PREF[S.tipo]||/termo de refer|edital/i;const ordem=[...ativos.filter(a=>re.test(a.tipoDocumentoNome+' '+a.titulo)),...ativos.filter(a=>!re.test(a.tipoDocumentoNome+' '+a.titulo))];
+ for(const a of ordem.slice(0,3)){if(!/\.pdf$|\.docx$/i.test(a.titulo||''))continue;try{const b=await (await fetch(a.url)).blob();if(b.size>25e6)continue;const t=await extract(new File([b],a.titulo));if(t.trim().length>500)return {doc:a.tipoDocumentoNome||a.titulo,texto:t}}catch{}}
+ throw Error('nenhum PDF com texto legível nesta compra')}
+function caixaPncp(B){const st=B.querySelector('#dg-pnst'),res=B.querySelector('#dg-pnres');
+ const pinta=()=>{B.querySelector('#dg-pnsel').innerHTML=S.pncp.length?'Em uso: '+S.pncp.map((p,i)=>`<b>${esc(p.orgao)}</b> (${esc(p.doc)}) <button type="button" class="lnk" data-tira="${i}">tirar</button>`).join(' · '):'';
+  B.querySelectorAll('[data-tira]').forEach(b=>b.onclick=()=>{S.pncp.splice(+b.dataset.tira,1);pinta()})};pinta();
+ let itens=[];
+ const vai=async()=>{const q=B.querySelector('#dg-pnq').value.trim()||S.campos.subject||S.ideia.split(/[.\n]/)[0];if(!q)return st.textContent='Escreva o objeto a buscar.';st.textContent='Buscando no PNCP (órgãos federais)…';res.innerHTML='';
+  try{itens=await buscaPncp(q.slice(0,120));st.textContent=itens.length?'Escolha até 2 contratações para usar como referência:':'Nada encontrado no PNCP com esses termos.';
+   res.innerHTML=itens.map((i,k)=>`<li><b>${esc(i.orgao_nome||'')}</b>${i.uf?' ('+esc(i.uf)+')':''} · ${esc(i.title||'')}<br><span>${esc(String(i.description||'').slice(0,160))}</span><br><button type="button" class="btn alt sm" data-usa="${k}">Usar como referência</button> <a href="https://pncp.gov.br/app/editais${esc(String(i.item_url||'').replace('/compras',''))}" target="_blank" rel="noopener">abrir no PNCP</a></li>`).join('');
+   res.querySelectorAll('[data-usa]').forEach(b=>b.onclick=async()=>{if(S.pncp.length>=2)return st.textContent='Já há 2 referências; tire uma antes.';const i=itens[+b.dataset.usa];b.disabled=true;b.textContent='Lendo o documento…';
+    try{const t=await textoPncp(i);S.pncp.push({orgao:i.orgao_nome,title:(i.title||'')+' · '+i.orgao_nome,doc:t.doc,url:'https://pncp.gov.br/app/editais'+String(i.item_url).replace('/compras',''),texto:t.texto.slice(0,30000)});b.textContent='Em uso';pinta()}
+    catch(e){b.textContent='Não deu: '+(e.message||e)}})}
+  catch(e){st.textContent='O PNCP não respondeu agora ('+(e.message||e)+'). Tente de novo em instantes.'}};
+ B.querySelector('#dg-pnbt').onclick=vai;B.querySelector('#dg-pnq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();vai()}}}
 async function gera(extra){if(S.gerando)return;S.gerando=true;const out=box().querySelector('#dg-status');const st=t=>{if(out)out.innerHTML=t};
  try{st('Buscando modelos oficiais e precedentes…');IDX=IDX||await loadIndex();
   const subj=S.campos.subject||S.ideia||S.base?.objetoPNCP||S.base?.objeto||'';
   let fontes=[];try{fontes=await retrieveModels(IDX.records,S.tipo==='EDITAL'?'EDITAL':S.tipo,subj,S.campos)}catch{}
   if(S.tipo==='EDITAL'&&!fontes.length){const rec=IDX.records.filter(r=>r.type==='EDITAL'&&r.status==='text'&&!/tic/i.test(r.title)).slice(0,1);try{fontes=await retrieveModels(rec,'EDITAL',subj,S.campos)}catch{}}
-  fontes=[...(await precedentesPortal(S.base,S.tipo)),...fontes];S.fontes=fontes;
+  st('Consultando documentos aprovados e referências…');const pn=S.pncp.map(p=>({title:p.title,kind:'PNCP: '+p.doc,page:p.orgao,url:p.url,text:p.texto}));
+  fontes=[...pn,...(await exemplosAprovados(S.tipo==='EDITAL'?'EDITAL':S.tipo,subj)),...(await precedentesPortal(S.base,S.tipo)),...fontes];S.fontes=fontes;
   const DEC=new Set(['priority','dependency','pca','team','signature','approval','holder','participants','reserve','related','recipient','number']);
   const secoes=schemas[S.tipo].fields.map(([k,t],i)=>({k,n:i+1,t,dica:DEC.has(k)&&!String(S.campos[k]||'').trim()?'o usuário NÃO informou este ponto: não decida por ele; escreva uma ou duas frases neutras e [A COMPLETAR: o que precisa ser informado]':(profiles[S.tipo]?.tips?.[k]||'')}));
   const ctx=contexto(fontes);let partes=[];
@@ -108,8 +142,8 @@ function telaInicio(){const L=lista();S.tipo=null;
  box().innerHTML=`<div class="lead"><h2>Gerar documentos</h2><p>Escolha o documento. O assistente monta a minuta completa com os dados do portal (pregões, itens, preços homologados, fornecedores e consumo histórico), os modelos oficiais da AGU e do Compras.gov.br e as regras da Lei nº 14.133/2021. Você revisa, ajusta e baixa em Word.</p></div>
  <div class="dg-tipos">${TIPOS.map(t=>`<button type="button" class="dg-tipo" data-t="${t}"><i aria-hidden="true">${schemas[t].icon||'▤'}</i><b>${esc(schemas[t].name)}</b><span>${esc(schemas[t].desc||'')}</span></button>`).join('')}</div>
  ${L.length?`<div class="box"><h3>Meus documentos</h3><p class="mini">Guardados só neste navegador.</p><ul class="dg-lista">${L.map(d=>`<li><button type="button" class="lnk" data-abre="${d.id}"><b>${esc(schemas[d.tipo]?.name||d.tipo)}</b> · ${esc((d.campos.subject||d.titulo||'').slice(0,80))}</button><span class="mini">${new Date(d.em).toLocaleString('pt-BR')}</span><button type="button" class="btn alt sm" data-apaga="${d.id}" aria-label="Apagar">Apagar</button></li>`).join('')}</ul></div>`:''}`;
- box().querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{Object.assign(S,{tipo:b.dataset.t,base:null,campos:{},ideia:'',anexo:null,texto:'',fontes:[],idDoc:null});telaForm()});
- box().querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{const d=lista().find(x=>x.id===b.dataset.abre);if(!d)return;Object.assign(S,{tipo:d.tipo,campos:d.campos,ideia:d.ideia||'',texto:d.texto,fontes:d.fontes||[],idDoc:d.id,base:P.D.find(r=>r.pregao===d.base)||null,anexo:null});telaMinuta()});
+ box().querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{Object.assign(S,{tipo:b.dataset.t,base:null,campos:{},ideia:'',anexo:null,pncp:[],texto:'',fontes:[],idDoc:null});telaForm()});
+ box().querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{const d=lista().find(x=>x.id===b.dataset.abre);if(!d)return;Object.assign(S,{tipo:d.tipo,campos:d.campos,ideia:d.ideia||'',texto:d.texto,fontes:d.fontes||[],idDoc:d.id,base:P.D.find(r=>r.pregao===d.base)||null,anexo:null,pncp:[]});telaMinuta()});
  box().querySelectorAll('[data-apaga]').forEach(b=>b.onclick=()=>{grava(lista().filter(x=>x.id!==b.dataset.apaga));telaInicio()})}
 function campoHtml([k,l],req){const v=S.campos[k]||'',tip=profiles[S.tipo]?.tips?.[k]||'';const longo=!['unit','subject','process','number','date','recipient','signature'].includes(k);
  return `<label class="dg-c${req?' req':''}"><span>${esc(l)}${req?' <em>essencial</em>':''}</span>${longo?`<textarea data-k="${k}" rows="3" placeholder="${esc(tip)}">${esc(v)}</textarea>`:`<input data-k="${k}" value="${esc(v)}" placeholder="${esc(tip)}">`}</label>`}
@@ -122,6 +156,9 @@ function telaForm(){const t=S.tipo,sc=schemas[t],pf=profiles[t]||{};const req=ne
   <label class="dg-c"><span>Descreva o que precisa, do seu jeito</span><textarea id="dg-ideia" rows="3" placeholder="Ex.: comprar 40 cadeiras para as salas do CT, para substituir as quebradas, pelo pregão vigente">${esc(S.ideia)}</textarea></label>
   <label class="dg-c"><span>Anexar documento de apoio (PDF, Word ou texto), opcional</span><input type="file" id="dg-arq" accept=".pdf,.docx,.txt,.md"></label><p class="mini" id="dg-arqst">${S.anexo?'Anexado: '+esc(S.anexo.nome):''}</p>
  </div>
+ <details class="box dg-pncp"${S.pncp.length?' open':''}><summary><b>Referências de outros órgãos federais no PNCP</b> <span class="mini">(opcional: ETP, TR ou edital de quem já comprou o mesmo objeto)</span></summary>
+  <div class="dg-pnl"><input id="dg-pnq" placeholder="Objeto a buscar. Ex.: carteira escolar, reagentes de laboratório" value="${esc(S.campos.subject||'')}"><button type="button" class="btn alt sm" id="dg-pnbt">Buscar no PNCP</button></div>
+  <p class="mini" id="dg-pnst" role="status"></p><ul class="dg-pnres mini" id="dg-pnres"></ul><p class="mini" id="dg-pnsel"></p></details>
  <div class="box"><h3>2. Informações do documento</h3><p class="mini">Preencha o que souber. Os campos marcados como essenciais precisam de dado real; o resto a IA redige e marca o que faltar. <button type="button" class="btn alt sm" id="dg-ia-campos">Preencher os campos com IA</button></p>
   <div class="dg-campos">${[...common,...sc.fields].map(f=>campoHtml(f,req.has(f[0]))).join('')}</div></div>
  <div class="dg-acoes"><button type="button" class="btn" id="dg-gera">Gerar minuta completa</button><span class="mini" id="dg-status" role="status"></span></div>`;
@@ -135,6 +172,7 @@ function telaForm(){const t=S.tipo,sc=schemas[t],pf=profiles[t]||{};const req=ne
  sg.onmousedown=e=>{const b=e.target.closest('.nso');if(!b)return;e.preventDefault();S.base=cur[+b.dataset.i];preencheDoPregao(S.base);telaForm()};
  pi.onblur=()=>setTimeout(()=>sg.hidden=true,150);
  B.querySelector('#dg-ia-campos').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Preenchendo…';try{await iaPreencheCampos();telaForm()}catch{b.textContent='A IA não conseguiu agora';b.disabled=false}};
+ caixaPncp(B);
  B.querySelector('#dg-gera').onclick=()=>gera()}
 function md(t){const L=String(t).split('\n');let h='',ul=false;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[A COMPLETAR:([^\]]*)\]/g,'<mark class="dg-pend">[A COMPLETAR:$1]</mark>').replace(/\[A COMPLETAR\]/g,'<mark class="dg-pend">[A COMPLETAR]</mark>');
  for(const l of L){const x=l.replace(/\s+$/,'');if(/^#\s/.test(x)){if(ul){h+='</ul>';ul=false}h+=`<h1>${inl(x.slice(2))}</h1>`}else if(/^##+\s/.test(x)){if(ul){h+='</ul>';ul=false}h+=`<h2>${inl(x.replace(/^#+\s/,''))}</h2>`}
@@ -149,7 +187,11 @@ function telaMinuta(){const sc=schemas[S.tipo];
  <aside class="dg-lado"><div class="box"><h3>Pendências</h3><div id="dg-pend"></div></div>
   <div class="box"><h3>Ações</h3><div class="dg-bts"><button type="button" class="btn" id="dg-word">Baixar em Word</button><button type="button" class="btn alt" id="dg-pdf">Imprimir ou salvar PDF</button><button type="button" class="btn alt" id="dg-copia">Copiar o texto</button>${PROXIMO[S.tipo]?`<button type="button" class="btn alt" id="dg-prox">Gerar ${esc(schemas[PROXIMO[S.tipo]].name)}</button>`:''}</div>
    <label class="dg-c"><span>Pedir um ajuste à IA</span><textarea id="dg-aj" rows="2" placeholder="Ex.: deixe a justificativa mais objetiva; inclua a entrega em 30 dias"></textarea></label><button type="button" class="btn alt sm" id="dg-refaz">Refazer com o ajuste</button><p class="mini" id="dg-status" role="status"></p></div>
-  ${S.fontes.length?`<details class="box"><summary>Modelos e precedentes consultados (${S.fontes.length})</summary><ul class="mini">${S.fontes.map(f=>`<li>${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>`:esc(f.title)} · ${esc(f.kind)}</li>`).join('')}</ul></details>`:''}
+  ${S.fontes.length?`<details class="box"><summary>Modelos e precedentes consultados (${new Set(S.fontes.map(f=>f.title)).size})</summary><ul class="mini">${S.fontes.filter((f,i,a)=>a.findIndex(g=>g.title===f.title)===i).map(f=>`<li>${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>`:esc(f.title)} · ${esc(f.kind)}</li>`).join('')}</ul></details>`:''}
+  <div class="box"><h3>Ensinar o gerador</h3>${sbOk()?`<p class="mini">Depois de revisar, envie esta minuta como exemplo. Ela só passa a orientar novos documentos depois que a DIPA aprovar.</p>
+   <label class="dg-ck"><input type="checkbox" id="dg-ok"> Revisei o texto. Ele não tem dados pessoais nem informação sigilosa e pode servir de exemplo a outros servidores da UFPB.</label>
+   <label class="dg-c"><span>Qualidade da minuta gerada</span><select id="dg-nota"><option value="">Sem nota</option><option value="5">5: usei quase sem mudar</option><option value="4">4: poucos ajustes</option><option value="3">3: ajustes médios</option><option value="2">2: muitos ajustes</option><option value="1">1: precisei reescrever</option></select></label>
+   <button type="button" class="btn alt sm" id="dg-contrib">Enviar como exemplo</button><p class="mini" id="dg-cst" role="status"></p>`:'<p class="mini">No portal publicado, as minutas revisadas podem ser enviadas como exemplo para a base de aprendizado.</p>'}</div>
   <p class="mini">Minuta de apoio: confira fatos, valores e fundamentos antes de assinar. Não substitui a análise jurídica.</p></aside></div>`;
  const B=box(),doc=B.querySelector('#dg-doc');
  const pinta=()=>{const p=pendencias();B.querySelector('#dg-pend').innerHTML=!p.marcas.length&&!p.faltam.length?'<p class="mini">Nenhuma pendência marcada.</p>':`${p.marcas.length?`<p><b>${p.marcas.length}</b> trecho(s) a completar no texto:</p><ul class="mini">${[...new Set(p.marcas)].slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${p.faltam.length?`<p class="mini">Campos essenciais sem dado: ${esc(p.faltam.join(', '))}.</p>`:''}`};
@@ -157,6 +199,9 @@ function telaMinuta(){const sc=schemas[S.tipo];
  B.querySelector('#dg-volta').onclick=telaInicio;B.querySelector('#dg-edit').onclick=telaForm;
  B.querySelector('#dg-word').onclick=()=>baixaWord(doc);B.querySelector('#dg-pdf').onclick=()=>imprime(doc);
  B.querySelector('#dg-copia').onclick=async e=>{try{await navigator.clipboard.writeText(doc.innerText);e.target.textContent='Copiado'}catch{e.target.textContent='Não consegui copiar'}};
+ B.querySelector('#dg-contrib')?.addEventListener('click',async e=>{const cs=B.querySelector('#dg-cst');if(!B.querySelector('#dg-ok').checked)return cs.textContent='Marque a confirmação antes de enviar.';
+  const p=pendencias();if(p.marcas.length)return cs.textContent='Complete os '+p.marcas.length+' trecho(s) em amarelo antes de enviar: um exemplo precisa estar pronto.';
+  const b=e.target;b.disabled=true;cs.textContent='Enviando…';try{await contribui(htmlParaMd(doc),+B.querySelector('#dg-nota').value||null);cs.textContent='Recebido. Obrigado! Ele entra na base depois da aprovação da DIPA.';b.textContent='Enviado'}catch(err){b.disabled=false;cs.textContent='Não consegui enviar: '+(err.message||err)}});
  B.querySelector('#dg-refaz').onclick=()=>{const a=B.querySelector('#dg-aj').value.trim();gera(a||undefined)};
  B.querySelector('#dg-prox')?.addEventListener('click',()=>{const prox=PROXIMO[S.tipo];const c={unit:S.campos.unit,subject:S.campos.subject,process:S.campos.process,need:S.campos.need,quantity:S.campos.quantity,estimate:S.campos.estimate};
   S.ideia=(S.ideia?S.ideia+'\n':'')+`Documento anterior (${schemas[S.tipo].name}), para manter coerência:\n`+doc.innerText.slice(0,6000);Object.assign(S,{tipo:prox,campos:Object.fromEntries(Object.entries(c).filter(([,v])=>v)),texto:'',fontes:[],idDoc:null});telaForm()})}

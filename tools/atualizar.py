@@ -14,7 +14,8 @@ SIPAC público (processos e contratos) e arquivos de dados abertos do Portal da 
 (liquidações e pagamentos; sem chave). SIPAC e Portal são complementares: se falharem, o resto segue.
 Nada é gravado em --saida se uma fonte essencial falhar ou devolver bem menos dados que a base atual.
 """
-import argparse, json, os, shutil, subprocess, sys, time
+import argparse, gzip, json, os, shutil, subprocess, sys, time
+import urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 T = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +31,21 @@ def run(*args):
     return out[-1] if out else ''
 
 
+def sonda_pncp():
+    url = 'https://pncp.gov.br/api/pncp/v1/orgaos/24098477000110/compras/2026/287/arquivos'
+    for _ in range(2):
+        try:
+            req = urllib.request.Request(url, headers={'Accept': '*/*', 'User-Agent': 'DIPA-UFPB-coletor/1.0'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return f'{r.status}'
+        except urllib.error.HTTPError as e:
+            ultimo = f'HTTP {e.code}'
+        except Exception as e:
+            ultimo = type(e).__name__ + ': ' + str(e)[:120]
+        time.sleep(5)
+    return ultimo
+
+
 def carregar(p, padrao):
     try:
         return json.load(open(p, encoding='utf-8'))
@@ -43,6 +59,7 @@ def main():
     ap.add_argument('--estado', required=True)
     ap.add_argument('--anterior', required=True)
     ap.add_argument('--saida', required=True)
+    ap.add_argument('--pncp-cache', default='', help='pncp.json.gz da última coleta boa: usado se o PNCP não responder')
     ap.add_argument('--site', default='', help='cópia do painel publicado (index.html, lib/, data/): ativa a autoconferência')
     a = ap.parse_args()
     W = os.path.join(a.saida, '_trabalho')
@@ -66,8 +83,10 @@ def main():
     pt_est, sp_est = os.path.join(W, 'portal_est.json'), os.path.join(W, 'sipac_est.json')
     for nome, dest in (('sigov_pag.json', sg_est), ('pra_atas.json', pra_est), ('portal.json', pt_est), ('sipac.json', sp_est)):
         shutil.copy(est(nome), dest) if os.path.exists(est(nome)) else open(dest, 'w').write('{}')
+    rel['pncpAcesso'] = sonda_pncp()
+    pncp_ok = rel['pncpAcesso'].startswith('200')
     with ThreadPoolExecutor(4) as ex:
-        f_pn = ex.submit(run, os.path.join(T, 'coletor.py'), plan, pncp)
+        f_pn = ex.submit(run, os.path.join(T, 'coletor.py'), plan, pncp) if pncp_ok else None
         f_sg = ex.submit(run, os.path.join(T, 'sigov_coletor.py'), sg, sg_est)
         f_pr = ex.submit(run, os.path.join(T, 'pra_coletor.py'), pra, pra_est)
         f_pt = ex.submit(run, os.path.join(T, 'portal_coletor.py'), a.anterior, pt_est)
@@ -77,14 +96,33 @@ def main():
         except (SystemExit, ValueError) as e:
             rel['portalDadosAbertos'] = {'erro': str(e)[-300:]}
         for nome, f in (('pncpColeta', f_pn), ('sigov', f_sg), ('pra', f_pr)):
+            if f is None:
+                res[nome] = '{}'
+                continue
             try:
                 res[nome] = f.result()
             except SystemExit as e:
                 raise SystemExit(f'{nome}: {e}')
     rel['sigov'], rel['pra'] = json.loads(res['sigov']), json.loads(res['pra'])
-    PN = carregar(pncp, {})
-    com_dados = sum(1 for v in PN.values() if v.get('arquivos') or v.get('itens'))
-    rel['pncp'] = {'pregoes': len(PN), 'comDados': com_dados}
+    PN = carregar(pncp, {}) if pncp_ok else {}
+    tem = lambda v: bool(v and (v.get('arquivos') or v.get('itens')))
+    coletados = sum(1 for v in PN.values() if tem(v))
+    usados_cache = 0
+    if coletados < 0.9 * base_docs and a.pncp_cache and os.path.exists(a.pncp_cache):
+        # PNCP fora do ar ou bloqueado: mantém os dados da última coleta boa para os pregões que vieram vazios
+        with gzip.open(a.pncp_cache, 'rt', encoding='utf-8') as fh:
+            CACHE = json.load(fh)
+        for k, v in CACHE.items():
+            if not tem(PN.get(k)) and tem(v):
+                PN[k] = v
+                usados_cache += 1
+        json.dump(PN, open(pncp, 'w', encoding='utf-8'), ensure_ascii=False)
+    com_dados = sum(1 for v in PN.values() if tem(v))
+    rel['pncp'] = {'pregoes': len(PN), 'comDados': com_dados, 'coletadosAgora': coletados, 'mantidosDaUltimaColeta': usados_cache}
+    if coletados >= 0.9 * base_docs:  # coleta nova e completa: vira o novo cache
+        os.makedirs(os.path.join(a.saida, 'cache'), exist_ok=True)
+        with gzip.open(os.path.join(a.saida, 'cache', 'pncp.json.gz'), 'wt', encoding='utf-8') as fh:
+            json.dump(PN, fh, ensure_ascii=False)
     try:
         rel['ocr'] = json.loads(res['pncpColeta']).get('ocr')
     except (ValueError, AttributeError):
