@@ -61,7 +61,7 @@ function preencheDoPregao(r){const c=S.campos,set=(k,v)=>{if(v&&!String(c[k]||''
 const INSTR=`Você redige documentos administrativos da Universidade Federal da Paraíba (UFPB), para a Pró-Reitoria de Administração (PRA) e demais unidades.
 Regras:
 1. Português formal, impessoal, claro e direto, conforme o Manual de Redação da Presidência da República. Parágrafos completos, sem tópicos soltos quando o texto pedir argumentação.
-2. Use somente os fatos de DADOS DO CASO e DADOS DO PORTAL. Nunca invente número de processo, valores, datas, nomes, quantidades, normas, artigos ou acórdãos.
+2. Use somente os fatos de DADOS DO CASO e DADOS DO PORTAL. Não acrescente quem fez levantamentos, vistorias, setores envolvidos ou documentos que não foram citados. Nunca invente número de processo, valores, datas, nomes, quantidades, normas, artigos ou acórdãos.
 3. Quando faltar um dado essencial, escreva no próprio texto [A COMPLETAR: o que falta], curto e específico. Não deixe campos vazios nem traços.
 3a. Decisões e afirmações sobre o caso só com dado informado: prioridade, inexistência de dependência, responsáveis, datas, quem identificou o problema, inclusão no PCA. Sem dado, escreva [A COMPLETAR: ...] em vez de supor. Você pode redigir a justificativa técnica a partir da descrição do usuário, sem acrescentar fatos novos.
 3b. Se os DADOS DO PORTAL disserem que a ata é de outro órgão, trate a contratação como adesão ou participação e nunca use o processo ou o objeto daquele órgão como se fossem da UFPB.
@@ -88,7 +88,8 @@ async function gera(extra){if(S.gerando)return;S.gerando=true;const out=box().qu
   let fontes=[];try{fontes=await retrieveModels(IDX.records,S.tipo==='EDITAL'?'EDITAL':S.tipo,subj,S.campos)}catch{}
   if(S.tipo==='EDITAL'&&!fontes.length){const rec=IDX.records.filter(r=>r.type==='EDITAL'&&r.status==='text'&&!/tic/i.test(r.title)).slice(0,1);try{fontes=await retrieveModels(rec,'EDITAL',subj,S.campos)}catch{}}
   fontes=[...(await precedentesPortal(S.base,S.tipo)),...fontes];S.fontes=fontes;
-  const secoes=schemas[S.tipo].fields.map(([k,t],i)=>({k,n:i+1,t,dica:profiles[S.tipo]?.tips?.[k]||''}));
+  const DEC=new Set(['priority','dependency','pca','team','signature','approval','holder','participants','reserve','related','recipient','number']);
+  const secoes=schemas[S.tipo].fields.map(([k,t],i)=>({k,n:i+1,t,dica:DEC.has(k)&&!String(S.campos[k]||'').trim()?'o usuário NÃO informou este ponto: não decida por ele; escreva uma ou duas frases neutras e [A COMPLETAR: o que precisa ser informado]':(profiles[S.tipo]?.tips?.[k]||'')}));
   const ctx=contexto(fontes);let partes=[];
   if(P.sample()){const lote=['DFD','OFICIO','DESPACHO','ATA'].includes(S.tipo)?8:4;
    for(let i=0;i<secoes.length;i+=lote){st(`Redigindo com IA: seções ${i+1} a ${Math.min(i+lote,secoes.length)} de ${secoes.length}…`);

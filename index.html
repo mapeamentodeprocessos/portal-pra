@@ -1691,7 +1691,7 @@ function extras(){const X=[];const v=vistaAtual()?.id;
  return X}
 /* gerador de documentos (módulo em docs/, carregado só quando aberto) */
 window.PRA={get D(){return D},esc,fmtR,sample:()=>sample,baixa:(blob,nome)=>salvar(nome,blob),toast:t=>avisa(t)};
-async function docsAbre(){try{const m=await import('./docs/docs-app.js');m.abre()}catch(e){$('docs-app').innerHTML='<p class="warn">Não consegui carregar o gerador de documentos agora. Recarregue a página.</p>';console.error(e)}}
+async function docsAbre(){try{const m=await import('./docs/docs-app.js?v=8');m.abre()}catch(e){$('docs-app').innerHTML='<p class="warn">Não consegui carregar o gerador de documentos agora. Recarregue a página.</p>';console.error(e)}}
 async function salvar(filename,data){if(!DL){avisa('O download não está disponível nesta visualização. Abra o painel no claude.ai para baixar.',false);return}
  try{await DL.save({filename,data});avisa('Arquivo pronto: '+filename)}catch(e){avisa(e?.code==='declined'?'Download cancelado.':e?.code==='rate_limited'?'Aguarde um instante e tente de novo.':'Não foi possível baixar o arquivo.',false)}}
 function folha(b){const aoa=[b.cols,...b.rows.map(r=>r.map(x=>b.bruto||typeof x!=='string'?x:(numero(x)??x)))];const ws=XLSX.utils.aoa_to_sheet(aoa);
