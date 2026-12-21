@@ -1,0 +1,1 @@
+Reserva da última coleta completa do PNCP, usada quando ele não responde aos servidores do GitHub.
