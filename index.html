@@ -2423,6 +2423,11 @@ function capaLiga(CAP){CAPA.stop?.();const S=$('kph'),pin=S.querySelector('.kp-p
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  CAPA.stop=()=>{removeEventListener('scroll',upd);removeEventListener('resize',upd);cancelAnimationFrame(raf);CAPA.stop=null}}
 
+{/* F5 mantém a página: guarda a rota desta aba e a restaura quando o endereço vem sem ela (como no visualizador do Claude) */
+ const CH='pra-rota';const guarda=()=>{try{sessionStorage.setItem(CH,location.hash||'')}catch(e){}};
+ try{const r=sessionStorage.getItem(CH);if(r&&r!=='#'&&r!=='#capa'&&(location.hash===''||location.hash==='#'))history.replaceState(null,'',location.pathname+location.search+r)}catch(e){}
+ addEventListener('hashchange',guarda);addEventListener('pagehide',guarda);
+ const rs=history.replaceState.bind(history);history.replaceState=(...x)=>{rs(...x);guarda()}}
 addEventListener('hashchange',()=>trocaVista(route));route();
 let deb,si=-1;const sug=$('sug');
 function closeSug(){sug.hidden=true;si=-1;$('q').setAttribute('aria-expanded','false')}
