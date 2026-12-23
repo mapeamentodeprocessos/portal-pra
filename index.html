@@ -2123,7 +2123,7 @@ function aNaoResolveu(q,motivo){AS.miss++;aRegistra(q,motivo);
  if(AS.miss>=2){AS.miss=0;return aBot(`Ainda não consegui resolver isso por aqui. Como a área de compras e patrimônio muda com frequência, o melhor é falar direto com a equipe:<br><b>Divisão de Patrimônio (DIPA/PRA)</b> · <a href="mailto:${DIPA_MAIL}">${DIPA_MAIL}</a><br><span class="mini">Sua pergunta ficou registrada, sem identificação, para a equipe melhorar o assistente.</span>`,[{l:'Escrever para a DIPA',mail:1},{l:'Ver o que eu sei responder',q:'ajuda'}],{semfb:true})}
  return null}
 /* respostas */
-const aSug=()=>[{l:'HD externo é consumo ou permanente?',q:'HD externo é consumo ou permanente?'},{l:'Atas que vencem em 60 dias',q:'Quais atas vencem nos próximos 60 dias?'},{l:'Quanto a UFPB empenhou este ano?',q:'Quanto a UFPB empenhou este ano?'},{l:'Garantia dos notebooks',q:'Qual a garantia dos notebooks?'},{l:'Crédito disponível',q:'Qual o crédito disponível?'},{l:'Quem mais recebeu este ano?',q:'Quais fornecedores mais receberam este ano?'}];
+const aSug=()=>[{l:'Consumo ou permanente?',q:'É consumo ou permanente?'},{l:'Atas que vencem em 60 dias',q:'Quais atas vencem nos próximos 60 dias?'},{l:'Quanto a UFPB empenhou este ano?',q:'Quanto a UFPB empenhou este ano?'},{l:'Garantia dos notebooks',q:'Qual a garantia dos notebooks?'},{l:'Crédito disponível',q:'Qual o crédito disponível?'},{l:'Quem mais recebeu este ano?',q:'Quais fornecedores mais receberam este ano?'}];
 function rSocial(n){AS.miss=0;const h=new Date().getHours(),sd=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';let t;
  const pe=/bom dia/.test(n)?'Bom dia':/boa tarde/.test(n)?'Boa tarde':/boa noite/.test(n)?'Boa noite':'';
  if(/tchau|ate (mais|logo|amanha|breve)|falou|fui/.test(n))return aBot('Até mais! Quando precisar, é só voltar aqui.',[],{semfb:true});
@@ -2398,7 +2398,7 @@ async function vCapa(){await biLoadMeta();const M=BI.meta,ult=Math.max(...M.anos
   <p class="kp-sub">Pregões, empenhos, entregas, garantias e pagamentos da UFPB num só lugar, com os dados oficiais atualizados toda semana.</p>
   <div class="kp-box"><div class="kp-tabs" role="tablist" aria-label="O que buscar">${KTAB.map((t,i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}" data-kt="${i}">${esc(t[0])}</button>`).join('')}</div>
   <div class="gs kp-busca"><input type="search" id="kq" placeholder="${esc(KTAB[0][1])}" aria-label="Buscar no portal" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ksl"><ul id="ksl" class="gsl" role="listbox" hidden></ul></div></div>
-  <div class="kp-chips">${['notebook é consumo ou permanente?','garantia da geladeira','atas que vencem em 30 dias','quanto cada unidade empenhou'].map(q=>`<button type="button" data-kq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+  <div class="kp-chips">${['consumo ou permanente?','garantia do bem','atas que vencem em 30 dias','quanto cada unidade empenhou'].map(q=>`<button type="button" data-kq="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
   <p class="kp-role" aria-hidden="true">Role para conhecer</p></section>
  <section class="kp-hist" id="kph" aria-label="O caminho de uma compra"><div class="kp-pin"><video class="kp-bg" id="kpv2" muted playsinline preload="auto" poster="${V.histP}" aria-hidden="true" tabindex="-1"><source src="${V.hist}" type="video/mp4"></video>
   <p class="kp-rot" aria-hidden="true">PRA · O CAMINHO DA COMPRA · <b id="kpc">01</b></p>
