@@ -1,0 +1,47 @@
+# Atualização diária da execução orçamentária (Tesouro Gerencial, pelo painel Power BI público da PRA)
+# O painel do Tesouro Gerencial é atualizado todo dia por volta das 7h30 (Brasília). Esta rotina roda
+# às 8h17 e às 12h17, todos os dias, e também pelo botão "Run workflow" na aba Actions.
+# Grava só data/bi e data/catalogo.json, e só se os números passarem na conferência e o portal abrir bem.
+name: Atualizar Tesouro Gerencial (diário)
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  tesouro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ferramentas
+        run: |
+          pip install -q playwright requests
+          python -m playwright install --with-deps chromium
+
+      - name: Coletar, conferir e preparar
+        run: python -I tools/atualizar_tesouro.py --saida saida --site .
+
+      - name: Gravar os dados novos
+        run: |
+          S=$(cat saida/status.txt); echo "Situação: $S"; echo "Tesouro Gerencial: $S" >> "$GITHUB_STEP_SUMMARY"
+          case "$S" in novo*) ;; igual) exit 0 ;; *) echo "::warning::$S"; exit 0 ;; esac
+          cp -r saida/publicar/. .
+          git config user.name "Portal PRA (atualização automática)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bi data/catalogo.json
+          if git diff --cached --quiet; then echo "Sem mudanças nos dados."; else git commit -q -m "Tesouro Gerencial: dados de $(python3 -c "import json;print(json.load(open('data/bi/meta.json'))['atualizado'][:10])")" && git pull -q --rebase origin main && git push; fi
