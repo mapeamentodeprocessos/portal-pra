@@ -43,6 +43,11 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 @media(max-width:700px){.itop .kpis{grid-template-columns:1fr 1fr!important}.itop .kpi b{font-size:15px!important;white-space:normal}}
 .br>b{font-variant-numeric:tabular-nums}
 @media(max-width:960px){body.nav-aberto::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(7,27,66,.45);cursor:pointer}body.nav-aberto{overflow:hidden}}
+@media(max-width:960px){html,body{overflow-x:clip}#v-capa{overflow:clip}#bfile{width:100%;max-width:100%;box-sizing:border-box}}
+@media(max-width:1100px){.xa button span{display:none}.xa button{padding:0 10px}}
+@media(max-width:960px){.topbar{min-width:0}.topbar .gs,.topbar input[type=search]{min-width:0}.vback span{display:none}.vback{padding:0 8px}}
+.kc b{overflow-wrap:normal!important;word-break:keep-all!important;white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:1100px){.kc b{font-size:clamp(15px,2.2vw,22px)!important}}
+.topbar .menu{flex:none;white-space:nowrap}
 </style>
 <style>
 .hero.big{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% 40%,#2160c4 0%,#163d8f 46%,#0a275f 100%);min-height:min(74vh,620px);display:flex;flex-direction:column;justify-content:center}
@@ -1721,7 +1726,7 @@ function extras(){const X=[];const v=vistaAtual()?.id;
  return X}
 /* gerador de documentos (módulo em docs/, carregado só quando aberto) */
 window.PRA={get D(){return D},esc,fmtR,sample:()=>sample,baixa:(blob,nome)=>salvar(nome,blob),toast:t=>avisa(t)};
-async function docsAbre(){try{const m=await import('./docs/docs-app.js?v=10');m.abre()}catch(e){$('docs-app').innerHTML='<p class="warn">Não consegui carregar o gerador de documentos agora. Recarregue a página.</p>';console.error(e)}}
+async function docsAbre(){try{const m=await import('./docs/docs-app.js?v=11');m.abre()}catch(e){$('docs-app').innerHTML='<p class="warn">Não consegui carregar o gerador de documentos agora. Recarregue a página.</p>';console.error(e)}}
 async function salvar(filename,data){if(!DL){avisa('O download não está disponível nesta visualização. Abra o painel no claude.ai para baixar.',false);return}
  try{await DL.save({filename,data});avisa('Arquivo pronto: '+filename)}catch(e){avisa(e?.code==='declined'?'Download cancelado.':e?.code==='rate_limited'?'Aguarde um instante e tente de novo.':'Não foi possível baixar o arquivo.',false)}}
 function folha(b){const aoa=[b.cols,...b.rows.map(r=>r.map(x=>b.bruto||typeof x!=='string'?x:(numero(x)??x)))];const ws=XLSX.utils.aoa_to_sheet(aoa);
