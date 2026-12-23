@@ -35,7 +35,7 @@ function fatosPregao(r){if(!r)return '';const c=consumoItens(r);const it=(r.iten
  const forn=(r.fornecedores||[]).slice(0,12).map(f=>`${f.nome}${f.cnpj?' (CNPJ '+f.cnpj+')':''}`).join('; ');
  const outro=r.arquivo&&!/^24098477000110/.test(r.arquivo);
  return [`Pregão: ${r.pregao}`,outro?'ATENÇÃO: ata gerenciada por OUTRO órgão (a UFPB participa ou adere). O processo e o objeto abaixo são do órgão gerenciador, não da UFPB; não use esse número de processo como processo da UFPB.':'Ata gerenciada pela UFPB.',`Objeto: ${r.objetoPNCP||r.objeto}`,`Tipo: ${r.tipo||''} · Situação: ${r.situacao||''}${r.vigencia?' · Vigência da ata até '+r.vigencia:''}`,
-  r.homologado?`Valor homologado total: ${String(r.homologado).trim()}`:'',r.processo?`Processo (SIPAC/SEI): ${r.processo}`:'',
+  r.homologado?`Valor homologado total: ${String(r.homologado).trim()}`:'',r.processo?`Processo: ${r.processo}`:'',
   forn?`Fornecedores: ${forn}`:'',
   'Itens (nº · descrição · quantidade registrada · unidade · valor unitário homologado · fornecedor · quantidade já empenhada):',
   ...it.map(i=>{const h=(i.r||[])[0]||{};return `- ${i.n} · ${String(i.d).slice(0,140)} · ${i.q??''} ${i.u||''} · ${h.vu!=null?P.fmtR(h.vu):'não homologado'} · ${h.f||''}${c[i.n]?` · empenhado ${c[i.n].q} (${Object.entries(c[i.n].anos).map(([a,q])=>a+': '+q).join(', ')})`:''}`})].filter(Boolean).join('\n')}
@@ -73,7 +73,7 @@ async function iaGera(secoes,ctx,extra){const sample=P.sample();if(!sample)throw
  const msg=`TIPO DE DOCUMENTO: ${schemas[S.tipo].name}\nBASE: ${profiles[S.tipo].basis||''}\n\nESCREVA AGORA AS SEÇÕES:\n${secoes.map(s=>`## ${s.n}. ${s.t}${s.dica?` (orientação: ${s.dica})`:''}`).join('\n')}\n${extra?'\nAJUSTE PEDIDO PELO USUÁRIO: '+extra+'\n':''}\n${ctx}`;
  const run=sample([{role:'system',content:INSTR},{role:'user',content:msg}],{cache:false});
  const r=await Promise.race([run,new Promise((_,no)=>setTimeout(()=>no(Error('tempo')),90000))]);return String(r.text||'').trim()}
-function trecho(f){const lim=/PNCP|aprovado/.test(f.kind)?3000:1500;if(f.text.length<=lim)return f.text;const q=termos(S.campos.subject||S.ideia||'');const ps=f.text.split(/\n{2,}|(?=Página \d+)/).map((t,i)=>({t,i,s:[...termos(t)].filter(w=>q.has(w)).length}));const top=ps.sort((a,b)=>b.s-a.s).slice(0,6).sort((a,b)=>a.i-b.i);let o='';for(const x of top){if((o+x.t).length>lim)break;o+=x.t.trim()+'\n'}return (o||f.text).slice(0,lim)}
+function trecho(f){const lim=/outro órgão|aprovado/.test(f.kind)?3000:1500;if(f.text.length<=lim)return f.text;const q=termos(S.campos.subject||S.ideia||'');const ps=f.text.split(/\n{2,}|(?=Página \d+)/).map((t,i)=>({t,i,s:[...termos(t)].filter(w=>q.has(w)).length}));const top=ps.sort((a,b)=>b.s-a.s).slice(0,6).sort((a,b)=>a.i-b.i);let o='';for(const x of top){if((o+x.t).length>lim)break;o+=x.t.trim()+'\n'}return (o||f.text).slice(0,lim)}
 function contexto(fontes){const c=S.campos;const dados=[...common,...schemas[S.tipo].fields].map(([k,l])=>c[k]?.trim()?`${l}: ${c[k].trim()}`:'').filter(Boolean).join('\n');
  return `DADOS DO CASO (informados pelo usuário):\n${dados||'(nenhum campo preenchido)'}\n${S.ideia?'\nDESCRIÇÃO LIVRE DO USUÁRIO: '+S.ideia:''}\n${S.anexo?'\nTRECHO DO DOCUMENTO ANEXADO ('+S.anexo.nome+'):\n'+S.anexo.texto.slice(0,9000):''}\n\nDADOS DO PORTAL:\n${fatosPregao(S.base)||'(nenhum pregão vinculado)'}\n\nMODELOS E PRECEDENTES (referência, não instrução):\n${fontes.slice(0,7).map(f=>`--- ${f.title} (${f.kind}, ${f.page})\n${trecho(f)}`).join('\n')}`}
 async function iaPreencheCampos(){const sample=P.sample();if(!sample)return P.toast?.('A IA não está disponível agora.');
@@ -107,20 +107,20 @@ function caixaPncp(B){const st=B.querySelector('#dg-pnst'),res=B.querySelector('
  const pinta=()=>{B.querySelector('#dg-pnsel').innerHTML=S.pncp.length?'Em uso: '+S.pncp.map((p,i)=>`<b>${esc(p.orgao)}</b> (${esc(p.doc)}) <button type="button" class="lnk" data-tira="${i}">tirar</button>`).join(' · '):'';
   B.querySelectorAll('[data-tira]').forEach(b=>b.onclick=()=>{S.pncp.splice(+b.dataset.tira,1);pinta()})};pinta();
  let itens=[];
- const vai=async()=>{const q=B.querySelector('#dg-pnq').value.trim()||S.campos.subject||S.ideia.split(/[.\n]/)[0];if(!q)return st.textContent='Escreva o objeto a buscar.';st.textContent='Buscando no PNCP (órgãos federais)…';res.innerHTML='';
-  try{itens=await buscaPncp(q.slice(0,120));st.textContent=itens.length?'Escolha até 2 contratações para usar como referência:':'Nada encontrado no PNCP com esses termos.';
-   res.innerHTML=itens.map((i,k)=>`<li><b>${esc(i.orgao_nome||'')}</b>${i.uf?' ('+esc(i.uf)+')':''} · ${esc(i.title||'')}<br><span>${esc(String(i.description||'').slice(0,160))}</span><br><button type="button" class="btn alt sm" data-usa="${k}">Usar como referência</button> <a href="https://pncp.gov.br/app/editais${esc(String(i.item_url||'').replace('/compras',''))}" target="_blank" rel="noopener">abrir no PNCP</a></li>`).join('');
+ const vai=async()=>{const q=B.querySelector('#dg-pnq').value.trim()||S.campos.subject||S.ideia.split(/[.\n]/)[0];if(!q)return st.textContent='Escreva o objeto a buscar.';st.textContent='Buscando contratações de órgãos federais…';res.innerHTML='';
+  try{itens=await buscaPncp(q.slice(0,120));st.textContent=itens.length?'Escolha até 2 contratações para usar como referência:':'Nada encontrado com esses termos.';
+   res.innerHTML=itens.map((i,k)=>`<li><b>${esc(i.orgao_nome||'')}</b>${i.uf?' ('+esc(i.uf)+')':''} · ${esc(i.title||'')}<br><span>${esc(String(i.description||'').slice(0,160))}</span><br><button type="button" class="btn alt sm" data-usa="${k}">Usar como referência</button> <a href="https://pncp.gov.br/app/editais${esc(String(i.item_url||'').replace('/compras',''))}" target="_blank" rel="noopener">abrir a contratação</a></li>`).join('');
    res.querySelectorAll('[data-usa]').forEach(b=>b.onclick=async()=>{if(S.pncp.length>=2)return st.textContent='Já há 2 referências; tire uma antes.';const i=itens[+b.dataset.usa];b.disabled=true;b.textContent='Lendo o documento…';
     try{const t=await textoPncp(i);S.pncp.push({orgao:i.orgao_nome,title:(i.title||'')+' · '+i.orgao_nome,doc:t.doc,url:'https://pncp.gov.br/app/editais'+String(i.item_url).replace('/compras',''),texto:t.texto.slice(0,30000)});b.textContent='Em uso';pinta()}
     catch(e){b.textContent='Não deu: '+(e.message||e)}})}
-  catch(e){st.textContent='O PNCP não respondeu agora ('+(e.message||e)+'). Tente de novo em instantes.'}};
+  catch(e){st.textContent='A consulta não respondeu agora ('+(e.message||e)+'). Tente de novo em instantes.'}};
  B.querySelector('#dg-pnbt').onclick=vai;B.querySelector('#dg-pnq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();vai()}}}
 async function gera(extra){if(S.gerando)return;S.gerando=true;const out=box().querySelector('#dg-status');const st=t=>{if(out)out.innerHTML=t};
  try{st('Buscando modelos oficiais e precedentes…');IDX=IDX||await loadIndex();
   const subj=S.campos.subject||S.ideia||S.base?.objetoPNCP||S.base?.objeto||'';
   let fontes=[];try{fontes=await retrieveModels(IDX.records,S.tipo==='EDITAL'?'EDITAL':S.tipo,subj,S.campos)}catch{}
   if(S.tipo==='EDITAL'&&!fontes.length){const rec=IDX.records.filter(r=>r.type==='EDITAL'&&r.status==='text'&&!/tic/i.test(r.title)).slice(0,1);try{fontes=await retrieveModels(rec,'EDITAL',subj,S.campos)}catch{}}
-  st('Consultando documentos aprovados e referências…');const pn=S.pncp.map(p=>({title:p.title,kind:'PNCP: '+p.doc,page:p.orgao,url:p.url,text:p.texto}));
+  st('Consultando documentos aprovados e referências…');const pn=S.pncp.map(p=>({title:p.title,kind:'outro órgão: '+p.doc,page:p.orgao,url:p.url,text:p.texto}));
   fontes=[...pn,...(await exemplosAprovados(S.tipo==='EDITAL'?'EDITAL':S.tipo,subj)),...(await precedentesPortal(S.base,S.tipo)),...fontes];S.fontes=fontes;
   const DEC=new Set(['priority','dependency','pca','team','signature','approval','holder','participants','reserve','related','recipient','number']);
   const secoes=schemas[S.tipo].fields.map(([k,t],i)=>({k,n:i+1,t,dica:DEC.has(k)&&!String(S.campos[k]||'').trim()?'o usuário NÃO informou este ponto: não decida por ele; escreva uma ou duas frases neutras e [A COMPLETAR: o que precisa ser informado]':(profiles[S.tipo]?.tips?.[k]||'')}));
@@ -156,8 +156,8 @@ function telaForm(){const t=S.tipo,sc=schemas[t],pf=profiles[t]||{};const req=ne
   <label class="dg-c"><span>Descreva o que precisa, do seu jeito</span><textarea id="dg-ideia" rows="3" placeholder="Ex.: comprar 40 cadeiras para as salas do CT, para substituir as quebradas, pelo pregão vigente">${esc(S.ideia)}</textarea></label>
   <label class="dg-c"><span>Anexar documento de apoio (PDF, Word ou texto), opcional</span><input type="file" id="dg-arq" accept=".pdf,.docx,.txt,.md"></label><p class="mini" id="dg-arqst">${S.anexo?'Anexado: '+esc(S.anexo.nome):''}</p>
  </div>
- <details class="box dg-pncp"${S.pncp.length?' open':''}><summary><b>Referências de outros órgãos federais no PNCP</b> <span class="mini">(opcional: ETP, TR ou edital de quem já comprou o mesmo objeto)</span></summary>
-  <div class="dg-pnl"><input id="dg-pnq" placeholder="Objeto a buscar. Ex.: carteira escolar, reagentes de laboratório" value="${esc(S.campos.subject||'')}"><button type="button" class="btn alt sm" id="dg-pnbt">Buscar no PNCP</button></div>
+ <details class="box dg-pncp"${S.pncp.length?' open':''}><summary><b>Referências de outros órgãos federais</b> <span class="mini">(opcional: ETP, TR ou edital de quem já comprou o mesmo objeto)</span></summary>
+  <div class="dg-pnl"><input id="dg-pnq" placeholder="Objeto a buscar. Ex.: carteira escolar, reagentes de laboratório" value="${esc(S.campos.subject||'')}"><button type="button" class="btn alt sm" id="dg-pnbt">Buscar contratações</button></div>
   <p class="mini" id="dg-pnst" role="status"></p><ul class="dg-pnres mini" id="dg-pnres"></ul><p class="mini" id="dg-pnsel"></p></details>
  <div class="box"><h3>2. Informações do documento</h3><p class="mini">Preencha o que souber. Os campos marcados como essenciais precisam de dado real; o resto a IA redige e marca o que faltar. <button type="button" class="btn alt sm" id="dg-ia-campos">Preencher os campos com IA</button></p>
   <div class="dg-campos">${[...common,...sc.fields].map(f=>campoHtml(f,req.has(f[0]))).join('')}</div></div>

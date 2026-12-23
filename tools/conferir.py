@@ -108,7 +108,7 @@ def conferir_paginas(D, fotos, falhas, avisos):
          ('bi-modalidade', '#bib .bcard', 1, None), ('bi-centros', '#bib table tbody tr', 5, None),
          ('bi-rap', '#bib .bcard', 1, None), ('bi-credito', '#bib .bcard, #bib table', 1, None),
          ('unidades', '#ent .uc', 10, '#ent .uc'), ('fornecedores', '#ent table tbody tr', 10, '#ent table tbody a'),
-         ('painel', '#v-painel table, #v-painel .card', 1, None), ('fontes', '#fon table tbody tr', 5, None)]
+         ('painel', '#v-painel table, #v-painel .card', 1, None), ('fontes', '#fon .glo dt', 10, None)]
     if preg:
         R.append((preg[1:], '#v-pregao h1, #v-pregao h2', 1, None))
     pags = []
