@@ -61,7 +61,7 @@ const img=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.oner
 
 export async function cria(cv,cena,base,op={}){
  const g=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance',preserveDrawingBuffer:!!op.teste});if(!g)throw Error('sem WebGL2');
- const leve=op.leve;const [iC,iT]=await Promise.all([img(base+'chao.webp'),img(base+'telhados.webp')]);
+ const leve=op.leve;const [iC,iT]=await Promise.all([img(base+'chao.webp'),cena.atlas?img(base+'telhados.webp'):new ImageData(1,1)]);
  const prog=(v,f)=>{const p=g.createProgram();for(const [t,s] of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(p,h)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));const u={};const n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=g.getActiveUniform(p,i);u[a.name]=g.getUniformLocation(p,a.name)}return{p,u}};
  const PR={pred:prog(VP.pred,FP.pred),chao:prog(VP.chao,FP.chao),arv:prog(VP.arv,FP.arv),sP:prog(VP.pred,FP.som),sA:prog(VP.arv,FP.som),id:prog(VP.pred,FP.id)};
  /* relevo */
@@ -72,7 +72,7 @@ export async function cria(cv,cena,base,op={}){
  const gv=[],gi=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=X0+i/(N-1)*TW,z=Z0+j/(N-1)*TH,h=rel[j*N+i],e=8;const n=V3.n([alt(x-e,z)-alt(x+e,z),2*e,alt(x,z-e)-alt(x,z+e)]);gv.push(x,h,z,...n,i/(N-1),j/(N-1));if(i<N-1&&j<N-1){const a=j*N+i;gi.push(a,a+N,a+1,a+1,a+N,a+N+1)}}
  const bg=buf(g.ARRAY_BUFFER,new Float32Array(gv));const vC=vao([[bg,3,0,8,0],[bg,3,1,8,3],[bg,2,2,8,6]],buf(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(gi)));
  /* prédios */
- const B=cena.b,[AW,AH]=cena.atlas,pv=[],pi=[];const cor=c=>c[0]*65536+c[1]*256+c[2];let nv=0;
+ const B=cena.b,[AW,AH]=cena.atlas||[1,1],pv=[],pi=[];const cor=c=>c[0]*65536+c[1]*256+c[2];let nv=0;
  const vt=(x,z,f,ad,n,tp,u,v,w,i)=>{pv.push(x,z,f,ad,n[0],n[1],n[2],tp,u,v,w,0,i);return nv++};
  B.forEach((b,bi)=>{const [ox,oz,ux,uz,L0,L1]=b.a,vx=-uz*0+0;b.pol=b.p.map(a=>{const r=[];for(let k=0;k<a.length;k+=2)r.push([a[k]/10,a[k+1]/10]);return r});
   let ar=0,cx=0,cz=0;const p0=b.pol[0];for(let k=0,j=p0.length-1;k<p0.length;j=k++){const c=p0[j][0]*p0[k][1]-p0[k][0]*p0[j][1];ar+=c;cx+=(p0[j][0]+p0[k][0])*c;cz+=(p0[j][1]+p0[k][1])*c}b.cx=cx/(3*ar);b.cz=cz/(3*ar);b.area=Math.abs(ar/2);
@@ -102,7 +102,7 @@ export async function cria(cv,cena,base,op={}){
  const SM=leve?1536:3072,tS=g.createTexture();g.bindTexture(g.TEXTURE_2D,tS);g.texImage2D(g.TEXTURE_2D,0,g.DEPTH_COMPONENT24,SM,SM,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null);for(const [k,v] of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_COMPARE_MODE,g.COMPARE_REF_TO_TEXTURE],[g.TEXTURE_COMPARE_FUNC,g.LEQUAL],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
  const fS=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fS);g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,tS,0);g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);
  const fI=g.createFramebuffer(),tI=g.createTexture(),rI=g.createRenderbuffer();g.bindTexture(g.TEXTURE_2D,tI);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,1,1,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindRenderbuffer(g.RENDERBUFFER,rI);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT16,1,1);g.bindFramebuffer(g.FRAMEBUFFER,fI);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tI,0);g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,rI);g.bindFramebuffer(g.FRAMEBUFFER,null);
- const meio=[40,0,-40];const SV=olha([meio[0]+SOL[0]*1500,SOL[1]*1500,meio[2]+SOL[2]*1500],meio,[0,0,-1]),SP=mul(orto(-960,960,-820,820,600,2400),SV);
+ const som=cena.som||[40,-40,960,820],meio=[som[0],0,som[1]],hs=Math.hypot(som[2],som[3]);const SV=olha([meio[0]+SOL[0]*1500,SOL[1]*1500,meio[2]+SOL[2]*1500],meio,[0,0,-1]),SP=mul(cena.som?orto(-hs,hs,-hs,hs,200,2900):orto(-960,960,-820,820,600,2400),SV);
  const S={W:1,H:1,mix:0,noite:0,sujo:true,VP:null,olho:[0,0,0],alvo:false,cam:{x:90,z:-40,d:1500,yaw:1.05,pit:.62}};
  const liga=(P)=>{g.useProgram(P.p);const u=P.u;u.uSP&&g.uniformMatrix4fv(u.uSP,false,SP);if(u.uEst){g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,tE);g.uniform1i(u.uEst,2)}if(u.uSom){g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tS);g.uniform1i(u.uSom,1);g.uniform3fv(u.uSol,SOL);g.uniform1f(u.uTx,1/SM);g.uniform1f(u.uNoite,S.noite)}u.uMix&&g.uniform1f(u.uMix,S.mix);u.uOlho&&g.uniform3fv(u.uOlho,S.olho);u.uAlvo&&g.uniform1f(u.uAlvo,S.alvo?1:0);return u};
  const tT0=(t,u)=>{g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(u.uTel,0)};
