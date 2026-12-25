@@ -52,6 +52,20 @@ mark{background:light-dark(#c9f1ef,#0e5b58);color:inherit;border-radius:3px;padd
 .kp-num2 b{font-size:clamp(22px,2.5vw,40px)!important;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 @media(max-width:900px){.kp-num2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kp-num2 b{font-size:clamp(18px,3.6vw,30px)!important}}
 @media(max-width:560px){.kp-num2{grid-template-columns:1fr 1fr!important;column-gap:16px}.kp-num2 div:nth-child(-n+2){grid-column:1/-1}.kp-num2 b{font-size:clamp(22px,7vw,30px)!important}}
+.mst.m3{background:linear-gradient(light-dark(#cfe1f2,#0a1a35) 0%,light-dark(#eef4f9,#10294f) 55%,light-dark(#e6edf2,#0b1d3a) 100%)}
+.m3 canvas{position:relative;z-index:0;user-select:none;-webkit-user-select:none}
+.m3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.m3l span{position:absolute;left:0;top:0;padding:3px 9px;border-radius:999px;background:rgba(10,29,63,.86);color:#fff;font:700 12.5px/1.45 "Red Hat Display",system-ui,sans-serif;white-space:nowrap;will-change:transform}
+.m3l span[hidden],.m3 .mtt[hidden]{display:none}
+.m3w{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-weight:700;color:var(--ink);z-index:2}.m3w[hidden]{display:none}
+.m3 .mct,.m3 .mlg,.m3 .mdc{z-index:2}.mst.m3 .mct .btn.btn{background:var(--panel);color:var(--ink);border-color:var(--line)}.mst.m3 .mct .btn#mgi[aria-pressed=true]{border-color:var(--acc)}.m3 .mlg[hidden]{display:none}
+.m3c{position:absolute;z-index:4;left:14px;bottom:38px;width:min(320px,calc(100% - 28px));max-height:calc(100% - 76px);overflow:auto;box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:14px;box-shadow:0 18px 40px -18px rgba(6,20,47,.6)}
+.m3c[hidden]{display:none}.m3c b{font:800 17px/1.25 "Red Hat Display",sans-serif;padding-right:34px}.m3c span{color:var(--mute)}.m3c .m3v2{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.m3c a{font-weight:700}
+.m3x{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}.m3x:hover{background:var(--line)}
+@media(min-width:601px){.mst.m3 .mdc{padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink)}.m3c{bottom:46px}}
+.m3ir{display:inline-flex;align-items:center;gap:8px;margin-left:auto}.m3ir select{font:inherit;min-height:40px;max-width:260px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0 10px}
+.m3:fullscreen{border-radius:0;margin:0;width:100vw;height:100vh}
+@media(max-width:600px){.m3c{position:relative;left:0;bottom:0;width:auto;max-height:none;margin:10px 10px 4px;box-shadow:none}.m3ir{margin-left:0;width:100%}.m3ir select{flex:1;min-width:0;max-width:none}.m3l span{font-size:11.5px;padding:2px 7px}}
 </style>
 <style>
 .hero.big{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% 40%,#2160c4 0%,#163d8f 46%,#0a275f 100%);min-height:min(74vh,620px);display:flex;flex-direction:column;justify-content:center}
@@ -1499,7 +1513,8 @@ async function campusCarrega(){const k=CAMPI[MAPA.modo]?MAPA.modo:'campus';CAMPU
  if(CAMPUS.d.piso)await new Promise(ok=>{const im=new Image();im.onload=()=>{CAMPUS.img=im;ok()};im.onerror=()=>ok();im.src=CAMPUS.d.piso});return CAMPUS.d}
 function mapaTroca(){const b=(k,t)=>`<button type="button" class="chip${MAPA.modo===k?' on':''}" data-mm="${k}" aria-pressed="${MAPA.modo===k}">${t}</button>`;return `<span>Vista</span>${b('campus','Campus I em 3D')}${b('mangabeira','Mangabeira')}${b('riotinto','Rio Tinto')}${b('mamanguape','Mamanguape')}${b('areia','Areia')}${b('bananeiras','Bananeiras')}${b('santarita','Santa Rita')}`+`<button type="button" class="chip${MAPA.modo==='colunas'?' on':''}" data-mm="colunas" aria-pressed="${MAPA.modo==='colunas'}">Colunas por unidade</button>`}
 function mapaTrocaLiga(){document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{MAPA.modo=b.dataset.mm;vMapa()})}
-async function vCampus(U,M){const D=await campusCarrega();const CK=CAMPI[MAPA.modo]||CAMPI.campus;const por={},GRP={};U.forEach(u=>por[u.n]=u);
+const GL3=()=>{if(CAMPUS.gl==null){try{const c=document.createElement('canvas').getContext('webgl2');CAMPUS.gl=!!c;c?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){CAMPUS.gl=false}}return CAMPUS.gl&&!CAMPUS.sem3d};
+async function vCampus(U,M){const g3=MAPA.modo==='campus'&&GL3();const D=await campusCarrega();const CK=CAMPI[MAPA.modo]||CAMPI.campus;const por={},GRP={};U.forEach(u=>por[u.n]=u);
  const B=D.b.map((b,i)=>{let a=0,cx=0,cz=0;const p=b.p;for(let k=0,j=p.length-1;k<p.length;j=k++){const c=p[j][0]*p[k][1]-p[k][0]*p[j][1];a+=c;cx+=(p[j][0]+p[k][0])*c;cz+=(p[j][1]+p[k][1])*c}a/=2;
   const us=b.o?[]:(Array.isArray(b.u)?b.u:b.u?[b.u]:[]).map(n=>por[n]).filter(Boolean);let u=us[0]||null;
   if(us.length>1){const k=us.map(x=>x.n).join('|');u=GRP[k]||(GRP[k]={s:'Reitoria e Pró-Reitorias',n:'Unidades que funcionam no prédio da Reitoria',e:us.reduce((a,x)=>a+x.e,0),p:us.reduce((a,x)=>a+x.p,0),m:[us[0],...us.slice(1).sort((a,b)=>b.e-a.e)],grp:1});u.pp=u.e?cl(u.p/u.e):0}
@@ -1510,18 +1525,87 @@ async function vCampus(U,M){const D=await campusCarrega();const CK=CAMPI[MAPA.mo
  const tot=noMapa.reduce((a,u)=>a+u.e,0),totG=U.reduce((a,u)=>a+u.e,0);
  const fora=U.filter(u=>!noMapa.includes(u)).slice(0,6);
  CAMPUS.B=B;CAMPUS.L=[...new Set(B.filter(b=>b.u).map(b=>b.u))].sort((a,b)=>b.e-a.e);CAMPUS.t=0;
- $('mapa').innerHTML=`<div class="lead"><h2>A execução de ${MAPA.ano} no ${esc(CK.nome)}</h2><p>Cada prédio do campus de ${esc(CK.lugar)}, aparece com a cor e a altura da unidade a que pertence: mais alto, mais empenhado; a cor mostra quanto já foi pago. ${MAPA.modo==='campus'?'O prédio da Reitoria soma a Reitoria e a parte administrativa das Pró-Reitorias; a PRAPE e a PROEX aparecem também nos seus outros prédios.':''} As ${noMapa.length} unidades com prédios no mapa somam ${fmtM(tot)} empenhados, ${pct(tot,totG)} do total da UFPB no ano.</p></div>
+ $('mapa').innerHTML=`<div class="lead"><h2>A execução de ${MAPA.ano} no ${esc(CK.nome)}</h2><p>${g3?`O campus de ${esc(CK.lugar)}, reconstruído em 3D a partir de fotos aéreas: relevo, mata, ruas, telhados e a altura de cada prédio. Troque a aparência para ver a execução de cada unidade nos prédios dela. `:`Cada prédio do campus de ${esc(CK.lugar)}, aparece com a cor e a altura da unidade a que pertence: mais alto, mais empenhado; a cor mostra quanto já foi pago. `}${MAPA.modo==='campus'?'O prédio da Reitoria soma a Reitoria e a parte administrativa das Pró-Reitorias; a PRAPE e a PROEX aparecem também nos seus outros prédios.':''} As ${noMapa.length} unidades com prédios no mapa somam ${fmtM(tot)} empenhados, ${pct(tot,totG)} do total da UFPB no ano.</p></div>
  <div class="anos" id="mpa"><span>Exercício</span>${M.anos.map(a=>`<button type="button" class="chip${a===MAPA.ano?' on':''}" data-ma="${a}" aria-pressed="${a===MAPA.ano}">${a}</button>`).join('')}<span class="mini" id="biprog"></span></div>
  <div class="anos">${mapaTroca()}</div>
- <div class="mst"><canvas id="mcv" tabindex="0" role="img" aria-label="Planta 3D do ${esc(CK.nome)} com a execução de ${MAPA.ano}. Use as setas para escolher uma unidade e Enter para abrir a página dela."></canvas>
+ ${g3?campus3dHTML(CK):`<div class="mst"><canvas id="mcv" tabindex="0" role="img" aria-label="Planta 3D do ${esc(CK.nome)} com a execução de ${MAPA.ano}. Use as setas para escolher uma unidade e Enter para abrir a página dela."></canvas>
  <div class="mtt" id="mtt" hidden></div>
  <div class="mct"><button type="button" class="btn alt sm" id="mgi" aria-pressed="true">Girar</button><button type="button" class="btn alt sm" id="mzm" aria-label="Aproximar">+</button><button type="button" class="btn alt sm" id="mzo" aria-label="Afastar">−</button><button type="button" class="btn alt sm" id="mrs">Vista inicial</button></div>
  <div class="mlg"><span>Pago</span><i></i><small>0%</small><small>50%</small><small>100%</small></div>
- <p class="mdc">Arraste para girar · clique num prédio para abrir a unidade · prédios baixos em cinza: sem unidade ligada ou obra parada</p></div>
- <p class="mini cnota">Protótipo. ${esc(D.fonte)}${MAPA.modo==='campus'?'; prédios sem nome seguem o prédio vizinho mais próximo':''} e ainda precisam de conferência. A altura também considera o número de andares quando ele está cadastrado. ${MAPA.modo==='campus'?'A PRAPE e a PROEX também têm estruturas fora do campus, e o CI e o CTDR estão na vista de Mangabeira.':''}${fora.length?` Unidades sem prédio neste mapa: ${fora.map(u=>esc(u.s)).join(', ')}${U.length-noMapa.length>fora.length?' e outras':''}.`:''}</p>
+ <p class="mdc">Arraste para girar · clique num prédio para abrir a unidade · prédios baixos em cinza: sem unidade ligada ou obra parada</p></div>`}
+ <p class="mini cnota">${g3?'Contornos dos prédios: © colaboradores do OpenStreetMap (ODbL). As alturas foram medidas em fotos aéreas de março de 2026; onde a mata ou a distância não deixou medir, são estimadas, e a ficha do prédio avisa. As fachadas são ilustrativas. Ligação às unidades pelo nome do prédio':'Protótipo. '+esc(D.fonte)}${MAPA.modo==='campus'?'; prédios sem nome seguem o prédio vizinho mais próximo':''} e ainda precisam de conferência. ${g3?'':'A altura também considera o número de andares quando ele está cadastrado. '}${MAPA.modo==='campus'?'A PRAPE e a PROEX também têm estruturas fora do campus, e o CI e o CTDR estão na vista de Mangabeira.':''}${fora.length?` Unidades sem prédio neste mapa: ${fora.map(u=>esc(u.s)).join(', ')}${U.length-noMapa.length>fora.length?' e outras':''}.`:''}</p>
  <div class="bgrid">${card('Unidades no mapa do '+CK.nome,`<div class="scroll"><table class="tb stack"><thead><tr><th>Unidade</th><th class="n">Prédios</th><th class="n">Empenhado</th><th class="n">% pago</th></tr></thead><tbody>${noMapa.map(u=>`<tr><td><a href="#unidade/${enc_(u.n)}"><b>${esc(u.s)}</b></a><br><span class="mini">${esc(u.n)}</span></td><td class="n">${B.filter(b=>b.us.includes(u)).length}</td><td class="n">${fmtR(u.e)}</td><td class="n"><span class="pdot" style="background:rgb(${corPago(u.pp)})"></span>${pct(u.p,u.e)}</td></tr>`).join('')}</tbody></table></div>`,'wide')}</div>`;
  document.querySelectorAll('#mpa [data-ma]').forEach(b=>b.onclick=()=>{MAPA.ano=+b.dataset.ma;vMapa()});mapaTrocaLiga();
- campusLiga()}
+ if(g3)campus3dLiga(por,mx).catch(e=>{console.warn('mapa 3D:',e);CAMPUS.sem3d=true;if(location.hash.startsWith('#mapa'))vMapa()});else campusLiga()}
+/* Campus I em 3D real (WebGL): cena medida nas fotos aéreas */
+const M3={vis:'real',cena:null,mod:null};
+const M3V=[['real','Aparência real'],['pago','Cores da execução'],['valor','Altura pelo valor']];
+const M3L=[['Reitoria','Reitoria'],['Hospital Universitário Lauro Wanderley - HULW/UFPB','Hospital Universitário'],['Biblioteca Central da UFPB','Biblioteca Central'],['Restaurante Universitário RU','RU'],['Centro de Ciências Jurídicas - CCJ','CCJ'],['CEAR','CEAR'],['Bloco Administrativo do CT','CT'],['CCSA Bloco1','CCSA'],['CCHLA - Bloco IV','CCHLA'],['CE Bloco III','CE'],['Departamento de Qímica - DQ','CCEN'],['Bloco Administrativo do CCS','CCS'],['Centro de Ciências Médicas','CCM'],['Ginásio de Esportes','Ginásio'],['Arquibancada do campo','Pista de atletismo'],['Bloco A Residência Universitária','Residência Universitária'],['Centro de Convivência - UFPB','Centro de Convivência'],['Prefeitura Universitária','Prefeitura Universitária']];
+function campus3dHTML(CK){return `<div class="anos" id="m3v"><span>Aparência</span>${M3V.map(([k,t])=>`<button type="button" class="chip${M3.vis===k?' on':''}" data-m3="${k}" aria-pressed="${M3.vis===k}">${t}</button>`).join('')}<label class="m3ir"><span>Ir para</span><select id="m3s"><option value="">Escolha um prédio</option></select></label></div>
+ <div class="mst m3" id="m3"><canvas id="mcv" tabindex="0" role="img" aria-label="Vista aérea em 3D do ${esc(CK.nome)}. Setas giram a vista, mais e menos aproximam. Use o campo Ir para para escolher um prédio."></canvas><div class="m3l" id="m3l" aria-hidden="true"></div>
+ <p class="m3w" id="m3w" role="status">Montando o campus em 3D…</p><div class="mtt" id="mtt" hidden></div>
+ <div class="m3c" id="m3c" tabindex="-1" hidden></div>
+ <div class="mct"><button type="button" class="btn alt sm" id="mgi" aria-pressed="${MAPA.auto}">Girar</button><button type="button" class="btn alt sm" id="mzm" aria-label="Aproximar">+</button><button type="button" class="btn alt sm" id="mzo" aria-label="Afastar">−</button><button type="button" class="btn alt sm" id="mrs">Vista inicial</button><button type="button" class="btn alt sm" id="mfs" hidden>Tela cheia</button></div>
+ <div class="mlg" id="m3g"${M3.vis==='real'?' hidden':''}><span>Pago</span><i></i><small>0%</small><small>50%</small><small>100%</small></div>
+ <p class="mdc">${matchMedia('(pointer:coarse)').matches?'Arraste para os lados para girar · dois dedos aproximam e movem':'Arraste para girar · Shift + arraste move · Ctrl + rolagem aproxima'} · toque num prédio para ver a ficha</p></div>`}
+async function campus3dLiga(por,mx){const cv=$('mcv'),st=$('m3'),tt=$('mtt');const vivo=()=>cv.isConnected;
+ M3.mod=M3.mod||import('./campus3d/mapa3d.js?v=1');M3.cena=M3.cena||fetch('data/campus1-3d.json?v=1').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ let mod,cena;try{[mod,cena]=await Promise.all([M3.mod,M3.cena])}catch(e){M3.mod=M3.cena=null;throw e}if(!vivo())return;
+ const leve=innerWidth<900||matchMedia('(pointer:coarse)').matches;const m=await mod.cria(cv,cena,'campus3d/',{leve});if(!vivo()){m.fim();return}
+ $('m3w').hidden=true;const S=m.S,B2=CAMPUS.B;const INI=innerWidth<640?{x:330,z:-270,d:1150,yaw:1.35,pit:.62}:{x:400,z:-275,d:800,yaw:1.38,pit:.5};
+ for(const b of m.B){const q=b.i>=0&&b.i<B2.length?B2[b.i]:null;b.un=q?q.un:b.u||null;b.uo=q?q.u:por[b.u]||null;b.nome=q?q.nm:b.n;b.viz=!!(q&&CAMPUS.d.b[b.i].v)}
+ Object.assign(S.cam,M3.cam||INI);
+ let sel=-1,hov=-1,raf=0,vis=true,anim=null,voo=null,dpr=1,lento=0,ult=0;const mesmo=(a,b)=>a>=0&&b>=0&&(a===b||(m.B[a].i>=0&&m.B[a].i===m.B[b].i));
+ const escuro=()=>matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+ const alvoH=b=>M3.vis==='valor'?(b.uo?5+92*Math.sqrt(b.uo.e/mx):3):b.h;
+ const pinta=()=>{const foco=hov>=0?hov:sel;m.estilo((b,i)=>({c:b.uo?corPago(b.uo.pp):[186,196,210],h:b.hh??alvoH(b),on:mesmo(i,foco)}));S.alvo=foco>=0};
+ m.B.forEach(b=>b.hh=alvoH(b));S.mix=M3.vis==='real'?0:1;S.noite=escuro()?.8:0;pinta();
+ const troca=v=>{M3.vis=v;document.querySelectorAll('[data-m3]').forEach(b=>{const o=b.dataset.m3===v;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('m3g').hidden=v==='real';const de=m.B.map(b=>b.hh),x0=S.mix,x1=v==='real'?0:1,mu=de.some((h,i)=>Math.abs(h-alvoH(m.B[i]))>.1);const t0=performance.now(),dur=CALMO.matches?1:800;
+  anim=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);S.mix=x0+(x1-x0)*e;if(mu){m.B.forEach((b,i)=>b.hh=de[i]+(alvoH(b)-de[i])*e);S.sujo=true;pinta()}if(k>=1)anim=null};pede()};
+ /* etiquetas */
+ const lb=$('m3l'),marca=M3L.map(([n,t])=>{const c=m.B.filter(b=>b.nome===n);if(!c.length)return null;return {t,b:c.reduce((a,b)=>b.h*b.area>a.h*a.area?b:a)}}).filter(Boolean);
+ const uns=CAMPUS.L.slice(0,leve?7:14).map(u=>{const c=m.B.filter(b=>b.uo===u);return c.length?{t:u.s,b:c.reduce((a,b)=>b.area>a.area?b:a)}:null}).filter(Boolean);
+ const spans=[];function rotulos(){const L=M3.vis==='real'?marca:uns,oc=S.W>600?[[S.W-385,0,S.W,54]]:[];if(M3.vis!=='real')oc.push([0,0,215,72]);while(spans.length<L.length){const e=document.createElement('span');lb.append(e);spans.push(e)}
+  spans.forEach((e,i)=>{const l=L[i];if(!l){e.hidden=true;return}const p=m.tela(l.b.cx,l.b.z+l.b.hh+(l.b.r||0)+5,l.b.cz);if(e.textContent!==l.t){e.textContent=l.t;e.w=0}e.w=e.w||l.t.length*7.4+20;if(!p||p[0]<e.w/2+4||p[0]>S.W-e.w/2-4||p[1]<30||p[1]>S.H-40){e.hidden=true;return}const r=[p[0]-e.w/2,p[1]-26,p[0]+e.w/2,p[1]];if(oc.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1])){e.hidden=true;return}oc.push(r);e.hidden=false;e.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-100%)`})}
+ const pede=()=>{if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(passo)};
+ function passo(t){raf=0;if(!vivo())return;let mais=false;if(anim){anim(t);mais=true}if(voo){voo(t);mais=true}else if(MAPA.auto&&!CALMO.matches){S.cam.yaw+=.0009*Math.min(3,ult?(t-ult)/16.7:1);mais=true}
+  if(ult&&mais){const d=t-ult;lento=d>48&&d<400?lento+1:Math.max(0,lento-1);if(lento>24){lento=0;if(dpr>1){dpr=Math.max(1,dpr*.7);m.tam(S.W,S.H,dpr)}else if(MAPA.auto)gira(false)}}ult=mais?t:0;
+  m.desenha();rotulos();M3.cam={...S.cam};if(mais)pede()}
+ const size=()=>{const W=st.clientWidth,fs=document.fullscreenElement===st;const H=fs?st.clientHeight:Math.max(W<640?440:420,Math.min(700,Math.round(W*.6)));dpr=Math.min(leve?1.6:2,devicePixelRatio||1);if(W!==S.W||H!==S.H){m.tam(W,H,dpr);pede()}};
+ const gira=o=>{MAPA.auto=o;$('mgi').setAttribute('aria-pressed',o);pede()};
+ const lim=()=>{const c=S.cam;c.pit=cl(c.pit,.16,1.5);c.d=cl(c.d,90,2300);c.x=cl(c.x,-640,800);c.z=cl(c.z,-720,720)};
+ const voa=(a,ms=1100)=>{const c=S.cam,de={...c},t0=performance.now();let dy=(a.yaw??c.yaw)-c.yaw;dy-=Math.round(dy/6.2832)*6.2832;if(CALMO.matches)ms=1;voo=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;for(const q of['x','z','d','pit'])if(a[q]!=null)c[q]=de[q]+(a[q]-de[q])*e;c.yaw=de.yaw+dy*e;if(k>=1)voo=null};pede()};
+ const alt=b=>Math.max(...m.B.filter(c=>c===b||(b.i>=0&&c.i===b.i)).map(c=>c.h+(c.r||0)));
+ const nomeB=b=>b.nome||(b.uo?'Prédio de '+b.uo.s:'Prédio sem nome no cadastro');
+ function ficha(i,ir){sel=i;pinta();const c=$('m3c');if(i<0){c.hidden=true;pede();return}const b=m.B[i],u=b.uo,h=alt(b);const hs=h.toLocaleString('pt-BR',{maximumFractionDigits:0});
+  c.innerHTML=`<button type="button" class="m3x" aria-label="Fechar a ficha">×</button><b>${esc(nomeB(b))}</b><span>${b.q===1?`Cerca de ${hs} m de altura, medida nas fotos aéreas`:b.q===2?`Cerca de ${hs} m de altura, pelo número de andares`:`Altura estimada: ${hs} m`}</span>${u?`<span>${u.grp?'Reitoria e Pró-Reitorias':esc(u.n)}${b.viz?' (ligação pelo prédio vizinho, a conferir)':''}</span><span class="m3v2">${fmtM(u.e)} empenhados em ${MAPA.ano}<br>${fmtM(u.p)} pagos (${pct(u.p,u.e)})</span>${(u.m||[u]).slice(0,u.grp?9:1).map(x=>`<a href="#unidade/${enc_(x.n)}">${u.grp?esc(x.s)+': '+fmtM(x.e):'Abrir a página da unidade'}</a>`).join('')}`:`<span>${b.un?esc(sigla(b.un))+': sem empenho em '+MAPA.ano:'Sem unidade da UFPB ligada a este prédio'}</span>`}`;
+  c.hidden=false;c.querySelector('.m3x').onclick=()=>{ficha(-1);$('m3s').value='';cv.focus({preventScroll:true})};tt.hidden=true;
+  if(ir){gira(false);voa({x:b.cx,z:b.cz,d:cl(Math.sqrt(b.area)*4+h*5,170,430),pit:.5})}pede()}
+ const dica=(i,x,y)=>{if(i<0||i===sel){tt.hidden=true;return}const b=m.B[i],u=b.uo;tt.innerHTML=`<b>${esc(nomeB(b))}</b>${u?`<span>${esc(u.s)}: ${fmtM(u.e)} empenhados</span>`:''}`;tt.hidden=false;const r=tt.getBoundingClientRect();tt.style.left=Math.min(S.W-r.width-8,Math.max(8,x+14))+'px';tt.style.top=Math.max(8,y-r.height-12)+'px'};
+ /* gestos */
+ const pts=new Map();let arr=null,mov=0,pic=0;const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ const move=(dx,dy)=>{const c=S.cam,k=c.d*1.05/S.H,a=c.yaw,s=Math.sin(a),o=Math.cos(a);c.x-=(o*dx+s*dy/Math.max(.35,Math.sin(c.pit)))*k;c.z-=(-s*dx+o*dy/Math.max(.35,Math.sin(c.pit)))*k;lim()};
+ const meio=()=>{const [a,b]=[...pts.values()];return {x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.hypot(a[0]-b[0],a[1]-b[1])}};
+ cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,pos(e));cv.setPointerCapture(e.pointerId);voo=null;mov=0;arr=pts.size===2?{...meio(),dois:1}:{x:pos(e)[0],y:pos(e)[1],pan:e.shiftKey||e.button===2}});
+ cv.addEventListener('pointermove',e=>{const p=pos(e);if(pts.has(e.pointerId)&&arr){pts.set(e.pointerId,p);if(pts.size===2&&arr.dois){const n=meio();S.cam.d*=arr.d/Math.max(20,n.d);move(n.x-arr.x,n.y-arr.y);arr={...n,dois:1};mov=99;if(MAPA.auto)gira(false);lim();pede();return}
+   if(arr.dois)return;const dx=p[0]-arr.x,dy=p[1]-arr.y;mov+=Math.abs(dx)+Math.abs(dy);if(mov>5){if(MAPA.auto)gira(false);tt.hidden=true;if(arr.pan)move(dx,dy);else{S.cam.yaw-=dx*.0052;S.cam.pit+=dy*.0042;lim()}pede()}arr.x=p[0];arr.y=p[1];return}
+  if(e.pointerType==='touch'||performance.now()-pic<45)return;pic=performance.now();const i=m.acha(...p);cv.style.cursor=i>=0?'pointer':'grab';if(!mesmo(i,hov)&&i!==hov){hov=i;pinta();pede()}dica(i,...p)});
+ const solta=e=>{const p=pos(e),t=pts.size===1&&mov<=5&&arr&&!arr.pan&&e.type==='pointerup';pts.delete(e.pointerId);if(t){hov=-1;ficha(m.acha(...p));$('m3s').value=''}arr=pts.size?{x:[...pts.values()][0][0],y:[...pts.values()][0][1]}:null};
+ cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerleave',()=>{if(!arr&&hov>=0){hov=-1;tt.hidden=true;pinta();pede()}});
+ cv.addEventListener('dblclick',e=>{const i=m.acha(...pos(e));if(i>=0)ficha(i,true)});
+ cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey||document.fullscreenElement===st))return;e.preventDefault();voo=null;S.cam.d*=Math.exp(cl(e.deltaY,-120,120)*.0022);lim();pede()},{passive:false});
+ cv.addEventListener('keydown',e=>{const k=e.key,c=S.cam;if(k==='ArrowLeft')c.yaw-=.09;else if(k==='ArrowRight')c.yaw+=.09;else if(k==='ArrowUp')c.pit+=.06;else if(k==='ArrowDown')c.pit-=.06;else if(k==='+'||k==='=')c.d/=1.15;else if(k==='-')c.d*=1.15;else if(k==='Escape'&&sel>=0)ficha(-1);else return;e.preventDefault();if(MAPA.auto)gira(false);lim();pede()});
+ $('mzm').onclick=()=>voa({d:Math.max(90,S.cam.d/1.45)},350);$('mzo').onclick=()=>voa({d:Math.min(2300,S.cam.d*1.45)},350);$('mgi').onclick=()=>gira(!MAPA.auto);$('mrs').onclick=()=>{ficha(-1);$('m3s').value='';voa(INI)};
+ if(document.fullscreenEnabled&&st.requestFullscreen){$('mfs').hidden=false;$('mfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():st.requestFullscreen().catch(()=>{$('mfs').hidden=true})}
+ const fsc=()=>{$('mfs')&&($('mfs').textContent=document.fullscreenElement===st?'Sair da tela cheia':'Tela cheia');size()};document.addEventListener('fullscreenchange',fsc);
+ document.querySelectorAll('[data-m3]').forEach(b=>b.onclick=()=>troca(b.dataset.m3));
+ {const vis_=new Set(),L=[];m.B.forEach((b,i)=>{const k=b.i>=0?b.i:'n'+i;if(!b.nome||vis_.has(k))return;vis_.add(k);L.push([b.nome,i,b.uo?b.uo.s:'Outros'])});const G={};L.forEach(l=>(G[l[2]]=G[l[2]]||[]).push(l));$('m3s').insertAdjacentHTML('beforeend',Object.keys(G).sort((a,b)=>a.localeCompare(b,'pt-BR')).map(k=>`<optgroup label="${esc(k)}">${G[k].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(l=>`<option value="${l[1]}">${esc(l[0])}</option>`).join('')}</optgroup>`).join(''));$('m3s').onchange=e=>{if(e.target.value!=='')ficha(+e.target.value,true)}}
+ if(CALMO.matches)gira(false);
+ const ro=new ResizeObserver(size);ro.observe(st);const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;ult=0;if(vis)pede()});io.observe(cv);const vc=()=>{ult=0;pede()};document.addEventListener('visibilitychange',vc);
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(vivo()&&mapaStop===para){para();CAMPUS.sem3d=true;vMapa()}});
+ function para(){cancelAnimationFrame(raf);vis=false;ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',vc);document.removeEventListener('fullscreenchange',fsc);mapaStop=null;m.fim()}
+ mapaStop=para;size();pede();window.__m3=m}
 function campusLiga(){const cv=$('mcv'),g=cv.getContext('2d'),tt=$('mtt'),st=cv.parentElement,D=CAMPUS.d,B=CAMPUS.B,L=CAMPUS.L;
  let W=0,H=0,dpr=1,hit=[],arr=null,mov=0,raf=0,vis=true,hovU=null,selU=-1;const cx=D.w/2,cz=D.h/2;
  const C=()=>{const f=Math.min(W,H*1.55)/(Math.max(D.w,D.h)*(W<640?.86:1.26))*MAPA.zoom;return {c:Math.cos(MAPA.yaw),s:Math.sin(MAPA.yaw),f,sp:Math.sin(MAPA.pitch),cp:Math.cos(MAPA.pitch)}};
