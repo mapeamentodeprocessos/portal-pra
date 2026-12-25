@@ -1246,6 +1246,10 @@ function vEmpenhos(L){const F=BI.F;const [ok,od]=BI.ord;L=L.slice().sort((a,b)=>
  $('pgp').onclick=()=>{BI.pg--;biView('empenhos')};$('pgn').onclick=()=>{BI.pg++;biView('empenhos')};
  $('bib').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=b.dataset.o;BI.ord=[k,BI.ord[0]===k?-BI.ord[1]:(/ne|ugr|fav|nat/.test(k)?1:-1)];biView('empenhos')});
  addEventListener('claude:export',BI.exp=BI.exp||(e=>{if($('v-bi').hidden||!BI.lastL)return;e.detail.setRows('#bib table',BI.lastL.map(r=>({Empenho:r.ne,Exercício:r.ano,Unidade:r.ugr,Favorecido:r.fav,Natureza:r.nat,Empenhado:r.emp,Liquidado:r.liqt,Pago:r.pagt,'RAP a pagar':r.rapa})))}));BI.lastL=L}
+/* item do empenho: [descrição, data, operação, VALOR UNITÁRIO, QUANTIDADE, total] — nesta ordem no arquivo */
+const itVU=it=>(+it[3]||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:4});
+const itQ=it=>(+it[4]||0).toLocaleString('pt-BR',{maximumFractionDigits:4});
+const itD=it=>esc(String(it[1]||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3/$2/$1'));
 async function biItens(a){if(BI.itens[a])return BI.itens[a];const p=$('biprog');if(p)p.textContent='Carregando itens de '+a+'…';BI.itens[a]=fetch('data/bi/itens_'+a+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete BI.itens[a];throw e});BI.itens[a]=await BI.itens[a];if(p)p.textContent='';return BI.itens[a]}
 async function vItens(L){const M=BI.meta;const anos=BI.F.anos.filter(a=>M.anosItens.includes(a));
  $('bib').innerHTML=`<div class="lead"><h2>Itens empenhados</h2><p>Descrição de cada item das notas de empenho (exercícios ${M.anosItens.join(', ')}). Os filtros do painel valem aqui também.</p></div>
@@ -1258,7 +1262,7 @@ async function vItens(L){const M=BI.meta;const anos=BI.F.anos.filter(a=>M.anosIt
   }catch(e){if(my===seq)R.innerHTML='<p class="empty">Não consegui carregar os itens agora. Tente de novo em instantes.</p>';BI.itens={...BI.itens};return}
   if(my!==seq)return;if(!out.length){R.innerHTML=`<p class="empty">Nenhum item com “${esc(BI.itq.trim())}” ${anos.length>1?'nos exercícios '+anos.join(', '):'em '+anos[0]}. Tente outra palavra ou marque outros exercícios.</p>`;return}
   out.sort((x,y)=>(y[1][5]||0)-(x[1][5]||0));const tot=out.reduce((s,x)=>s+(x[1][5]||0),0);
-  $('itres').innerHTML=`<p class="mini">${nfmt(out.length)} itens · ${fmtR(tot)}${out.length>300?' · mostrando os 300 de maior valor':''}</p><div class="scroll"><table class="tb stack"><thead><tr><th>Item</th><th>Empenho</th><th>Unidade</th><th>Favorecido</th><th class="n">Qtd</th><th class="n">Valor unitário</th><th class="n">Total</th></tr></thead><tbody>${out.slice(0,300).map(([r,it])=>`<tr><td>${hl(it[0].replace(/^Item compra:\s*/i,''),q)}<br><span class="mini">${esc(it[1]||'')} · ${{I:'inclusão',R:'reforço',A:'anulação'}[it[2]]||esc(it[2])}</span></td><td><a href="#" data-ne="${esc(r.ne)}">${esc(neC(r.ne))}</a></td><td>${esc(sigla(r.ugr))}</td><td>${esc(r.fav)}</td><td class="n">${nfmt(it[3])}</td><td class="n">${fmtR(+it[4]||0)}</td><td class="n">${fmtR(it[5]||0)}</td></tr>`).join('')}</tbody></table></div>`;biWire('itens')};
+  $('itres').innerHTML=`<p class="mini">${nfmt(out.length)} itens · ${fmtR(tot)}${out.length>300?' · mostrando os 300 de maior valor':''}</p><div class="scroll"><table class="tb stack"><thead><tr><th>Item</th><th>Empenho</th><th>Unidade</th><th>Favorecido</th><th class="n">Qtd</th><th class="n">Valor unitário</th><th class="n">Total</th></tr></thead><tbody>${out.slice(0,300).map(([r,it])=>`<tr><td>${hl(it[0].replace(/^Item compra:\s*/i,''),q)}<br><span class="mini">${itD(it)} · ${{I:'inclusão',R:'reforço',A:'anulação'}[it[2]]||esc(it[2])}</span></td><td><a href="#" data-ne="${esc(r.ne)}">${esc(neC(r.ne))}</a></td><td>${esc(sigla(r.ugr))}</td><td>${esc(r.fav)}</td><td class="n">${itQ(it)}</td><td class="n">${itVU(it)}</td><td class="n">${fmtR(it[5]||0)}</td></tr>`).join('')}</tbody></table></div>`;biWire('itens')};
  let tm;$('itg').onclick=run;$('itq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);run()}};$('itq').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(tok($('itq').value).length)run()},450)};if(BI.itq)run()}
 function vModalidade(L){const comp=grp(L.filter(r=>r.comp),'comp','emp');const sub=new Map();for(const r of L)for(const [c,v] of r.sub||[])sub.set(c,(sub.get(c)||0)+v);const S=[...sub].sort((a,b)=>b[1]-a[1]);const mp=NE2P();
  const c2p={};for(const r of L)if(r.comp&&mp[r.ne])c2p[r.comp]=mp[r.ne];
@@ -1307,7 +1311,7 @@ async function neDetail(ne){const dl=$('nedlg');const R=BI.rows.filter(r=>r.ne==
  ${(r.sub||[]).length?`<h3>Subelementos</h3>${bars(r.sub.map(([c,v])=>[c,v]),{lab:c=>(M.sub[c]||c)+' ('+c+')',top:20})}`:''}
  <h3>Itens</h3><div id="neit"><p class="empty">${M.anosItens.includes(r.anoNE)?'Carregando…':'Itens disponíveis a partir de '+M.anosItens[0]+'.'}</p></div>
  <p><a href="https://portaldatransparencia.gov.br/despesas/empenho/${esc(ne)}" target="_blank" rel="noopener">Consultar o empenho</a></p>`;
- dl.showModal();if(M.anosItens.includes(r.anoNE)){const I=(await biItens(r.anoNE))[ne]||[];$('neit').innerHTML=I.length?`<div class="scroll"><table class="tb stack"><thead><tr><th>Descrição</th><th>Data</th><th class="n">Qtd</th><th class="n">Valor unitário</th><th class="n">Total</th></tr></thead><tbody>${I.map(it=>`<tr><td>${esc(it[0].replace(/^Item compra:\s*/i,''))}<br><span class="mini">${{I:'inclusão',R:'reforço',A:'anulação'}[it[2]]||esc(it[2])}</span></td><td>${esc(it[1]||'')}</td><td class="n">${nfmt(it[3])}</td><td class="n">${fmtR(+it[4]||0)}</td><td class="n">${fmtR(it[5]||0)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Sem itens registrados.</p>'}}
+ dl.showModal();if(M.anosItens.includes(r.anoNE)){const I=(await biItens(r.anoNE))[ne]||[];$('neit').innerHTML=I.length?`<div class="scroll"><table class="tb stack"><thead><tr><th>Descrição</th><th>Data</th><th class="n">Qtd</th><th class="n">Valor unitário</th><th class="n">Total</th></tr></thead><tbody>${I.map(it=>`<tr><td>${esc(it[0].replace(/^Item compra:\s*/i,''))}<br><span class="mini">${{I:'inclusão',R:'reforço',A:'anulação'}[it[2]]||esc(it[2])}</span></td><td>${itD(it)}</td><td class="n">${itQ(it)}</td><td class="n">${itVU(it)}</td><td class="n">${fmtR(it[5]||0)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Sem itens registrados.</p>'}}
 /* início e fontes */
 async function vInicio(){await biLoadMeta();const M=BI.meta;const anos=M.anos;const ult=Math.max(...anos);const s=M.resumo[ult]||{};
  const disp=M.disp.r.reduce((a,x)=>a+(+x[M.disp.c.indexOf('Crédito Disponível')]||0),0);
@@ -1677,7 +1681,7 @@ function gsFind(q){const t=tok(q),out=[];if(!t.length)return out;const add=(g,l,
  if(BI.meta){const us=new Map();for(const [c,n,sg] of BI.meta.siglas||[])us.set(n,sg);for(const n of BI.meta.dict['UG Responsável']||[])if(!us.has(n))us.set(n,n);let k=0;for(const [n,sg] of us){if(k>=4)break;if(has(n+' '+sg)){k++;add('Unidades',sg,n,()=>{location.hash='#unidade/'+enc_(n)})}}}
  const fs=new Set();for(const r of D)for(const f of r.fornecedores||[])if(has(f.nome))fs.add(f.nome);for(const n of (BI.meta?.dict.Favorecido||[]))if(fs.size<12&&has(n))fs.add(n);
  [...fs].slice(0,5).forEach(n=>add('Fornecedores',n,'Pregões, empenhos, prazos de entrega e contatos',()=>{location.hash='#fornecedor/'+enc_(n)}));
- add('Itens empenhados','Procurar “'+q.trim()+'” nos itens','Descrição de cada item das notas de empenho',()=>{BI.itq=q.trim();location.hash='#bi-itens'});
+ add('Itens empenhados','Procurar “'+q.trim()+'” nos itens','Descrição de cada item das notas de empenho',()=>{BI.itq=q.trim();BI.itqAlvo='bi-itens';location.hash='#bi-itens'});
  add('Pregões','Procurar “'+q.trim()+'” nos editais e termos de referência','Busca completa da ferramenta de pregões',()=>{$('q').value=q.trim();location.hash='#busca';render()});
  return out}
 function gsBind(inp,ul){let L=[],i=-1,deb;const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');i=-1};
@@ -1690,11 +1694,25 @@ function gsBind(inp,ul){let L=[],i=-1,deb;const close=()=>{ul.hidden=true;inp.se
  inp.addEventListener('blur',()=>setTimeout(close,150))}
 gsBind($('gq'),$('gsl'));
 /* links com os filtros */
-function biHash(v){const F=BI.F,q=new URLSearchParams();q.set('anos',F.anos.join(','));for(const k of ['uge','ugr','nat','tipo','fp','mod','pi','emenda','uo','q'])if(F[k])q.set(k,F[k]);const h='#bi-'+v+'?'+q.toString();if(location.hash!==h)history.replaceState(null,'',h)}
+function biHash(v){const F=BI.F,q=new URLSearchParams();q.set('anos',F.anos.join(','));for(const k of ['uge','ugr','nat','tipo','fp','mod','pi','emenda','uo','q'])if(F[k])q.set(k,F[k]);const h='#bi-'+v+'?'+q.toString();if(location.hash!==h)history.replaceState({vis:1},'',h)}
 function biFromQS(qs){if(!qs)return;const q=new URLSearchParams(qs);const a=(q.get('anos')||'').split(',').map(Number).filter(Boolean);if(a.length)BI.F.anos=a;for(const k of ['uge','ugr','nat','tipo','fp','mod','pi','emenda','uo','q'])BI.F[k]=q.get(k)||''}
 /* ---------- navegação ---------- */
 const BIV=['unidades','empenhos','itens','modalidade','centros','rap','credito'];
-function route(){const [h,qs]=location.hash.split('?');let v='inicio',bv='';
+/* ao sair de uma tela, a consulta feita nela é apagada; recarregar a página (F5) mantém */
+let telaAt=null;
+const telaDe=h=>h===''||h==='#'||h==='#capa'?'capa':h.startsWith('#pregao-')?'busca':h==='#fornecedores'||h.startsWith('#fornecedor/')?'fornecedores':h.startsWith('#unidade')?'unidades':h.slice(1);
+function limpaTela(t,alvo){
+ if(t.startsWith('bi-')){const F=BI.F;for(const k of ['uge','ugr','nat','tipo','fp','mod','pi','emenda','uo','q'])F[k]='';if(BI.meta)F.anos=[Math.max(...BI.meta.anos)];BI.rapSet=false;BI.pg=0;BI.ord=['emp',-1];for(const k in BI.cred)BI.cred[k]='';if(BI.itqAlvo!==alvo)BI.itq=''}
+ else if(t==='busca'){if($('q').value||$('fs').value!=='Vigente'||$('ft').value||$('fg').value||$('fo').value!=='rel'||$('fx').checked){$('q').value='';$('fs').value='Vigente';$('ft').value='';$('fg').value='';$('fo').value='rel';$('fx').checked=false;exactQ=false;closeSug();if(D.length)render()}sel=null;lastScroll=0}
+ else if(t==='catalogo'){CAT.q=CAT.v=CAT.sub='';CAT.ass={}}
+ else if(t==='atas'){clearTimeout(ATS.t);ATS.q='';ATS.so='risco'}
+ else if(t==='painel'){PRD.un='';PRD.min=30}
+ else if(t==='analises'){ANL.anos=null;ANL.cmp=[]}
+ else if(t==='unidades'||t==='fornecedores'){if(alvo!=='unidades'&&alvo!=='fornecedores')ENT.anos=null}
+ else if(t==='bens'){bFilt='';if($('bq')){$('bq').value='';if(BENS)tabBens()}}
+ $('gq').value=''}
+function route(){let [h,qs]=location.hash.split('?');let v='inicio',bv='';
+ {const t=telaDe(h);if(telaAt!==null&&t!==telaAt){limpaTela(telaAt,t);if(qs&&history.state?.vis){qs='';history.replaceState({vis:1},'',h)}}telaAt=t;BI.itqAlvo='';if(!history.state?.vis)history.replaceState({vis:1},'')}
  const naCapa=h===''||h==='#'||h==='#capa';document.documentElement.classList.toggle('na-capa',naCapa);$('capa').hidden=!naCapa;$('app').hidden=naCapa;
  if(naCapa){CAPA.stop?.();fxStop?.();cineStop?.();mapaStop?.();anlStop?.();document.title='Portal de dados da PRA – UFPB';if(prevV!=='capa')scrollTo(0,0);prevV='capa';vCapa();return}
  CAPA.stop?.();$('capa').querySelectorAll('video').forEach(x=>{try{x.pause()}catch(e){}});

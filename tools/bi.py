@@ -9,7 +9,7 @@ Gera:
   meta.json        dicionários globais, crédito disponível, siglas, resumo por exercício e por UGR
   ANO.json         uma linha por empenho e exercício (valores do exercício e dos restos a pagar),
                    com modalidade, código da compra e subelementos
-  itens_ANO.json   itens de cada empenho (descrição, data, operação, quantidade, valor unitário e total)
+  itens_ANO.json   itens de cada empenho (descrição, data, operação, valor unitário, quantidade e total, nesta ordem)
 """
 import json, os, sys
 
